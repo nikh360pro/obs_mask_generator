@@ -1,4 +1,4 @@
-﻿/**
+/**
  * GLOBAL Component Injection System - OBS Mask Generator
  *
  * This script manages site-wide components (banners, notifications, etc.)
@@ -247,12 +247,13 @@ const GlobalComponents = {
             </a>
         `,
         init: function() {
-            // Exclusion — homepage uses exact match so '/' does not match every path
+            // Exclusion - homepage uses exact match so '/' does not match every path
             const exclusions = [
                 '/mynofi', 'terms', 'privacy', 'contact', 'about', 'stream-analyzer',
                 '/obs-background-removal', '/virtual-background-no-green-screen',
                 '/remove-video-background', '/webcam-background-blur',
-                '/vertical-stream-layout', '/starting-screen', '/overlay-generator'
+                '/vertical-stream-layout', '/starting-screen', '/overlay-generator',
+                '/blog/video-background', 'video-background-remov', 'background-removal', 'remove-video-background', 'unscreen', 'capcut-vs', 'kapwing-vs', 'veed-alternative', 'transparent-background-videos'
             ];
             const currentPath = window.location.pathname.toLowerCase();
             const isHomepage = (currentPath === '/');
@@ -336,8 +337,8 @@ const GlobalComponents = {
                             <span class="sf-promo-pill">&#127967; Windows only</span>
                         </div>
                     </div>
-                    <a href="https://nikhonet.gumroad.com/l/video-background-remover-plugin" target="_blank" rel="noopener" class="sf-promo-cta" aria-label="Get SegForge free on Gumroad">
-                        Get SegForge <span class="sf-promo-free">Free</span>
+                    <a href="https://dodo.pe/video-backgoround-remover" target="_blank" rel="noopener" class="sf-promo-cta" aria-label="Get SegForge for $14.99">
+                        Get SegForge <span class="sf-promo-free">$14.99</span>
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
                     </a>
                     <button class="sf-promo-dismiss" id="sf-promo-dismiss" aria-label="Dismiss SegForge banner">
@@ -347,7 +348,7 @@ const GlobalComponents = {
             </div>
         `,
         init: function() {
-            var allowlist = ['/', '/obs-background-removal/', '/virtual-background-no-green-screen/', '/remove-video-background/', '/webcam-background-blur/', '/vertical-stream-layout/', '/starting-screen/', '/overlay-generator/'];
+            var allowlist = ['/', '/obs-background-removal/', '/virtual-background-no-green-screen/', '/remove-video-background/', '/webcam-background-blur/', '/vertical-stream-layout/', '/starting-screen/', '/overlay-generator/', '/blog/ai-video-background-remover-tutorial', '/blog/best-settings-video-background-removal', '/blog/best-unscreen-alternatives', '/blog/canva-video-background-remover', '/blog/capcut-vs', '/blog/free-video-background-removal-tools', '/blog/how-to-remove-video-background', '/blog/kapwing-vs', '/blog/remove-video-background', '/blog/transparent-background-videos', '/blog/unscreen-vs', '/blog/veed-alternative', '/blog/video-background-remov'];
             var cp = window.location.pathname.toLowerCase();
             var ok = allowlist.some(function(p){ return p==='/' ? cp==='/' : cp.indexOf(p)===0; });
             if (!ok) { var c=document.getElementById('segforgePromoBanner-container'); if(c)c.remove(); return; }
@@ -383,12 +384,12 @@ const GlobalComponents = {
         </style>
         <div class="promo-modal-bg" id="global-promo-modal">
             <div class="promo-modal">
-                <button class="promo-close" onclick="document.getElementById('global-promo-modal').classList.remove('show')">Ã—</button>
+                <button class="promo-close" onclick="document.getElementById('global-promo-modal').classList.remove('show')">�-</button>
                 <h2>Emotes are great.<br>But <em>Viewers</em> are better.</h2>
                 <p class="hook">Stop streaming to an empty room.</p>
                 <p class="desc">You just spent time upgrading your stream, but who is going to see it? Enter your Twitch username below to discover exactly why your channel isn't growing and get a personalized 30-day plan.</p>
                 <input type="text" id="global-promo-username" class="promo-input" placeholder="Your Twitch Username..." spellcheck="false">
-                <button class="promo-btn" onclick="const u=document.getElementById('global-promo-username').value.trim();if(u)window.location.href='/stream-analyzer/?username='+encodeURIComponent(u);">ðŸš€ Analyze My Channel Now</button>
+                <button class="promo-btn" onclick="const u=document.getElementById('global-promo-username').value.trim();if(u)window.location.href='/stream-analyzer/?username='+encodeURIComponent(u);">�Ys? Analyze My Channel Now</button>
             </div>
         </div>
         `
