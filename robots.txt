@@ -3,6 +3,7 @@ Disallow:
 
 User-agent: *
 Allow: /
+Disallow: /cdn-cgi/
 Disallow: /data/
 Disallow: /groq-proxy/
 Disallow: /stream-analyzer-worker/
