@@ -195,11 +195,46 @@
                     <p style="margin-top:0.75rem; color:#a0a0b0;">Twitch will use their default generic subscriber badge. It appears in chat but doesn't represent your channel brand. Custom badges are one of the fastest ways to improve your community feel without spending any money.</p>
                 </details>
 
-                <div class="cta-box">
-                    <h3>Need to Resize Your Badge Files?</h3>
-                    <p>Use our free Twitch Emote Resizer to instantly generate all three required badge sizes from one source file.</p>
-                    <a href="../twitch-emote-resizer/" class="cta-button">Open Emote Resizer →</a>
-                </div>
+                <section id="resize" class="cta-box" style="scroll-margin-top:90px">
+                    <h2>Resize your subscriber badge</h2>
+                    <p>Choose a PNG, JPEG or WebP. The editor fits the whole image inside a transparent square and creates three PNGs on this device.</p>
+                    <input type="file" id="badge-file" accept="image/png,image/jpeg,image/webp" aria-label="Badge artwork" style="max-width:100%">
+                    <div role="status" id="badge-results" style="display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin-top:16px"></div>
+                    <script>
+                        document.getElementById('badge-file').addEventListener('change', async event => {
+                            const input = event.target;
+                            const file = input.files[0];
+                            const results = document.getElementById('badge-results');
+                            results.replaceChildren();
+                            if (!file) return;
+                            const image = new Image();
+                            image.src = URL.createObjectURL(file);
+                            try {
+                                await image.decode();
+                                if (input.files[0] !== file) return;
+                                for (const size of [18, 36, 72]) {
+                                    const canvas = document.createElement('canvas');
+                                    canvas.width = canvas.height = size;
+                                    const scale = size / Math.max(image.width, image.height);
+                                    const w = image.width * scale, h = image.height * scale;
+                                    const ctx = canvas.getContext('2d');
+                                    ctx.imageSmoothingQuality = 'high';
+                                    ctx.drawImage(image, (size - w) / 2, (size - h) / 2, w, h);
+                                    const link = document.createElement('a');
+                                    link.download = 'badge-' + size + '.png';
+                                    link.href = canvas.toDataURL();
+                                    link.className = 'cta-button';
+                                    link.append(canvas, ' Download ' + size + ' px');
+                                    results.append(link);
+                                }
+                            } catch {
+                                if (input.files[0] === file) results.textContent = 'Choose a readable PNG, JPEG or WebP.';
+                            } finally {
+                                URL.revokeObjectURL(image.src);
+                            }
+                        });
+                    </script>
+                </section>
                 <div class="own3d-cta">
                     <h3>Want Pro Sub Badges Without Designing Them?</h3>
                     <p>Skip the artwork entirely. OWN3D has professionally designed Twitch sub badge sets — pre-sized to all three required dimensions and ready to upload to your channel.</p>

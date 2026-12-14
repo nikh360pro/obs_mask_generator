@@ -53,7 +53,30 @@
                 <li><strong>Limiter:</strong> Threshold: -3dB. (Prevents peaking/distortion).</li>
             </ol>
 
-            <!-- Sticky Tool Widget -->
+            <section id="noise-gate" style="padding:20px;background:#191a24;border-radius:12px;scroll-margin-top:80px">
+                <h2>Noise gate calculator for OBS</h2>
+                <p>Use your OBS meter to measure the loudest room noise while silent and your quietest normal speech. Enter both as negative dB values.</p>
+                <form id="gate-form" style="display:flex;gap:16px;flex-wrap:wrap;align-items:center">
+                    <label>Room peak (dB) <input type="number" min="-100" max="0" step="any" required name="room" value="-45" style="width:80px;padding:8px"></label>
+                    <label>Quiet speech (dB) <input type="number" min="-100" max="0" step="any" required name="speech" value="-25" style="width:80px;padding:8px"></label>
+                    <button style="padding:10px;background:#7043d3;color:white;border:0;border-radius:6px;cursor:pointer">Estimate thresholds</button>
+                    <output aria-live="polite"></output>
+                </form>
+                <p>These starting values leave 3 dB on either side. Record a test and adjust if words cut out. <a href="https://obsproject.com/kb/noise-gate-filter">OBS noise gate guide</a></p>
+                <script>
+                    const gateForm = document.getElementById('gate-form');
+                    const gateResult = gateForm.querySelector('output');
+                    gateForm.oninput = () => { gateResult.value = ''; };
+                    gateForm.onsubmit = event => {
+                        event.preventDefault();
+                        const close = gateForm.elements.room.valueAsNumber + 3;
+                        const open = gateForm.elements.speech.valueAsNumber - 3;
+                        gateResult.value = open - close < 1
+                            ? 'Too little separation. Move closer to the mic or reduce room noise and measure again.'
+                            : 'Close threshold ' + close.toFixed(1) + ' dB · Open threshold ' + open.toFixed(1) + ' dB';
+                    };
+                </script>
+            </section>
             <div
                 style="background: linear-gradient(45deg, #1a1a1a, #2a2a2a); border: 1px solid #9146ff; border-radius: 12px; padding: 30px; margin-top: 60px; text-align: center;">
                 <h2 style="color: #fff; margin-top: 0;">Audio Out of Sync?</h2>
