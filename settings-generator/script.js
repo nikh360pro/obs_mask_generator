@@ -6,6 +6,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const generateBtn = document.getElementById('generate-btn');
     const copyBtn = document.getElementById('copy-btn');
 
+    const brand = location.hash.slice(1);
+    if (['nvidia', 'amd', 'intel'].includes(brand)) {
+        document.getElementById('gpu-type').value = brand;
+    }
+
     // Generate settings on button click
     generateBtn.addEventListener('click', generateSettings);
 

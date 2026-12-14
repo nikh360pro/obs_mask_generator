@@ -30,6 +30,7 @@ const config = {
     aspectRatio: '16:9',
     aspectLocked: true,
     zoomMode: 'fit', // 'fit' or '100'
+    example: true,
     webcamActive: false,
     isDownloading: false
 };
@@ -223,21 +224,16 @@ function draw() {
     // Clear canvas
     ctx.clearRect(0, 0, width, height);
 
-    // Background color (black for normal, white for inverted)
+    // The sample and camera sit behind the canvas. They never enter the PNG.
+    const preview = (config.webcamActive || config.example) && !config.isDownloading;
     ctx.globalCompositeOperation = 'source-over';
-    ctx.fillStyle = inverted ? '#ffffff' : '#000000';
-    ctx.fillRect(0, 0, width, height);
-
-    // Set composite mode for punching a hole if webcam is active, otherwise draw solid shape
-    const isTransparentPreview = config.webcamActive && !config.isDownloading;
-    if (isTransparentPreview) {
-        ctx.globalCompositeOperation = 'destination-out';
-        ctx.fillStyle = '#000000'; // Color doesn't matter, just needs full alpha
-    } else {
-        ctx.globalCompositeOperation = 'source-over';
-        // Shape color (white for normal, black for inverted)
-        ctx.fillStyle = inverted ? '#000000' : '#ffffff';
+    if (!preview || !inverted) {
+        ctx.fillStyle = inverted ? '#ffffff' : '#000000';
+        ctx.fillRect(0, 0, width, height);
     }
+    const isTransparentPreview = preview && !inverted;
+    if (isTransparentPreview) ctx.globalCompositeOperation = 'destination-out';
+    ctx.fillStyle = inverted ? '#000000' : '#ffffff';
 
     // Apply feathering if needed
     if (feathering > 0) {
@@ -606,6 +602,7 @@ function applyPreset(presetName) {
     const preset = presets[presetName];
     if (!preset) return;
 
+    elements.presetCards.forEach(card => card.setAttribute('aria-pressed', String(card.dataset.preset === presetName)));
     // Apply preset values
     Object.assign(config, preset);
 
@@ -640,11 +637,22 @@ function downloadCanvas(canvas, filename) {
     link.download = filename;
     link.href = canvas.toDataURL('image/png');
     link.click();
+    window.trackToolExport?.(canvas === elements.canvas ? 'mask' : 'border');
 }
 
 /**
  * Handle WebCam toggle
  */
+function updatePreviewMode() {
+    const camera = config.webcamActive;
+    document.getElementById('canvas-wrapper').dataset.example = String(!camera && config.example);
+    document.getElementById('sample-view').setAttribute('aria-pressed', String(!camera && config.example));
+    document.getElementById('mask-view').setAttribute('aria-pressed', String(!camera && !config.example));
+    elements.webcamToggle.setAttribute('aria-pressed', String(camera));
+    elements.webcamToggle.textContent = camera ? 'Stop webcam' : 'Test with webcam';
+    requestDraw();
+}
+
 async function toggleWebcam() {
     if (config.webcamActive) {
         // Turn off
@@ -655,22 +663,22 @@ async function toggleWebcam() {
         elements.webcamVideo.srcObject = null;
         elements.webcamVideo.style.display = 'none';
         config.webcamActive = false;
-        elements.webcamToggle.textContent = '📷 Test with Webcam';
-        elements.webcamToggle.style.background = '#9146ff';
-        requestDraw();
+        updatePreviewMode();
     } else {
-        // Turn on
+        // Prevent a second request while the camera permission prompt is open.
+        if (elements.webcamToggle.disabled) return;
+        elements.webcamToggle.disabled = true;
         try {
             const stream = await navigator.mediaDevices.getUserMedia({ video: { width: 1280, height: 720 } });
             elements.webcamVideo.srcObject = stream;
             elements.webcamVideo.style.display = 'block';
             config.webcamActive = true;
-            elements.webcamToggle.textContent = '⏹ Stop Webcam';
-            elements.webcamToggle.style.background = '#e91e63';
-            requestDraw();
+            updatePreviewMode();
         } catch (err) {
-            alert('Could not access webcam. Please make sure you have a webcam connected and have granted browser permissions.');
             console.error('Webcam error:', err);
+            alert('Could not access webcam. Please make sure you have a webcam connected and have granted browser permissions.');
+        } finally {
+            elements.webcamToggle.disabled = false;
         }
     }
 }
@@ -890,8 +898,6 @@ function setupEventListeners() {
         config.isDownloading = false;
         draw(); // Restore transparent preview if webcam is active
 
-        // Trigger cross-promo popup after 7 seconds
-        setTimeout(() => document.getElementById('global-promo-modal')?.classList.add('show'), 7000);
     });
 
     // Download border button
@@ -931,22 +937,6 @@ function setupEventListeners() {
         }
     });
 
-    // Lazy load tutorial video using Intersection Observer
-    if (elements.tutorialVideo && 'IntersectionObserver' in window) {
-        const videoObserver = new IntersectionObserver((entries, observer) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    const video = entry.target;
-                    video.preload = 'auto'; // Change preload from none
-                    // Once data starts loading, play the video
-                    video.play().catch(e => console.warn('Autoplay prevented', e));
-                    observer.unobserve(video);
-                }
-            });
-        }, { rootMargin: '0px 0px 200px 0px' }); // Trigger 200px before it comes into view
-
-        videoObserver.observe(elements.tutorialVideo);
-    }
 }
 
 // ============================
@@ -955,6 +945,24 @@ function setupEventListeners() {
 
 function init() {
     setupEventListeners();
+    for (const id of ['sample-view', 'mask-view']) {
+        document.getElementById(id).addEventListener('click', () => {
+            config.example = id === 'sample-view';
+            if (config.webcamActive) toggleWebcam();
+            else updatePreviewMode();
+        });
+    }
+    document.getElementById('sb-upload-area').addEventListener('keydown', event => {
+        if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            event.currentTarget.click();
+        }
+    });
+    document.getElementById('controls-form').addEventListener('input', clearPreset);
+    document.querySelectorAll('.shape-btn, .aspect-btn').forEach(button => button.addEventListener('click', clearPreset));
+    function clearPreset() {
+        elements.presetCards.forEach(card => card.setAttribute('aria-pressed', 'false'));
+    }
     updateControlsVisibility();
     draw();
 }

@@ -114,8 +114,14 @@ document.addEventListener('DOMContentLoaded', () => {
         const t = templates[id];
         if (!t) return;
 
-        mainTextInput.value = t.mainText;
-        subTextInput.value = t.subText;
+        // A style change should keep custom wording and the chosen scene.
+        const defaults = presets[screenTypeSelect.value];
+        if (Object.values(templates).some(item => item.mainText === mainTextInput.value)) {
+            mainTextInput.value = defaults.main;
+        }
+        if (screenTypeSelect.value === 'starting' && Object.values(templates).some(item => item.subText === subTextInput.value)) {
+            subTextInput.value = t.subText;
+        }
         color1Input.value = t.color1;
         color2Input.value = t.color2;
         fontStyleSelect.value = t.font;
@@ -239,6 +245,10 @@ document.addEventListener('DOMContentLoaded', () => {
     // ============================
     // Generate Full HTML String
     // ============================
+    function displayText(text) {
+        return text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+    }
+
     function generateHTML() {
         const color1 = color1Input.value;
         const color2 = color2Input.value;
@@ -262,7 +272,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const socialHTML = socials.length > 0 ? `
     <div class="socials">
-        ${socials.map(s => `<span>${s.icon} ${s.text}</span>`).join('')}
+        ${socials.map(s => `<span>${s.icon} ${displayText(s.text)}</span>`).join('')}
     </div>` : '';
 
         // Background CSS
@@ -297,7 +307,7 @@ document.addEventListener('DOMContentLoaded', () => {
 <head>
     <meta charset="UTF-8">
     <title>Starting Soon Screen</title>
-    <link href="https://fonts.googleapis.com/css2?family=${fontFamily.replace(/ /g, '+')}&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=${fontFamily.replace(/ /g, '+')}&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
@@ -430,8 +440,8 @@ document.addEventListener('DOMContentLoaded', () => {
             `<div class="particle" style="left:${Math.random() * 100}%;top:${Math.random() * 100}%;animation-delay:${i * 0.2}s"></div>`
         ).join('') : ''}
     ${logoHTML}
-    <div class="main-text">${mainText}</div>
-    <div class="sub-text">${subText}${showDots ? '<span id="dots"></span>' : ''}</div>
+    <div class="main-text">${displayText(mainText)}</div>
+    <div class="sub-text">${displayText(subText)}${showDots ? '<span id="dots"></span>' : ''}</div>
     <div class="accent-line"></div>
     ${countdownHTML}
     ${socialHTML}
@@ -465,6 +475,10 @@ document.addEventListener('DOMContentLoaded', () => {
     let updateTimeout = null;
     function updatePreview() {
         clearTimeout(updateTimeout);
+        if (!iframe.srcdoc) {
+            iframe.srcdoc = generateHTML();
+            return;
+        }
         updateTimeout = setTimeout(() => {
             const html = generateHTML();
             iframe.srcdoc = html;
@@ -475,7 +489,6 @@ document.addEventListener('DOMContentLoaded', () => {
     // PNG Download (canvas-based)
     // ============================
     downloadPngBtn.addEventListener('click', () => {
-        setTimeout(() => document.getElementById('global-promo-modal')?.classList.add('show'), 7000);
         const canvas = document.getElementById('export-canvas');
         const ctx = canvas.getContext('2d');
         const width = 1920;
@@ -600,6 +613,7 @@ document.addEventListener('DOMContentLoaded', () => {
             link.download = 'starting-soon-screen.png';
             link.href = canvas.toDataURL('image/png');
             link.click();
+            window.trackToolExport?.(link.download.endsWith('.html') ? 'html' : 'png');
         };
 
         // If background image exists, draw it first
@@ -715,6 +729,7 @@ document.addEventListener('DOMContentLoaded', () => {
             link.download = 'starting-soon-screen.png';
             link.href = canvas.toDataURL('image/png');
             link.click();
+            window.trackToolExport?.(link.download.endsWith('.html') ? 'html' : 'png');
         }
     });
 
@@ -722,7 +737,6 @@ document.addEventListener('DOMContentLoaded', () => {
     // HTML Download
     // ============================
     downloadHtmlBtn.addEventListener('click', () => {
-        setTimeout(() => document.getElementById('global-promo-modal')?.classList.add('show'), 7000);
         const html = generateHTML();
         const blob = new Blob([html], { type: 'text/html' });
         const url = URL.createObjectURL(blob);
@@ -730,6 +744,7 @@ document.addEventListener('DOMContentLoaded', () => {
         link.download = 'starting-soon-screen.html';
         link.href = url;
         link.click();
+        window.trackToolExport?.(link.download.endsWith('.html') ? 'html' : 'png');
         URL.revokeObjectURL(url);
     });
 
@@ -737,5 +752,4 @@ document.addEventListener('DOMContentLoaded', () => {
     // Initial Load
     // ============================
     applyTemplate('cyberpunk');
-    updatePreview();
 });

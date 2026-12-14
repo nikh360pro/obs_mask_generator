@@ -78,19 +78,26 @@
                 <li>Repeat until the clap sound and visual clash perfectly.</li>
             </ol>
 
-            <!-- Sticky Tool Widget -->
-            <div
-                style="background: linear-gradient(45deg, #1a1a1a, #2a2a2a); border: 1px solid #9146ff; border-radius: 12px; padding: 30px; margin-top: 60px; text-align: center;">
-                <h2 style="color: #fff; margin-top: 0;">Need Precise Sync?</h2>
-                <p style="color: #ccc; margin-bottom: 25px;">Don't guess the milliseconds. Use our Audio Sync Calculator
-                    to
-                    find the exact offset.</p>
-                <div style="display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;">
-                    <a href="../../audio-sync-calculator/"
-                        style="background: #9146ff; color: white; padding: 12px 25px; text-decoration: none; border-radius: 6px; font-weight: bold;">➜
-                        Launch Sync Calculator</a>
-                </div>
-            </div>
+            <section id="calculate" style="padding:24px;background:#191a24;border-radius:12px;margin-top:36px">
+                <h2>Audio sync calculator</h2>
+                <p>Record a clap. Count the frames between your hands meeting and the sound in the recording, then enter your recording frame rate.</p>
+                <form id="sync-offset" style="display:flex;flex-wrap:wrap;gap:16px;align-items:center">
+                    <label>Frames apart <input type="number" min="0" step="1" required name="frames" value="3" style="padding:8px;width:90px"></label>
+                    <label>Frame rate (fps) <input type="number" min="1" step="any" required name="fps" value="60" style="padding:8px;width:90px"></label>
+                    <button type="submit" style="padding:10px;background:#7043d3;color:white;border:0;border-radius:6px;cursor:pointer">Calculate delay</button>
+                    <output aria-live="polite"></output>
+                </form>
+                <p>If the sound comes first, delay the audio by this amount. If the picture comes first, delay the video. Record another clap to check.</p>
+                <script>
+                    const syncForm = document.getElementById('sync-offset');
+                    syncForm.addEventListener('input', () => { syncForm.querySelector('output').value = ''; });
+                    syncForm.addEventListener('submit', event => {
+                        event.preventDefault();
+                        const { frames, fps } = syncForm.elements;
+                        syncForm.querySelector('output').value = Math.round(1000 * frames.valueAsNumber / fps.valueAsNumber) + ' ms';
+                    });
+                </script>
+            </section>
         </main>
 
         <footer class="footer">
@@ -106,10 +113,9 @@
                     <a href="../../bitrate-calculator/" style="color: #9146ff;">Bitrate</a> |
                     <a href="../../recording-size-calculator/" style="color: #9146ff;">Recording Size</a> |
                     <a href="../../quality-checker/" style="color: #9146ff;">Quality Checker</a> |
-                    <a href="../../audio-sync-calculator/" style="color: #9146ff;">Audio Sync</a> |
-                    <a href="../../noise-gate-calculator/" style="color: #9146ff;">Noise Gate</a> |
+                    <a href="/guides/audio-desync/#calculate" style="color: #9146ff;">Audio Sync</a> |
                     <a href="../../aspect-ratio-calculator/" style="color: #9146ff;">Aspect Ratio</a> |
-                    <a href="../../file-size-calculator/" style="color: #9146ff;">File Size</a>
+                    <a href="/recording-size-calculator/" style="color: #9146ff;">File Size</a>
                 </p>
                 <p><strong style="color: #a78bfa;">Generators & Assets:</strong>
                     <a href="../../" style="color: #9146ff;">Webcam Mask</a> |
@@ -123,7 +129,7 @@
                 </p>
                 <p><strong style="color: #a78bfa;">Useful Utilities:</strong>
                     <a href="../../countdown-timer/" style="color: #9146ff;">Countdown Timer</a> |
-                    <a href="../../webcam-test/" style="color: #9146ff;">Webcam Test</a> |
+                    <a href="/#editor" style="color: #9146ff;">Webcam Preview</a> |
                     <a href="../../hotkey-reference/" style="color: #9146ff;">OBS Hotkeys</a>
                 </p>
             </div>

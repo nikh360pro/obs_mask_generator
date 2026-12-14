@@ -80,8 +80,10 @@ body {
 `;
         cssOutput.value = cssTemplate;
         cssOutput.select();
-        document.execCommand('copy');
-        generateBtn.innerText = "Copied to Clipboard!";
+        let copied = false;
+        try { copied = document.execCommand('copy'); } catch { /* Keep the text selected for manual copy. */ }
+        generateBtn.innerText = copied ? 'Copied to clipboard' : 'Select and copy the CSS below';
+        window.trackToolExport?.('css');
         setTimeout(() => { generateBtn.innerText = "Generate CSS"; }, 2000);
     }
 
@@ -90,13 +92,7 @@ body {
         el.addEventListener('input', updatePreview);
     });
 
-    generateBtn.addEventListener('click', () => {
-        generateCSS();
-        // Trigger cross-promo popup after 7 seconds
-        setTimeout(() => {
-            document.getElementById('global-promo-modal')?.classList.add('show');
-        }, 7000);
-    });
+    generateBtn.addEventListener('click', generateCSS);
 
     // Init
     updatePreview();

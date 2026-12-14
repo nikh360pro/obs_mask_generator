@@ -10,3 +10,8 @@ stream-analyzer-worker/
 # Node dependencies
 node_modules/
 .wrangler/
+
+# Local analytics reports and planning notes
+/User_behaviour.csv
+/obsmaskgenerator.com-*.xlsx
+/MONETIZATION_PROGRESS.md

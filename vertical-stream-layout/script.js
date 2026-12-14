@@ -9,13 +9,26 @@ document.addEventListener('DOMContentLoaded', () => {
     // Canvas scaling: 360x640 UI maps to 1080x1920 target
     const scale = 1080 / 360; 
 
+    // Keep the design at 360 × 640 even on narrow phones.
+    const holder = canvas.parentElement;
+    let fit = 1;
+    function fitPreview() {
+        const pad = parseFloat(getComputedStyle(holder).paddingLeft);
+        fit = Math.min(1, (holder.clientWidth - 2 * pad) / 360);
+        canvas.style.transform = 'scale(' + fit + ')';
+        holder.style.height = (640 * fit + 2 * pad + 2) + 'px';
+    }
+    fitPreview();
+    window.addEventListener('resize', fitPreview);
+
     // Draggable logic
     let activeBox = null;
     let startY = 0, startX = 0;
     let initialTop = 0, initialLeft = 0;
 
     boxes.forEach(box => {
-        box.addEventListener('mousedown', (e) => {
+        box.addEventListener('pointerdown', (e) => {
+            box.setPointerCapture(e.pointerId);
             activeBox = box;
             startY = e.clientY;
             startX = e.clientX;
@@ -25,18 +38,18 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    document.addEventListener('mousemove', (e) => {
+    document.addEventListener('pointermove', (e) => {
         if (!activeBox) return;
         
         const dy = e.clientY - startY;
         const dx = e.clientX - startX;
 
-        let newTop = initialTop + dy;
-        let newLeft = initialLeft + dx;
+        let newTop = initialTop + dy / fit;
+        let newLeft = initialLeft + dx / fit;
 
         // basic bounding constraints
-        const parentRect = canvas.getBoundingClientRect();
-        const boxRect = activeBox.getBoundingClientRect();
+        const parentRect = { width: canvas.clientWidth, height: canvas.clientHeight };
+        const boxRect = { width: activeBox.offsetWidth, height: activeBox.offsetHeight };
 
         if (newTop < 0) newTop = 0;
         if (newLeft < 0) newLeft = 0;
@@ -47,7 +60,7 @@ document.addEventListener('DOMContentLoaded', () => {
         activeBox.style.left = `${newLeft}px`;
     });
 
-    document.addEventListener('mouseup', () => {
+    document.addEventListener('lostpointercapture', () => {
         if (activeBox) {
             activeBox.style.zIndex = 1;
             activeBox = null;
@@ -74,7 +87,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Download PNG
     downloadBtn.addEventListener('click', () => {
-        setTimeout(() => document.getElementById('global-promo-modal')?.classList.add('show'), 7000);
         const offscreenCanvas = document.createElement('canvas');
         offscreenCanvas.width = 1080;
         offscreenCanvas.height = 1920;
@@ -114,5 +126,6 @@ document.addEventListener('DOMContentLoaded', () => {
         link.download = 'vertical-stream-layout.png';
         link.href = offscreenCanvas.toDataURL('image/png');
         link.click();
+        window.trackToolExport?.(link.download.endsWith('.html') ? 'html' : 'png');
     });
 });

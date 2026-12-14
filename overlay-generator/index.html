@@ -2,8 +2,6 @@
 <html lang="en">
 
 <head>
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4560264570048889"
-        crossorigin="anonymous"></script>
 
     <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 
@@ -15,8 +13,7 @@
     <meta name="title" content="Free Stream Overlay Generator - Webcam Frames & OBS Overlays | Twitch & YouTube">
     <meta name="description"
         content="Free Stream Overlay Generator. Create webcam frames, Starting Soon screens, BRB overlays for OBS. Transparent PNG export. No signup required.">
-    <meta name="keywords"
-        content="stream overlay generator, OBS overlay maker, webcam border generator, Twitch overlay free, stream overlay maker, starting soon screen, BRB overlay, stream ending screen, OBS webcam frame, free streaming overlays">
+
     <meta name="author" content="Nikhil Agarwal">
     <meta name="robots" content="index, follow">
     <meta name="language" content="English">
@@ -117,32 +114,24 @@
 
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="../assets/css/common.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <script src="/components.js" defer></script>
+    <link rel="stylesheet" href="/assets/css/studio.css">
 </head>
 
-<body>
+<body data-studio="overlay-generator">
     <div class="app-container">
-        <!-- Header -->
-        <header class="header">
-            <div class="logo">
-                <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
-                    <rect width="32" height="32" rx="8" fill="url(#logo-gradient)" />
-                    <rect x="8" y="8" width="16" height="10" rx="2" stroke="white" stroke-width="2" fill="none" />
-                    <circle cx="16" cy="22" r="2" fill="white" />
-                    <defs>
-                        <linearGradient id="logo-gradient" x1="0" y1="0" x2="32" y2="32">
-                            <stop stop-color="#9146FF" />
-                            <stop offset="1" stop-color="#6441A5" />
-                        </linearGradient>
-                    </defs>
-                </svg>
-                <h1>Stream Overlay Generator</h1>
-            </div>
-            <p class="tagline">Create webcam frames and scene overlays for OBS</p>
-            <a href="../" class="back-link">← Back to OBS Tools</a>
+        <nav class="studio-nav" aria-label="Stream tools"><a class="studio-brand" href="/"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="#ae94ff"/><circle cx="16" cy="16" r="9" fill="#15131f"/><path fill="#fff" d="M16 7a9 9 0 0 0 0 18z"/></svg>OBS Mask Generator</a>
+            <div class="studio-links"><a href="/">Masks</a>
+                <a href="/starting-screen/">Starting soon</a>
+                <a href="/overlay-generator/" aria-current="page">Overlays</a>
+                <a href="/countdown-timer/">Countdown</a>
+                <a href="/chat-overlay-editor/">Chat</a>
+                <a href="/vertical-stream-layout/">Vertical</a></div>
+            <a class="studio-more" href="#directory">All tools ↓</a>
+        </nav>
+        <header class="studio-heading">
+            <div><h1>Stream Overlay Generator</h1>
+            <p>Build a webcam frame or scene overlay and download a transparent PNG for OBS.</p></div>
         </header>
 
         <!-- Main Content -->
@@ -283,20 +272,17 @@
                     </svg>
                     Download Overlay (PNG)
                 </button>
+                <p id="export-note" role="status"></p>
 
                 <div class="help-text">
                     <strong>How to use:</strong> In OBS, add an Image source, select your downloaded PNG, and position
                     it over your webcam or scene.
                 </div>
 
-                <div class="own3d-cta">
-                    <h3>Want a full animated overlay pack?</h3>
-                    <p>This generator makes clean static overlays. For a complete matching set &mdash; animated overlays, alerts, panels &amp; screens &mdash; check out OWN3D's premium stream packages.</p>
-                    <a href="https://www.own3d.tv/en/shop/stream-overlays/?deal=x7dk4" class="own3d-cta__btn" target="_blank" rel="sponsored nofollow noopener">Get My Overlay Pack &rarr;</a>
-                    <span class="own3d-cta__disclosure">Affiliate link &mdash; we may earn a commission at no extra cost to you.</span>
-                </div>
+
             </section>
         </main>
+        <nav class="studio-next" aria-label="Related tools"><strong>Continue your setup</strong><a href="/">Shape your webcam →</a><a href="/starting-screen/">Design a Starting Soon screen →</a></nav>
 
         <!-- SEO Content Guide -->
         <article class="seo-guide">
@@ -389,34 +375,18 @@
         </section>
 
         <!-- Footer -->
-        <footer class="footer">
-            <p>Free OBS Tools & Generators | No signup required | <a href="../privacy-policy.html"
-                    style="color: var(--accent-primary, #9146ff);">Privacy Policy</a></p>
-            <div style="margin-top: 15px; font-size: 0.85em; line-height: 1.8;">
-                <p><strong style="color: #a78bfa;">OBS Calculators:</strong>
-                    <a href="../bitrate-calculator/" style="color: #9146ff;">Bitrate</a> |
-                    <a href="../recording-size-calculator/" style="color: #9146ff;">Recording Size</a> |
-                    <a href="../quality-checker/" style="color: #9146ff;">Quality Checker</a> |
-                    <a href="../audio-sync-calculator/" style="color: #9146ff;">Audio Sync</a> |
-                    <a href="../noise-gate-calculator/" style="color: #9146ff;">Noise Gate</a> |
-                    <a href="../aspect-ratio-calculator/" style="color: #9146ff;">Aspect Ratio</a> |
-                    <a href="../file-size-calculator/" style="color: #9146ff;">File Size</a>
-                </p>
-                <p><strong style="color: #a78bfa;">Generators & Assets:</strong>
-                    <a href="../" style="color: #9146ff;">Webcam Mask</a> |
-                    <a href="../settings-generator/" style="color: #9146ff;">Settings Generator</a> |
-                    <a href="../overlay-generator/" style="color: #9146ff;">Overlay Generator</a> |
-                    <a href="../starting-screen/" style="color: #9146ff;">Starting Screen</a> |
-                    <a href="../stream-schedule/" style="color: #9146ff;">Stream Schedule</a> |
-                    <a href="../vertical-stream-layout/" style="color: #9146ff;">Vertical Layout</a> |
-                    <a href="../chat-overlay-editor/" style="color: #9146ff;">Chat Overlay CSS</a> |
-                    <a href="../emote-text-maker/" style="color: #9146ff;">Emote Maker</a>
-                </p>
-                <p><strong style="color: #a78bfa;">Useful Utilities:</strong>
-                    <a href="../countdown-timer/" style="color: #9146ff;">Countdown Timer</a> |
-                    <a href="../webcam-test/" style="color: #9146ff;">Webcam Test</a> |
-                    <a href="../hotkey-reference/" style="color: #9146ff;">OBS Hotkeys</a>
-                </p>
+        <footer class="studio-footer" id="directory">
+            <details>
+                <summary>All tools and guides</summary>
+                <div class="studio-directory">
+                    <div><strong>Stream design</strong><a href="/">OBS Webcam Mask Generator</a><a href="/starting-screen/">Starting Soon Screen Maker</a><a href="/overlay-generator/">Stream Overlay Generator</a><a href="/countdown-timer/">Stream Countdown Timer</a><a href="/chat-overlay-editor/">Chat Overlay CSS Editor</a><a href="/vertical-stream-layout/">Vertical Stream Layout Generator</a><a href="/twitch-panel-generator/">Twitch panels</a><a href="/kick-chat-overlay-obs/">Kick chat</a><a href="/stream-schedule/">Stream schedule</a></div>
+                    <div><strong>Camera & video</strong><a href="/obs-background-removal/">OBS background removal</a><a href="/webcam-background-blur/">Webcam blur</a><a href="/virtual-background-no-green-screen/">Virtual background</a><a href="/remove-video-background/">Video background removal</a><a href="/segforge/">SegForge</a></div>
+                    <div><strong>Setup & recording</strong><a href="/settings-generator/">OBS settings</a><a href="/bitrate-calculator/">Bitrate</a><a href="/quality-checker/">Quality checker</a><a href="/aspect-ratio-calculator/">Aspect ratio</a><a href="/recording-size-calculator/">Recording size</a><a href="/can-i-stream/">Hardware checker</a><a href="/hotkey-reference/">OBS hotkeys</a><a href="/mynofi/">Recording alerts</a></div>
+                    <div><strong>Channel tools</strong><a href="/stream-analyzer/">Stream analyzer</a><a href="/twitch-emote-resizer/">Emote resizer</a><a href="/emote-text-maker/">Emote text</a><a href="/twitch-title-generator/">Twitch titles</a><a href="/guides/">Guides</a><a href="/glossary/">Glossary</a><a href="/blog/">Blog</a></div>
+                </div>
+            </details>
+            <div class="studio-info"><span>Built by <a href="/about.html">Nikhil Agarwal</a> · Independent of the OBS Project</span>
+                <a href="/contact.html">Report a problem</a><a href="/privacy-policy.html">Privacy</a><a href="/terms.html">Terms</a>
             </div>
         </footer>
     </div>

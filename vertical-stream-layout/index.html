@@ -13,8 +13,7 @@
     <meta name="title" content="OBS Vertical Stream Layout Generator (TikTok/Shorts) | Free Tool">
     <meta name="description"
         content="Free OBS Vertical Stream Layout Generator. Easily plan your 9:16 layout for TikTok, YouTube Shorts, and Instagram Reels directly in your browser.">
-    <meta name="keywords"
-        content="vertical stream layout, OBS TikTok layout, YouTube Shorts stream layout, OBS 9:16, free OBS templates, Aitum Vertical alternative">
+
     <meta name="author" content="Nikhil Agarwal">
     <meta name="robots" content="index, follow">
     <meta name="language" content="English">
@@ -96,10 +95,7 @@
 
     <link rel="stylesheet" href="../style.css">
     <link rel="stylesheet" href="../assets/css/common.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    
+
     <style>
         .layout-editor {
             display: grid;
@@ -148,7 +144,7 @@
         .box-gameplay { background-color: rgba(41, 128, 185, 0.5); width: 100%; height: 202px; top: 219px; left: 0; }
         .box-webcam { background-color: rgba(192, 57, 43, 0.5); width: 160px; height: 160px; top: 20px; left: 100px; border-radius: 50%; }
         .box-chat { background-color: rgba(39, 174, 96, 0.5); width: 100%; height: 180px; bottom: 20px; left: 0; }
-        
+
         .controls-panel {
             background-color: var(--bg-secondary);
             border: 1px solid var(--border-color);
@@ -179,27 +175,23 @@
             background-color: var(--accent-hover);
         }
     </style>
+    <link rel="stylesheet" href="/assets/css/studio.css">
 </head>
 
-<body>
+<body data-studio="vertical-stream-layout">
     <div class="app-container">
-        <!-- Header -->
-        <header class="header">
-            <div class="logo">
-                <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
-                    <rect width="32" height="32" rx="8" fill="url(#logo-gradient)" />
-                    <rect x="12" y="8" width="8" height="16" rx="1" stroke="white" stroke-width="2" />
-                    <defs>
-                        <linearGradient id="logo-gradient" x1="0" y1="0" x2="32" y2="32">
-                            <stop stop-color="#9146FF" />
-                            <stop offset="1" stop-color="#6441A5" />
-                        </linearGradient>
-                    </defs>
-                </svg>
-                <h1>Vertical Stream Layout Generator</h1>
-            </div>
-            <p class="tagline">Easily build a 9:16 vertical layout for TikTok & YouTube Shorts</p>
-            <a href="../" class="back-link">← Back to OBS Tools</a>
+        <nav class="studio-nav" aria-label="Stream tools"><a class="studio-brand" href="/"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="#ae94ff"/><circle cx="16" cy="16" r="9" fill="#15131f"/><path fill="#fff" d="M16 7a9 9 0 0 0 0 18z"/></svg>OBS Mask Generator</a>
+            <div class="studio-links"><a href="/">Masks</a>
+                <a href="/starting-screen/">Starting soon</a>
+                <a href="/overlay-generator/">Overlays</a>
+                <a href="/countdown-timer/">Countdown</a>
+                <a href="/chat-overlay-editor/">Chat</a>
+                <a href="/vertical-stream-layout/" aria-current="page">Vertical</a></div>
+            <a class="studio-more" href="#directory">All tools ↓</a>
+        </nav>
+        <header class="studio-heading">
+            <div><h1>Vertical Stream Layout Generator</h1>
+            <p>Arrange your camera and gameplay for a 9:16 stream and export a PNG guide.</p></div>
         </header>
 
         <!-- Main Content -->
@@ -215,9 +207,9 @@
 
                 <aside class="controls-panel">
                     <h3 style="margin-bottom: 1rem;">Layout Settings</h3>
-                    
+
                     <div class="form-group">
-                        <label>Webcam Shape</label>
+                        <label for="webcam-shape">Webcam Shape</label>
                         <select id="webcam-shape" style="width: 100%; padding: 8px; background: var(--bg-tertiary); color: white; border: 1px solid var(--border-color); border-radius: 4px;">
                             <option value="circle">Circle</option>
                             <option value="square">Square</option>
@@ -226,24 +218,25 @@
                     </div>
 
                     <div class="form-group">
-                        <label>Background Color</label>
+                        <label for="bg-color">Background Color</label>
                         <input type="color" id="bg-color" value="#000000" style="width: 100%; height: 40px; border: none; background: transparent; cursor: pointer;">
                     </div>
 
                     <div style="margin-top: 2rem;">
                         <button id="download-btn" class="btn-primary">Download Template PNG</button>
+                <p id="export-note" role="status"></p>
                     </div>
                     <p style="margin-top: 1rem; font-size: 0.85rem; color: var(--text-muted);">
                     * Drag elements around to position them. Download the PNG to use as an alignment guide in your OBS vertical canvas (1080x1920).
                     </p>
                 </aside>
             </div>
-            
+
             <article class="seo-guide" style="margin-top: 3rem;">
                 <h2>Ultimate Guide to OBS Vertical Stream Layouts (9:16)</h2>
                 <p>With the explosive growth of TikTok Live, Instagram Reels, and YouTube Shorts, streaming vertically has become an absolute necessity for content creators. Dual-streaming (sending a horizontal 16:9 feed to Twitch/YouTube and a vertical 9:16 feed to TikTok) maximizes your organic reach and audience growth.</p>
-                <p>However, setting up a vertical canvas in OBS Studio (typically 1080x1920) can be tricky. Aligning your webcam, gameplay capture, and chat overlay without a reference point often leads to elements being cut off on mobile devices. This <strong>Free OBS Vertical Stream Layout Generator</strong> helps you visually pre-plan your layout. You can download the generated image as a transparent PNG template and use it as an alignment guide directly inside OBS.</p>
-                
+                <p>However, setting up a vertical canvas in OBS Studio (typically 1080x1920) can be tricky. Aligning your webcam, gameplay capture, and chat overlay without a reference point often leads to elements being cut off on mobile devices. This <strong>Free OBS Vertical Stream Layout Generator</strong> helps you visually pre-plan your layout. You can download the generated image as a PNG template and use it as an alignment guide directly inside OBS.</p>
+
                 <h3>How to Setup a Vertical Stream in OBS Studio</h3>
                 <p>There are two main ways to stream vertically:</p>
                 <ol>
@@ -267,41 +260,21 @@
                 </div>
             </article>
         </main>
+        <nav class="studio-next" aria-label="Related tools"><strong>Continue your setup</strong><a href="/">Make a vertical mask →</a><a href="/chat-overlay-editor/">Style your chat →</a></nav>
 
         <!-- Footer -->
-        <footer class="footer">
-            <p>Free OBS Tools & Generators | No signup required | <a href="/privacy-policy.html"
-                    style="color: var(--accent-primary, #9146ff);">Privacy Policy</a></p>
-            <div style="margin-top: 15px; font-size: 0.85em; line-height: 1.8;">
-                <p><strong style="color: #a78bfa;">OBS Calculators:</strong>
-                    <a href="/can-i-stream/" style="color: #9146ff;">Can I Stream?</a> |
-                    <a href="/bitrate-calculator/" style="color: #9146ff;">Bitrate</a> |
-                    <a href="/recording-size-calculator/" style="color: #9146ff;">Recording Size</a> |
-                    <a href="/quality-checker/" style="color: #9146ff;">Quality Checker</a> |
-                    <a href="/aspect-ratio-calculator/" style="color: #9146ff;">Aspect Ratio</a>
-                </p>
-                <p><strong style="color: #a78bfa;">Generators & Assets:</strong>
-                    <a href="/" style="color: #9146ff;">Webcam Mask</a> |
-                    <a href="/twitch-panel-generator/" style="color: #9146ff;">Twitch Panels</a> |
-                    <a href="/settings-generator/" style="color: #9146ff;">Settings Generator</a> |
-                    <a href="/overlay-generator/" style="color: #9146ff;">Overlay Generator</a> |
-                    <a href="/starting-screen/" style="color: #9146ff;">Starting Screen</a> |
-                    <a href="/stream-schedule/" style="color: #9146ff;">Stream Schedule</a> |
-                    <a href="/vertical-stream-layout/" style="color: #9146ff;">Vertical Layout</a> |
-                    <a href="/chat-overlay-editor/" style="color: #9146ff;">Chat Overlay CSS</a> |
-                    <a href="/emote-text-maker/" style="color: #9146ff;">Emote Maker</a>
-                </p>
-                <p><strong style="color: #a78bfa;">Legal:</strong>
-                    <a href="/privacy-policy.html" style="color: #9146ff;">Privacy Policy</a> |
-                    <a href="/terms.html" style="color: #9146ff;">Terms of Service</a> |
-                    <a href="/about.html" style="color: #9146ff;">About Us</a> |
-                    <a href="/contact.html" style="color: #9146ff;">Contact</a>
-                </p>
-                <p><strong style="color: #a78bfa;">Useful Utilities:</strong>
-                    <a href="/countdown-timer/" style="color: #9146ff;">Countdown Timer</a> |
-                    <a href="/hotkey-reference/" style="color: #9146ff;">OBS Hotkeys</a> |
-                    <a href="/blog/" style="color: #9146ff;">Blog</a>
-                </p>
+        <footer class="studio-footer" id="directory">
+            <details>
+                <summary>All tools and guides</summary>
+                <div class="studio-directory">
+                    <div><strong>Stream design</strong><a href="/">OBS Webcam Mask Generator</a><a href="/starting-screen/">Starting Soon Screen Maker</a><a href="/overlay-generator/">Stream Overlay Generator</a><a href="/countdown-timer/">Stream Countdown Timer</a><a href="/chat-overlay-editor/">Chat Overlay CSS Editor</a><a href="/vertical-stream-layout/">Vertical Stream Layout Generator</a><a href="/twitch-panel-generator/">Twitch panels</a><a href="/kick-chat-overlay-obs/">Kick chat</a><a href="/stream-schedule/">Stream schedule</a></div>
+                    <div><strong>Camera & video</strong><a href="/obs-background-removal/">OBS background removal</a><a href="/webcam-background-blur/">Webcam blur</a><a href="/virtual-background-no-green-screen/">Virtual background</a><a href="/remove-video-background/">Video background removal</a><a href="/segforge/">SegForge</a></div>
+                    <div><strong>Setup & recording</strong><a href="/settings-generator/">OBS settings</a><a href="/bitrate-calculator/">Bitrate</a><a href="/quality-checker/">Quality checker</a><a href="/aspect-ratio-calculator/">Aspect ratio</a><a href="/recording-size-calculator/">Recording size</a><a href="/can-i-stream/">Hardware checker</a><a href="/hotkey-reference/">OBS hotkeys</a><a href="/mynofi/">Recording alerts</a></div>
+                    <div><strong>Channel tools</strong><a href="/stream-analyzer/">Stream analyzer</a><a href="/twitch-emote-resizer/">Emote resizer</a><a href="/emote-text-maker/">Emote text</a><a href="/twitch-title-generator/">Twitch titles</a><a href="/guides/">Guides</a><a href="/glossary/">Glossary</a><a href="/blog/">Blog</a></div>
+                </div>
+            </details>
+            <div class="studio-info"><span>Built by <a href="/about.html">Nikhil Agarwal</a> · Independent of the OBS Project</span>
+                <a href="/contact.html">Report a problem</a><a href="/privacy-policy.html">Privacy</a><a href="/terms.html">Terms</a>
             </div>
         </footer>
     </div>

@@ -8,9 +8,9 @@
     "use strict";
 
     var STEPS = [
-        { id: "gaming",   label: "Gaming",         width: 1920, height: 1080, shape: "rectangle", cornerRadius: 8,  aspectRatio: "16:9", icon: "??" },
-        { id: "chatting", label: "Just Chatting",  width: 800,  height: 800,  shape: "ellipse",   cornerRadius: 0,  aspectRatio: "1:1",  icon: "??" },
-        { id: "portrait", label: "Portrait 9:16",  width: 1080, height: 1920, shape: "rectangle", cornerRadius: 10, aspectRatio: "9:16", icon: "??" }
+        { id: "gaming",   label: "Gaming",         width: 1920, height: 1080, shape: "rectangle", cornerRadius: 8,  aspectRatio: "16:9" },
+        { id: "chatting", label: "Just Chatting",  width: 800,  height: 800,  shape: "ellipse",   cornerRadius: 0,  aspectRatio: "1:1",  icon: "" },
+        { id: "portrait", label: "Portrait 9:16",  width: 1080, height: 1920, shape: "rectangle", cornerRadius: 10, aspectRatio: "9:16" }
     ];
 
     var packCfg = STEPS.map(function (s) {
@@ -42,18 +42,22 @@
             renderStep();
             modal.classList.remove("hidden");
             modal.classList.add("pack-wizard-visible");
+            document.querySelector('.app-container').inert = true;
+            closeBtn.focus();
         });
 
+        modal.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape') closeBtn.click();
+        });
         closeBtn.addEventListener("click", function () {
+            document.querySelector('.app-container').inert = false;
+            openBtn.focus();
             modal.classList.add("hidden");
             modal.classList.remove("pack-wizard-visible");
         });
 
         modal.addEventListener("click", function (e) {
-            if (e.target === modal) {
-                modal.classList.add("hidden");
-                modal.classList.remove("pack-wizard-visible");
-            }
+            if (e.target === modal) closeBtn.click();
         });
 
         document.getElementById("pack-prev-btn").addEventListener("click", function () {
@@ -87,7 +91,7 @@
 
         // Step title/label
         var titleEl = document.getElementById("pack-step-title");
-        if (titleEl) titleEl.textContent = s.icon + " " + s.label;
+        if (titleEl) titleEl.textContent = s.label;
 
         var subEl = document.getElementById("pack-step-sub");
         if (subEl) subEl.textContent = (currentStep + 1) + " of " + STEPS.length;
@@ -230,15 +234,21 @@
         });
     }
 
+    function retryDownload(btn) {
+        btn.disabled = false;
+        btn.textContent = 'ZIP failed. Retry download';
+    }
+
     function downloadPack() {
         var btn = document.getElementById("pack-download-btn");
-        btn.textContent = "? Generating...";
+        btn.textContent = "Preparing ZIP…";
         btn.disabled = true;
 
         // Load JSZip lazily
         if (typeof JSZip === "undefined") {
             var script = document.createElement("script");
             script.src = "https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js";
+            script.onerror = function () { retryDownload(btn); };
             script.onload = function () { doZipDownload(btn); };
             document.head.appendChild(script);
         } else {
@@ -265,11 +275,12 @@
             a.href = url;
             a.download = "StreamPack_OBS_Masks.zip";
             a.click();
+            window.trackToolExport?.("zip");
             URL.revokeObjectURL(url);
-            btn.textContent = "? Downloaded!";
+            btn.textContent = "ZIP ready";
             btn.disabled = false;
-            setTimeout(function () { btn.textContent = "? Download All as ZIP"; }, 3000);
-        });
+            setTimeout(function () { btn.textContent = "Download ZIP"; }, 3000);
+        }).catch(function () { retryDownload(btn); });
     }
 
     document.addEventListener("DOMContentLoaded", init);

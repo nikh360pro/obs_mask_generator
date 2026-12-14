@@ -179,6 +179,7 @@ function downloadOverlay() {
     link.download = `stream-overlay-${config.type}-${config.width}x${config.height}.png`;
     link.href = elements.canvas.toDataURL('image/png');
     link.click();
+    window.trackToolExport?.(link.download.endsWith('.html') ? 'html' : 'png');
 }
 
 function updateTextVisibility() {

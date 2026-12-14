@@ -11,8 +11,7 @@
     <title>Free Stream Starting Soon Screen Maker with Templates | Animated Twitch Overlay Generator</title>
     <meta name="description"
         content="Create animated Starting Soon screens for Twitch, YouTube & Kick. 8 free pro templates, live preview, logo upload, countdown timer. Download PNG or HTML instantly.">
-    <meta name="keywords"
-        content="starting soon screen maker, twitch starting soon overlay, stream overlay generator free, BRB screen maker, animated stream screen, OBS starting screen, stream starting soon overlay, be right back screen generator, stream screen templates">
+
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://obsmaskgenerator.com/starting-screen/">
 
@@ -39,52 +38,36 @@
 
     <!-- FAQ Structured Data -->
     <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
     {
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        "mainEntity": [
-            {
-                "@type": "Question",
-                "name": "How do I make a Starting Soon screen for Twitch?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Use our free Starting Soon Screen Maker to customize text, colors, fonts, and animations. Download as PNG for a static screen or HTML for animated effects, then add it to OBS as an Image or Browser source."
-                }
-            },
-            {
-                "@type": "Question",
-                "name": "What size should a stream starting screen be?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Stream starting screens should be 1920x1080 pixels to match the standard streaming resolution. Our generator creates screens at this exact size for perfect compatibility with OBS, Streamlabs, and all streaming platforms."
-                }
-            },
-            {
-                "@type": "Question",
-                "name": "Can I add a countdown timer to my starting screen?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Yes! Our tool has a built-in countdown timer. Enable it in the controls, set your desired minutes, and the countdown will be embedded directly in your exported HTML file."
-                }
-            },
-            {
-                "@type": "Question",
-                "name": "How do I add a starting screen to OBS?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "In OBS, create a new Scene for your starting screen. Add an Image source (for PNG) or Browser source (for HTML) and set the dimensions to 1920x1080. Select your downloaded file and position it to fill the screen."
-                }
-            },
-            {
-                "@type": "Question",
-                "name": "What's the difference between PNG and HTML download?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "PNG is a static image that's simple to use. HTML includes animations like pulsing text, floating particles, glitch effects, countdown timers, and animated dots. Use HTML with OBS Browser Source for the best visual effects."
-                }
-            }
-        ]
+      "@type": "Question",
+      "name": "PNG or animated HTML?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For a still screen, download the PNG and add an Image source. To keep animation, download HTML and add a Browser source. Check Local file, select the HTML and set the size to 1920 × 1080."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I make a matching BRB or ending screen?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Choose a template and set your colors first. Save your Starting Soon screen, switch Screen Type to Be Right Back, Stream Ending or Offline, and check both text fields before exporting again. Give each file its own name."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How can I add a live countdown?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Enable Countdown Timer, set the minutes and download the animated HTML. To control the timer separately, use the countdown editor and place its Browser source above your screen."
+      }
     }
+  ]
+}
     </script>
 
     <link rel="stylesheet" href="style.css">
@@ -92,30 +75,25 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
         href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&family=Orbitron:wght@400;700;900&family=Poppins:wght@400;600;700&family=Bebas+Neue&family=Russo+One&family=Press+Start+2P&family=Righteous&family=Permanent+Marker&display=swap"
-        rel="stylesheet">
+        rel="stylesheet" media="print" onload="this.media='all'">
     <script src="../components.js" defer></script>
+    <link rel="stylesheet" href="/assets/css/studio.css">
 </head>
 
-<body>
+<body data-studio="starting-screen">
     <div class="app-container">
-        <!-- Header -->
-        <header class="header">
-            <div class="logo">
-                <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
-                    <rect width="32" height="32" rx="8" fill="url(#logo-gradient)" />
-                    <circle cx="16" cy="16" r="9" stroke="white" stroke-width="2" fill="none" />
-                    <polygon points="14,12 14,20 20,16" fill="white" />
-                    <defs>
-                        <linearGradient id="logo-gradient" x1="0" y1="0" x2="32" y2="32">
-                            <stop stop-color="#9146FF" />
-                            <stop offset="1" stop-color="#6441A5" />
-                        </linearGradient>
-                    </defs>
-                </svg>
-                <h1>Starting Soon Screen Maker</h1>
-            </div>
-            <p class="tagline">Create professional starting screens for your stream — with templates, live preview & animations</p>
-            <a href="../" class="back-link">← Back to Mask Generator</a>
+        <nav class="studio-nav" aria-label="Stream tools"><a class="studio-brand" href="/"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="#ae94ff"/><circle cx="16" cy="16" r="9" fill="#15131f"/><path fill="#fff" d="M16 7a9 9 0 0 0 0 18z"/></svg>OBS Mask Generator</a>
+            <div class="studio-links"><a href="/">Masks</a>
+                <a href="/starting-screen/" aria-current="page">Starting soon</a>
+                <a href="/overlay-generator/">Overlays</a>
+                <a href="/countdown-timer/">Countdown</a>
+                <a href="/chat-overlay-editor/">Chat</a>
+                <a href="/vertical-stream-layout/">Vertical</a></div>
+            <a class="studio-more" href="#directory">All tools ↓</a>
+        </nav>
+        <header class="studio-heading">
+            <div><h1>Starting Soon Screen Maker</h1>
+            <p>Design a Starting Soon, BRB, ending or offline screen. Save a static PNG or an animated HTML file.</p></div>
         </header>
 
         <!-- Template Gallery -->
@@ -186,6 +164,7 @@
                         Download HTML (Animated)
                     </button>
                 </div>
+                <p id="export-note" role="status"></p>
             </section>
 
             <!-- Controls -->
@@ -193,7 +172,7 @@
                 <h2 class="section-title">Customize</h2>
 
                 <div class="control-group">
-                    <label>Screen Type</label>
+                    <label for="screen-type">Screen Type</label>
                     <select id="screen-type">
                         <option value="starting">Starting Soon</option>
                         <option value="brb">Be Right Back</option>
@@ -203,12 +182,12 @@
                 </div>
 
                 <div class="control-group">
-                    <label>Main Text</label>
+                    <label for="main-text">Main Text</label>
                     <input type="text" id="main-text" value="STARTING SOON" maxlength="30">
                 </div>
 
                 <div class="control-group">
-                    <label>Subtext</label>
+                    <label for="sub-text">Subtext</label>
                     <input type="text" id="sub-text" value="Stream will begin shortly" maxlength="50">
                 </div>
 
@@ -219,7 +198,7 @@
                         <button class="remove-upload-btn" id="remove-logo" style="display:none;">✕ Remove</button>
                     </div>
                     <div class="control-sub" id="logo-size-group" style="display:none;">
-                        <label>Logo Size</label>
+                        <label for="logo-size">Logo Size</label>
                         <input type="range" id="logo-size" min="40" max="300" value="120">
                         <span id="logo-size-val">120px</span>
                     </div>
@@ -230,17 +209,17 @@
                     <div class="color-row">
                         <input type="color" id="color1" value="#00FFFF">
                         <div class="color-presets">
-                            <button style="background:#00FFFF" data-color="#00FFFF"></button>
-                            <button style="background:#9146FF" data-color="#9146FF"></button>
-                            <button style="background:#00D4AA" data-color="#00D4AA"></button>
-                            <button style="background:#FF6B6B" data-color="#FF6B6B"></button>
-                            <button style="background:#5865F2" data-color="#5865F2"></button>
+                            <button style="background:#00FFFF" data-color="#00FFFF" aria-label="Choose color #00FFFF"></button>
+                            <button style="background:#9146FF" data-color="#9146FF" aria-label="Choose color #9146FF"></button>
+                            <button style="background:#00D4AA" data-color="#00D4AA" aria-label="Choose color #00D4AA"></button>
+                            <button style="background:#FF6B6B" data-color="#FF6B6B" aria-label="Choose color #FF6B6B"></button>
+                            <button style="background:#5865F2" data-color="#5865F2" aria-label="Choose color #5865F2"></button>
                         </div>
                     </div>
                 </div>
 
                 <div class="control-group">
-                    <label>Background Color</label>
+                    <label for="color2">Background Color</label>
                     <input type="color" id="color2" value="#0a0a2e">
                 </div>
 
@@ -251,14 +230,14 @@
                         <button class="remove-upload-btn" id="remove-bg" style="display:none;">✕ Remove</button>
                     </div>
                     <div class="control-sub" id="bg-opacity-group" style="display:none;">
-                        <label>Image Darkness</label>
+                        <label for="bg-opacity">Image Darkness</label>
                         <input type="range" id="bg-opacity" min="0" max="90" value="50">
                         <span id="bg-opacity-val">50%</span>
                     </div>
                 </div>
 
                 <div class="control-group">
-                    <label>Font Style</label>
+                    <label for="font-style">Font Style</label>
                     <select id="font-style">
                         <option value="Inter">Inter (Clean)</option>
                         <option value="Orbitron" selected>Orbitron (Sci-Fi)</option>
@@ -272,7 +251,7 @@
                 </div>
 
                 <div class="control-group">
-                    <label>Animation Style</label>
+                    <label for="style">Animation Style</label>
                     <select id="style">
                         <option value="minimal">Minimal (Static)</option>
                         <option value="glow" selected>Neon Glow</option>
@@ -286,7 +265,7 @@
                 </div>
 
                 <div class="control-group">
-                    <label>Background Style</label>
+                    <label for="bg-style">Background Style</label>
                     <select id="bg-style">
                         <option value="solid">Solid Color</option>
                         <option value="gradient-vertical">Gradient (Top to Bottom)</option>
@@ -299,7 +278,7 @@
                 <div class="control-group">
                     <label>Show Animated Dots</label>
                     <label class="toggle">
-                        <input type="checkbox" id="show-dots" checked>
+                        <input type="checkbox" id="show-dots" aria-label="Animated dots" checked>
                         <span class="toggle-slider"></span>
                     </label>
                 </div>
@@ -308,11 +287,11 @@
                     <label>Countdown Timer</label>
                     <div class="countdown-row">
                         <label class="toggle">
-                            <input type="checkbox" id="show-countdown">
+                            <input type="checkbox" id="show-countdown" aria-label="Countdown timer">
                             <span class="toggle-slider"></span>
                         </label>
                         <div class="countdown-minutes" id="countdown-minutes-group" style="display:none;">
-                            <input type="number" id="countdown-minutes" min="1" max="30" value="5">
+                            <input type="number" id="countdown-minutes" aria-label="Countdown minutes" min="1" max="30" value="5">
                             <span>minutes</span>
                         </div>
                     </div>
@@ -339,132 +318,27 @@
                 </div>
             </section>
         </main>
+        <nav class="studio-next" aria-label="Related tools"><strong>Continue your setup</strong><a href="/countdown-timer/">Add a countdown →</a><a href="/">Make a camera mask →</a></nav>
 
         <!-- SEO Content Guide -->
-        <article class="seo-guide">
-            <h2>How to Make a Professional Twitch Starting Screen (Free Tool)</h2>
-
-            <p>Your <strong>"Starting Soon" screen</strong> is the first thing viewers see when they join your stream.
-                It sets the mood, lets early birds chat, and gives you time to check your audio levels before going
-                live. The good news? You don't need Photoshop or expensive design software to create one—our free
-                starting screen maker does it all in your browser.</p>
-
-            <h3>Why You Need a Starting Screen</h3>
-            <ul>
-                <li><strong>Builds Hype:</strong> A 5-10 minute countdown builds anticipation and signals
-                    professionalism.</li>
-                <li><strong>Tech Check:</strong> Gives you a buffer to ensure your stream is stable and audio is synced
-                    before you go on camera.</li>
-                <li><strong>Chat Engagement:</strong> Allows your community to gather and say hello before the show
-                    starts.</li>
-                <li><strong>Brand Identity:</strong> A custom screen with your colors, fonts, and social handles
-                    reinforces your brand.</li>
-            </ul>
-
-            <h3>Types of Stream Screens You Can Create</h3>
-            <p>Our generator supports four essential screen types that every streamer needs:</p>
-            <ul>
-                <li><strong>Starting Soon:</strong> The classic pre-stream screen. Display this while you're setting up
-                    or waiting for viewers to arrive.</li>
-                <li><strong>Be Right Back (BRB):</strong> Use this during bathroom breaks, food runs, or when you need
-                    to step away mid-stream.</li>
-                <li><strong>Stream Ending:</strong> Say goodbye gracefully with a closing screen that thanks viewers and
-                    promotes your socials.</li>
-                <li><strong>Offline:</strong> When you're not live, show an offline screen so visitors know when to
-                    catch your next stream.</li>
-            </ul>
-
-            <h3>Animation Styles Explained</h3>
-            <p>Static screens work, but <strong>animated screens</strong> capture attention and look more professional.
-                Here's what each animation does:</p>
-            <ul>
-                <li><strong>Neon Glow:</strong> Adds a pulsing glow effect around your text—perfect for gaming and
-                    cyberpunk themes.</li>
-                <li><strong>Pulse Effect:</strong> Your main text subtly scales up and down, creating a breathing
-                    effect.</li>
-                <li><strong>Wave Animation:</strong> Text gently floats up and down like a calm ocean wave.</li>
-                <li><strong>Floating Particles:</strong> Adds decorative particles that drift across the screen.</li>
-                <li><strong>Spotlight Sweep:</strong> A light beam sweeps across the screen for a dramatic effect.</li>
-                <li><strong>Glitch Effect:</strong> Retro-style digital glitches for that hacker/vaporwave aesthetic.
-                </li>
-            </ul>
-
-            <div class="guide-highlight">
-                <h4>Pro Tip: Add Background Music</h4>
-                <p>A silent starting screen feels awkward. Add a "Media Source" in OBS with copyright-free Lo-Fi,
-                    synthwave, or chill beats. Keep the volume around -20dB to -25dB so it doesn't overpower your voice
-                    when you go live.</p>
-            </div>
-
-            <h3>How to Use This Generator</h3>
-            <ol>
-                <li><strong>Pick a Template:</strong> Start with one of our 8 pro templates or customize from scratch.</li>
-                <li><strong>Customize Text:</strong> Change the main text and subtext to match your brand.</li>
-                <li><strong>Upload Your Logo:</strong> Drag your channel logo to place it on the screen.</li>
-                <li><strong>Set Colors:</strong> Match your Twitch or YouTube channel's color scheme.</li>
-                <li><strong>Choose Animation:</strong> Select an animation style (PNG will be static, HTML will be
-                    animated).</li>
-                <li><strong>Add Countdown:</strong> Enable the built-in countdown timer for a professional touch.</li>
-                <li><strong>Add Socials:</strong> Include your Twitch, YouTube, Discord, and Twitter handles.</li>
-                <li><strong>Download:</strong> Get your screen as PNG (static) or HTML (animated) for OBS.</li>
-            </ol>
-
-            <h3>Adding Your Screen to OBS</h3>
-            <p>For <strong>PNG files</strong>: Add an "Image" source in OBS and select your downloaded file. For
-                <strong>HTML files</strong>: Add a "Browser" source, check "Local file", select the HTML file, and set
-                the resolution to 1920x1080.</p>
-
-            <h3>Best Practices</h3>
-            <p>Keep it simple. A clean design with your social handles and a clear title is all you need. The focus
-                should be on chat interaction and background music, not visual clutter. Use our <a
-                    href="../countdown-timer/">Countdown Timer</a> tool as a separate layer for a live countdown, or enable the built-in timer above.</p>
-        </article>
-
-        <!-- FAQ Section -->
-        <section class="faq-section">
-            <h2>How to Use</h2>
-            <div class="faq-item">
-                <h3>Adding to OBS</h3>
-                <p>Download the PNG for a static image, or HTML for animated effects. In OBS, add an Image source (for
-                    PNG) or Browser source (for HTML) and set to 1920×1080.</p>
-            </div>
-            <div class="faq-item">
-                <h3>When to use Starting Soon screens</h3>
-                <p>Display your Starting Soon screen while setting up before going live. It lets early viewers know
-                    you'll be starting shortly and looks more professional than a blank screen.</p>
-            </div>
+        <section class="studio-help">
+            <h2>How to use a Starting Soon screen in OBS</h2>
+            <details open><summary>PNG or animated HTML?</summary><p>For a still screen, download the PNG and add an Image source. To keep animation, download HTML and add a Browser source. Check Local file, select the HTML and set the size to 1920 × 1080.</p></details>
+            <details><summary>How do I make a matching BRB or ending screen?</summary><p>Choose a template and set your colors first. Save your Starting Soon screen, switch Screen Type to Be Right Back, Stream Ending or Offline, and check both text fields before exporting again. Give each file its own name.</p></details>
+            <details><summary>How can I add a live countdown?</summary><p>Enable Countdown Timer, set the minutes and download the animated HTML. To control the timer separately, use the <a href="/countdown-timer/">countdown editor</a> and place its Browser source above your screen.</p></details>
         </section>
-
-        <!-- Footer -->
-        <footer class="footer">
-            <p>Free OBS Tools & Generators | No signup required | <a href="../privacy-policy.html"
-                    style="color: var(--accent-primary, #9146ff);">Privacy Policy</a></p>
-            <div style="margin-top: 15px; font-size: 0.85em; line-height: 1.8;">
-                <p><strong style="color: #a78bfa;">OBS Calculators:</strong>
-                    <a href="../bitrate-calculator/" style="color: #9146ff;">Bitrate</a> |
-                    <a href="../recording-size-calculator/" style="color: #9146ff;">Recording Size</a> |
-                    <a href="../quality-checker/" style="color: #9146ff;">Quality Checker</a> |
-                    <a href="../audio-sync-calculator/" style="color: #9146ff;">Audio Sync</a> |
-                    <a href="../noise-gate-calculator/" style="color: #9146ff;">Noise Gate</a> |
-                    <a href="../aspect-ratio-calculator/" style="color: #9146ff;">Aspect Ratio</a> |
-                    <a href="../file-size-calculator/" style="color: #9146ff;">File Size</a>
-                </p>
-                <p><strong style="color: #a78bfa;">Generators & Assets:</strong>
-                    <a href="../" style="color: #9146ff;">Webcam Mask</a> |
-                    <a href="../settings-generator/" style="color: #9146ff;">Settings Generator</a> |
-                    <a href="../overlay-generator/" style="color: #9146ff;">Overlay Generator</a> |
-                    <a href="../starting-screen/" style="color: #9146ff;">Starting Screen</a> |
-                    <a href="../stream-schedule/" style="color: #9146ff;">Stream Schedule</a> |
-                    <a href="../vertical-stream-layout/" style="color: #9146ff;">Vertical Layout</a> |
-                    <a href="../chat-overlay-editor/" style="color: #9146ff;">Chat Overlay CSS</a> |
-                    <a href="../emote-text-maker/" style="color: #9146ff;">Emote Maker</a> |
-                    <a href="../twitch-title-generator/" style="color: #00f593;">AI Title Generator 🆕</a>
-                </p>
-                <p><strong style="color: #a78bfa;">Useful Utilities:</strong>
-                    <a href="../countdown-timer/" style="color: #9146ff;">Countdown Timer</a> |
-                    <a href="../webcam-test/" style="color: #9146ff;">Webcam Test</a> |
-                    <a href="../hotkey-reference/" style="color: #9146ff;">OBS Hotkeys</a>
-                </p>
+        <footer class="studio-footer" id="directory">
+            <details>
+                <summary>All tools and guides</summary>
+                <div class="studio-directory">
+                    <div><strong>Stream design</strong><a href="/">OBS Webcam Mask Generator</a><a href="/starting-screen/">Starting Soon Screen Maker</a><a href="/overlay-generator/">Stream Overlay Generator</a><a href="/countdown-timer/">Stream Countdown Timer</a><a href="/chat-overlay-editor/">Chat Overlay CSS Editor</a><a href="/vertical-stream-layout/">Vertical Stream Layout Generator</a><a href="/twitch-panel-generator/">Twitch panels</a><a href="/kick-chat-overlay-obs/">Kick chat</a><a href="/stream-schedule/">Stream schedule</a></div>
+                    <div><strong>Camera & video</strong><a href="/obs-background-removal/">OBS background removal</a><a href="/webcam-background-blur/">Webcam blur</a><a href="/virtual-background-no-green-screen/">Virtual background</a><a href="/remove-video-background/">Video background removal</a><a href="/segforge/">SegForge</a></div>
+                    <div><strong>Setup & recording</strong><a href="/settings-generator/">OBS settings</a><a href="/bitrate-calculator/">Bitrate</a><a href="/quality-checker/">Quality checker</a><a href="/aspect-ratio-calculator/">Aspect ratio</a><a href="/recording-size-calculator/">Recording size</a><a href="/can-i-stream/">Hardware checker</a><a href="/hotkey-reference/">OBS hotkeys</a><a href="/mynofi/">Recording alerts</a></div>
+                    <div><strong>Channel tools</strong><a href="/stream-analyzer/">Stream analyzer</a><a href="/twitch-emote-resizer/">Emote resizer</a><a href="/emote-text-maker/">Emote text</a><a href="/twitch-title-generator/">Twitch titles</a><a href="/guides/">Guides</a><a href="/glossary/">Glossary</a><a href="/blog/">Blog</a></div>
+                </div>
+            </details>
+            <div class="studio-info"><span>Built by <a href="/about.html">Nikhil Agarwal</a> · Independent of the OBS Project</span>
+                <a href="/contact.html">Report a problem</a><a href="/privacy-policy.html">Privacy</a><a href="/terms.html">Terms</a>
             </div>
         </footer>
     </div>

@@ -143,7 +143,7 @@ document.addEventListener('DOMContentLoaded', () => {
     </style>
 </head>
 <body>
-    <div class="label">${timerLabelInput.value}</div>
+    <div class="label">${timerLabelInput.value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')}</div>
     <div class="timer" id="timer">${formatTime(totalSeconds)}</div>
     <script>
         let remaining = ${totalSeconds};
@@ -212,6 +212,7 @@ document.addEventListener('DOMContentLoaded', () => {
         a.href = url;
         a.download = 'stream-countdown-timer.html';
         a.click();
+        window.trackToolExport?.(a.download.endsWith('.html') ? 'html' : 'png');
         URL.revokeObjectURL(url);
     });
 

@@ -13,8 +13,7 @@
     <meta name="title" content="Twitch Chat Overlay CSS Editor & Generator | Free OBS Tool">
     <meta name="description"
         content="Free visual editor for Twitch and YouTube chat overlays. Customize colors, fonts, and borders, and generate the exact CSS for your OBS Browser Source.">
-    <meta name="keywords"
-        content="twitch chat overlay, OBS chat css, custom twitch chat, free chat widget, streamlabs chat css, streamelements chat css generator">
+
     <meta name="author" content="Nikhil Agarwal">
     <meta name="robots" content="index, follow">
     <meta name="language" content="English">
@@ -96,10 +95,7 @@
 
     <link rel="stylesheet" href="../style.css">
     <link rel="stylesheet" href="../assets/css/common.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    
+
     <style>
         .editor-grid {
             display: grid;
@@ -131,7 +127,7 @@
             border: 1px solid var(--border-color);
             border-radius: 4px;
         }
-        
+
         .preview-container {
             background-image: linear-gradient(45deg, #18181b 25%, transparent 25%), linear-gradient(-45deg, #18181b 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #18181b 75%), linear-gradient(-45deg, transparent 75%, #18181b 75%);
             background-size: 20px 20px;
@@ -178,7 +174,7 @@
             transition: background-color var(--transition-fast);
         }
         .btn-primary:hover { background-color: var(--accent-hover); }
-        
+
         .css-output-box {
             width: 100%;
             height: 150px;
@@ -191,27 +187,23 @@
             margin-top: 10px;
         }
     </style>
+    <link rel="stylesheet" href="/assets/css/studio.css">
 </head>
 
-<body>
+<body data-studio="chat-overlay-editor">
     <div class="app-container">
-        <!-- Header -->
-        <header class="header">
-            <div class="logo">
-                <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
-                    <rect width="32" height="32" rx="8" fill="url(#logo-gradient)" />
-                    <path d="M10 12h12M10 16h8" stroke="white" stroke-width="2" stroke-linecap="round" />
-                    <defs>
-                        <linearGradient id="logo-gradient" x1="0" y1="0" x2="32" y2="32">
-                            <stop stop-color="#9146FF" />
-                            <stop offset="1" stop-color="#6441A5" />
-                        </linearGradient>
-                    </defs>
-                </svg>
-                <h1>Chat Overlay CSS Editor</h1>
-            </div>
-            <p class="tagline">Visually customize your stream chat and generate OBS CSS instantly</p>
-            <a href="../" class="back-link">← Back to OBS Tools</a>
+        <nav class="studio-nav" aria-label="Stream tools"><a class="studio-brand" href="/"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="#ae94ff"/><circle cx="16" cy="16" r="9" fill="#15131f"/><path fill="#fff" d="M16 7a9 9 0 0 0 0 18z"/></svg>OBS Mask Generator</a>
+            <div class="studio-links"><a href="/">Masks</a>
+                <a href="/starting-screen/">Starting soon</a>
+                <a href="/overlay-generator/">Overlays</a>
+                <a href="/countdown-timer/">Countdown</a>
+                <a href="/chat-overlay-editor/" aria-current="page">Chat</a>
+                <a href="/vertical-stream-layout/">Vertical</a></div>
+            <a class="studio-more" href="#directory">All tools ↓</a>
+        </nav>
+        <header class="studio-heading">
+            <div><h1>Chat Overlay CSS Editor</h1>
+            <p>Preview your chat style, then copy the CSS into your OBS Browser source.</p></div>
         </header>
 
         <!-- Main Content -->
@@ -219,45 +211,46 @@
             <div class="editor-grid">
                 <aside class="controls-panel">
                     <h3 style="margin-bottom: 1rem;">Chat Styling</h3>
-                    
+
                     <div class="form-group">
-                        <label>Font Size (px)</label>
+                        <label for="ctrl-font-size">Font Size (px)</label>
                         <input type="number" id="ctrl-font-size" class="input-control" value="14" min="10" max="32">
                     </div>
-                    
+
                     <div class="form-group">
-                        <label>Background Color</label>
+                        <label for="ctrl-bg-color">Background Color</label>
                         <input type="color" id="ctrl-bg-color" value="#000000" style="width:100%; height:30px; cursor:pointer;">
                     </div>
 
                     <div class="form-group">
-                        <label>Background Opacity</label>
+                        <label for="ctrl-bg-opacity">Background Opacity</label>
                         <input type="range" id="ctrl-bg-opacity" min="0" max="100" value="50" style="width:100%;">
                     </div>
-                    
+
                     <div class="form-group">
-                        <label>Text Color</label>
+                        <label for="ctrl-text-color">Text Color</label>
                         <input type="color" id="ctrl-text-color" value="#ffffff" style="width:100%; height:30px; cursor:pointer;">
                     </div>
 
                     <div class="form-group">
-                        <label>Border Radius (px)</label>
+                        <label for="ctrl-radius">Border Radius (px)</label>
                         <input type="range" id="ctrl-radius" min="0" max="30" value="4" style="width:100%;">
                     </div>
-                    
+
                     <div class="form-group">
-                        <label>Message Spacing (px)</label>
+                        <label for="ctrl-spacing">Message Spacing (px)</label>
                         <input type="range" id="ctrl-spacing" min="0" max="20" value="10" style="width:100%;">
                     </div>
 
                     <div class="form-group">
-                        <label>Add Text Outline</label>
+                        <label for="ctrl-outline">Add Text Outline</label>
                         <input type="checkbox" id="ctrl-outline">
                     </div>
 
                     <button id="generate-btn" class="btn-primary">Generate CSS</button>
+                <p id="export-note" role="status"></p>
                 </aside>
-                
+
                 <div>
                     <h3 style="margin-bottom: 1rem;">Live Preview</h3>
                     <div class="preview-container">
@@ -267,26 +260,21 @@
                             <div class="chat-line"><span class="chat-name">OBSNinja:</span> Looks amazing! Hype!</div>
                         </div>
                     </div>
-                    
+
                     <div style="margin-top: 1rem;">
-                        <label>Copy this CSS into your OBS Browser Source settings:</label>
+                        <label for="css-output">Copy this CSS into your OBS Browser Source settings:</label>
                         <textarea class="css-output-box" id="css-output" readonly>Click "Generate CSS" to see code.</textarea>
                     </div>
 
-                    <div class="own3d-cta">
-                        <h3>Complete your stream's look</h3>
-                        <p>A styled chat is one piece. Match it with a full overlay + alerts pack from OWN3D so your whole stream looks pro and consistent.</p>
-                        <a href="https://www.own3d.tv/en/shop/stream-overlays/?deal=x7dk4" class="own3d-cta__btn" target="_blank" rel="sponsored nofollow noopener">Get My Overlay Pack &rarr;</a>
-                        <span class="own3d-cta__disclosure">Affiliate link &mdash; we may earn a commission at no extra cost to you.</span>
-                    </div>
+
                 </div>
             </div>
-            
+
             <article class="seo-guide" style="margin-top: 3rem;">
                 <h2>Ultimate Guide to Customizing Twitch Chat Overlays in OBS</h2>
                 <p>Most streamers rely on third-party widgets like Streamlabs or StreamElements to display their Twitch or YouTube chat on screen. However, the default chat box styles are incredibly basic. By injecting <strong>Custom CSS</strong> directly into your OBS Browser Source, you can completely transform the look and feel of your chat to match your unique brand identity.</p>
                 <p>Our <strong>Twitch Chat Overlay CSS Editor</strong> is a free visual tool designed for streamers with zero coding knowledge. Simply tweak the sliders for font size, border radius, background opacity, and text outlines, and instantly watch the live preview update. Once you're satisfied with your custom chat widget, generate the CSS code and paste it into OBS Studio.</p>
-                
+
                 <h3>How to use Custom CSS for Twitch Chat in OBS Studio</h3>
                 <ol>
                     <li>Use the controls above to design your perfect transparent chat box overlay.</li>
@@ -311,41 +299,21 @@
                 </div>
             </article>
         </main>
+        <nav class="studio-next" aria-label="Related tools"><strong>Continue your setup</strong><a href="/overlay-generator/">Create a matching frame →</a><a href="/">Make a webcam mask →</a></nav>
 
         <!-- Footer -->
-        <footer class="footer">
-            <p>Free OBS Tools & Generators | No signup required | <a href="/privacy-policy.html"
-                    style="color: var(--accent-primary, #9146ff);">Privacy Policy</a></p>
-            <div style="margin-top: 15px; font-size: 0.85em; line-height: 1.8;">
-                <p><strong style="color: #a78bfa;">OBS Calculators:</strong>
-                    <a href="/can-i-stream/" style="color: #9146ff;">Can I Stream?</a> |
-                    <a href="/bitrate-calculator/" style="color: #9146ff;">Bitrate</a> |
-                    <a href="/recording-size-calculator/" style="color: #9146ff;">Recording Size</a> |
-                    <a href="/quality-checker/" style="color: #9146ff;">Quality Checker</a> |
-                    <a href="/aspect-ratio-calculator/" style="color: #9146ff;">Aspect Ratio</a>
-                </p>
-                <p><strong style="color: #a78bfa;">Generators & Assets:</strong>
-                    <a href="/" style="color: #9146ff;">Webcam Mask</a> |
-                    <a href="/twitch-panel-generator/" style="color: #9146ff;">Twitch Panels</a> |
-                    <a href="/settings-generator/" style="color: #9146ff;">Settings Generator</a> |
-                    <a href="/overlay-generator/" style="color: #9146ff;">Overlay Generator</a> |
-                    <a href="/starting-screen/" style="color: #9146ff;">Starting Screen</a> |
-                    <a href="/stream-schedule/" style="color: #9146ff;">Stream Schedule</a> |
-                    <a href="/vertical-stream-layout/" style="color: #9146ff;">Vertical Layout</a> |
-                    <a href="/chat-overlay-editor/" style="color: #9146ff;">Chat Overlay CSS</a> |
-                    <a href="/emote-text-maker/" style="color: #9146ff;">Emote Maker</a>
-                </p>
-                <p><strong style="color: #a78bfa;">Legal:</strong>
-                    <a href="/privacy-policy.html" style="color: #9146ff;">Privacy Policy</a> |
-                    <a href="/terms.html" style="color: #9146ff;">Terms of Service</a> |
-                    <a href="/about.html" style="color: #9146ff;">About Us</a> |
-                    <a href="/contact.html" style="color: #9146ff;">Contact</a>
-                </p>
-                <p><strong style="color: #a78bfa;">Useful Utilities:</strong>
-                    <a href="/countdown-timer/" style="color: #9146ff;">Countdown Timer</a> |
-                    <a href="/hotkey-reference/" style="color: #9146ff;">OBS Hotkeys</a> |
-                    <a href="/blog/" style="color: #9146ff;">Blog</a>
-                </p>
+        <footer class="studio-footer" id="directory">
+            <details>
+                <summary>All tools and guides</summary>
+                <div class="studio-directory">
+                    <div><strong>Stream design</strong><a href="/">OBS Webcam Mask Generator</a><a href="/starting-screen/">Starting Soon Screen Maker</a><a href="/overlay-generator/">Stream Overlay Generator</a><a href="/countdown-timer/">Stream Countdown Timer</a><a href="/chat-overlay-editor/">Chat Overlay CSS Editor</a><a href="/vertical-stream-layout/">Vertical Stream Layout Generator</a><a href="/twitch-panel-generator/">Twitch panels</a><a href="/kick-chat-overlay-obs/">Kick chat</a><a href="/stream-schedule/">Stream schedule</a></div>
+                    <div><strong>Camera & video</strong><a href="/obs-background-removal/">OBS background removal</a><a href="/webcam-background-blur/">Webcam blur</a><a href="/virtual-background-no-green-screen/">Virtual background</a><a href="/remove-video-background/">Video background removal</a><a href="/segforge/">SegForge</a></div>
+                    <div><strong>Setup & recording</strong><a href="/settings-generator/">OBS settings</a><a href="/bitrate-calculator/">Bitrate</a><a href="/quality-checker/">Quality checker</a><a href="/aspect-ratio-calculator/">Aspect ratio</a><a href="/recording-size-calculator/">Recording size</a><a href="/can-i-stream/">Hardware checker</a><a href="/hotkey-reference/">OBS hotkeys</a><a href="/mynofi/">Recording alerts</a></div>
+                    <div><strong>Channel tools</strong><a href="/stream-analyzer/">Stream analyzer</a><a href="/twitch-emote-resizer/">Emote resizer</a><a href="/emote-text-maker/">Emote text</a><a href="/twitch-title-generator/">Twitch titles</a><a href="/guides/">Guides</a><a href="/glossary/">Glossary</a><a href="/blog/">Blog</a></div>
+                </div>
+            </details>
+            <div class="studio-info"><span>Built by <a href="/about.html">Nikhil Agarwal</a> · Independent of the OBS Project</span>
+                <a href="/contact.html">Report a problem</a><a href="/privacy-policy.html">Privacy</a><a href="/terms.html">Terms</a>
             </div>
         </footer>
     </div>
