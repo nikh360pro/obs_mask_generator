@@ -60,3 +60,50 @@ dialog::backdrop{background:#070810dd}.sceneHead{display:flex;gap:10px;align-ite
 @media(max-width:1070px){.shelf{gap:13px}.choice{font-size:11px}.grid{grid-template-columns:minmax(0,1fr) 322px}.tools label{display:none}.choice span{margin-inline:1px}.top p{font-size:15px}.free{flex-wrap:wrap}.free button{margin-left:0}.info{gap:28px}}
 @media(max-width:900px){.shelf,.grid,.info{grid-template-columns:1fr}.shelf{gap:6px}.choice{font-size:14px}.choice span{margin-inline:6px}.top{flex-wrap:wrap}.info{margin:36px 0}.top a{font-size:14px;padding:10px 15px}#desc{max-width:none}#prices{max-width:560px}.grid{gap:20px}.price{line-height:1.6}#name{font-size:32px}.top{margin:22px 0 16px}}
 @media(max-width:620px){header{padding:14px 0;gap:5px}.brand{font-size:15px;gap:7px}nav{font-size:13px}nav a:not(:nth-child(2)){display:none}.choice{font-size:12px}.top p{font-size:14px}#mode{display:none}.top h1{font-size:29px}.tools{gap:8px}.tools button,.tools select,.segment button{padding:7px 11px;font-size:13px}#pause{right:7px;bottom:7px;padding:5px 9px;font-size:11px}#stage{border-radius:13px}.row{flex:auto;justify-content:space-between}.tools #choose{width:100%}.choice span{margin-inline:2px}.collections-title{flex-wrap:wrap;gap:5px}.free{padding:16px;gap:10px}.free img{display:none}.free .sample{padding:11px 14px}#photoTools{gap:8px}#photoTools span{order:3}footer{gap:15px}.info{font-size:14px}footer a:first-child{width:100%}#collection{margin:26px 0}.price{font-size:15px}}
+
+/* Frame fitting and pack selection */
+#webcam {display:block; width:100%; height:100%; object-fit:cover; transform:scaleX(-1)}
+.inputChoice {display:flex; gap:8px; flex-wrap:wrap}
+.inputChoice button {flex:1 0 auto}
+#live {background:#ddd3ff; color:#21163d}
+#live[aria-pressed=true] {background:#ffd8cd}
+#privacyNote,#support {font-size:13px; margin-top:11px; color:var(--muted)}
+#support a {text-decoration:underline; color:var(--lavender)}
+#cta {display:grid; gap:11px; grid-template-columns:minmax(0,1fr)}
+#cta a {text-align:center; padding:12px 7px; line-height:1.35; font-weight:700}
+#cta a:last-child:not(:first-child) {background:#302843; color:#eee8ff; border-color:#a88be4}
+#cta a:hover {filter:brightness(1.14)}
+#prices {border:0; padding:4px 0 0}
+.price span {color:#9ae9c9; font-size:13px}
+#members {margin-top:6px; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px}
+#members button {display:block; padding:3px 3px 6px; font-size:12px; line-height:1.35; text-align:center}
+#members button[aria-pressed=true]{border-color:var(--accent)}
+#members img {display:block; width:100%; height:auto; margin-bottom:5px; border-radius:7px}
+#orbit {scroll-margin:30px; flex-wrap:wrap; gap:24px}
+.orbitDemo {position:relative; width:162px; flex-shrink:0}
+.orbitSample {position:relative; aspect-ratio:1; filter:drop-shadow(0 0 9px #a589ff60)}
+.orbitSample:before {content:''; position:absolute; inset:6%; border-radius:50%; background:url(preview/moonlit-library/room.webp) 86% center/auto 100%;
+    animation:orbitScene 9s ease-in-out infinite alternate paused}
+.orbitSample.moving:before {animation-play-state:running}
+@keyframes orbitScene {to {background-size:auto 114%; background-position:80% 54%}}
+#orbitLoop {position:relative; width:100%; height:100%; display:block; clip-path:circle(46%); mix-blend-mode:screen}
+#orbitPlay {position:absolute; right:0; bottom:0; background:#191524; font-size:12px; min-height:30px; padding:6px 10px}
+.orbitCopy {flex:1 1 320px}
+.orbitCopy p+p {color:#9ae9c9; font-weight:600}
+.orbitActions {display:grid; gap:10px}
+.orbitActions button {width:100%}
+@media(max-width:1080px){
+    .inputChoice {flex:1}
+    #orbit {gap:15px}
+    .orbitDemo {width:140px}
+}
+@media(max-width:620px){
+    .inputChoice {width:100%; flex-wrap:nowrap}
+    .tools #choose {width:auto}
+    #orbit {justify-content:center; text-align:center}
+    .orbitDemo {width:180px}
+    .orbitActions {width:100%}
+    .orbitActions .sample {font-size:13px}
+    #members button {font-size:11px}
+    .price {gap:4px; flex-wrap:wrap}
+}

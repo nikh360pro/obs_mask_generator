@@ -12,21 +12,21 @@
 <meta property="og:description" content="Try the frame on your photo, then take the free Orbit set into OBS.">
 <meta property="og:image" content="https://obsmaskgenerator.com/webcam-frames/preview/rainy-cottage/scene.webp">
 <meta property="og:url" content="https://obsmaskgenerator.com/webcam-frames/">
-<link rel="stylesheet" href="./frames.css">
+<link rel="stylesheet" href="./frames.css?v=2">
 <script src="/components.js?v=frames1" defer></script>
-<script src="./frames.js" defer></script>
+<script src="./frames.js?v=2" defer></script>
 </head>
 <body>
 <header><a href="/" class="brand"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="#ae94ff"/><circle cx="16" cy="16" r="9" fill="#15131f"/><path fill="#fff" d="M16 7a9 9 0 0 0 0 18z"/></svg>OBS Mask Generator</a><nav><a href="/">Free masks</a><a href="#collection">All designs</a><a href="#setup">OBS setup</a></nav></header>
 <main>
-<div class="top"><div><h1>Animated webcam frames for OBS</h1><p>Pick a shape and try your photo. Your image stays in this browser.</p></div>
-<a class="sample" href="./orbit-obs-frames.zip" download data-free><svg width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Download free Orbit set</a></div>
+<div class="top"><div><h1>Animated webcam frames for OBS</h1><p>Try your webcam or photo in six shapes. Your preview stays on this device.</p></div>
+<a class="sample" href="#orbit"><svg width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Get 6 free frames</a></div>
 <div class="grid" id="studio">
 <section class="try" aria-label="Preview your webcam frame">
 <div id="stage">
 <div id="background"></div>
 <div id="camera">
-<div id="opening"><img alt="" id="photo" src="preview/rainy-cottage/room.webp"></div>
+<div id="opening"><video id="webcam" muted playsinline hidden aria-label="Your live camera"></video><img alt="" id="photo" src="preview/rainy-cottage/room.webp"></div>
 <img id="still" alt="" src="preview/rainy-cottage/circle.webp">
 <video muted playsinline loop id="motion" aria-label="Animated webcam frame preview" hidden></video>
 </div>
@@ -36,7 +36,8 @@
 <div class="tools"><div class="row"><label for="shape">Shape</label><select id="shape">
 <option value="circle">Circle</option><option value="wide">Wide 16:9</option><option value="hexagon">Hexagon</option><option value="square">Square</option><option value="portrait">Portrait 9:16</option><option value="classic">Classic 4:3</option>
 </select><div id="trim" class="segment"><button aria-pressed="true" id="decor">Decor</button><button aria-pressed="false" id="clean">Clean</button></div></div>
-<button id="choose"><svg viewBox="0 0 24 24" width="17" height="17" stroke="currentColor" stroke-width="1.7" fill="none" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m4 19 5-5 3 3 5-6 4 5"/></svg>Try my photo</button><input type="file" hidden id="upload" accept="image/png,image/jpeg,image/webp"></div>
+<div class="inputChoice"><button id="live" aria-describedby="privacyNote">Try webcam</button><button id="choose"><svg viewBox="0 0 24 24" width="17" height="17" stroke="currentColor" stroke-width="1.7" fill="none" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m4 19 5-5 3 3 5-6 4 5"/></svg>Try my photo</button><input type="file" hidden id="upload" accept="image/png,image/jpeg,image/webp"></div></div>
+<p id="privacyNote">Camera off · Video only, no audio. Nothing is recorded or uploaded.</p>
 <div id="photoTools" hidden><label>Zoom <input type="range" id="zoom" min="1" max="2.4" step=".05" value="1"></label><span>Drag to reposition</span><button id="remove">Remove photo</button></div>
 <p role="status" id="msg"></p>
 <button type="button" id="seeScene" aria-haspopup="dialog">Preview the matching Starting Soon screen <span aria-hidden="true">↗</span></button>
@@ -51,13 +52,15 @@
 <h2 id="name" aria-live="polite">Rainy Cottage</h2>
 <p id="desc">A sleeping cat, amber lamplight and rain on the window.</p>
 <ul id="benefits"><li>12 animated borders in six shapes</li><li>Matching PNG masks and still frames</li><li>4K scenes, alerts, transitions and timer</li></ul>
-<div id="prices">
-<div class="price"><span>One complete pack</span><b>$4.99 USD</b></div>
-<div class="price"><span id="trio">Cozy Cottage trio</span><b>$9.99 USD</b></div>
-<p class="hint" id="members"></p>
-</div>
 <div id="cta"></div>
+<template id="bundle">
+<div id="prices">
+<div class="price"><strong id="trio"></strong><span>Save $4.98</span></div>
+<div id="members"></div>
+</div>
+</template>
 <small id="status"></small>
+<p id="support">One creator license · Monetized streams welcome · <a href="/contact.html">Order support</a></p>
 </aside></div>
 <noscript><p>Enable JavaScript to switch frame styles. The free Orbit ZIP and installation steps work without JavaScript.</p></noscript>
 <section id="collection"><div class="collections-title"><h2>Choose a design</h2><small>One style per trio · Save $4.98</small></div>
@@ -67,9 +70,15 @@
 <div class="family"><h3>Dark Minimal</h3><div class="choices"><button class="choice" data-design="liquid-chrome" aria-pressed="false"><img src="preview/liquid-chrome/room.webp" alt="" loading="lazy" width="320" height="180"><span>Liquid Chrome</span></button><button class="choice" data-design="obsidian-wave" aria-pressed="false"><img src="preview/obsidian-wave/room.webp" alt="" loading="lazy" width="320" height="180"><span>Obsidian Wave</span></button><button class="choice" data-design="prism-glass" aria-pressed="false"><img src="preview/prism-glass/room.webp" alt="" loading="lazy" width="320" height="180"><span>Prism Glass</span></button></div></div>
 </div></section>
 <section class="free" id="orbit">
-<img alt="Orbit lilac and aqua circle" src="preview/orbit-circle.webp" loading="lazy" width="80" height="80">
-<div><h2>Start free with Orbit</h2><p>Six lilac and aqua frames with transparent WebM loops, still PNGs and matching masks. No sign-up required.</p></div>
-<button id="freeTry">Try Orbit</button><a class="sample" href="orbit-obs-frames.zip" data-free download>Free ZIP · 1.75 MB</a></section>
+<div class="orbitDemo">
+<div class="orbitSample"><video id="orbitLoop" muted loop playsinline preload="none" poster="preview/orbit-circle.webp" aria-label="Orbit animated circle frame over a sample scene"></video></div>
+<button id="orbitPlay" aria-label="Pause Orbit animation">Pause</button>
+</div>
+<div class="orbitCopy"><h2>6 free animated webcam frames</h2>
+<p>Orbit includes circle, square, hexagon, portrait, widescreen and classic 4:3 frames. Get 6 transparent WebM loops, 6 still PNGs, 6 matching masks and setup instructions.</p>
+<p>Free to use on stream · No email or payment required</p>
+<small>Sample background shown for preview only.</small></div>
+<div class="orbitActions"><a class="sample" href="orbit-obs-frames.zip" data-free download>Download free ZIP · 1.75 MB</a><button id="freeTry">Preview Orbit in the editor</button></div></section>
 <section class="info" id="setup">
 <div><h2>How to add a webcam frame in OBS</h2>
 <ol><li>Extract the ZIP. Crop your camera to the aspect ratio of the included mask.</li>

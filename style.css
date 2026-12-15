@@ -1267,6 +1267,26 @@ body {
     font-size: 14px;
     text-decoration: none;
 }
+.frames-shop {
+    display:flex; align-items:center; gap:20px; padding:14px 20px; margin:0 0 20px;
+    background:linear-gradient(105deg,#352452,#211e35 68%); border:1px solid #695396;
+    border-radius:16px; text-decoration:none; color:#fff; line-height:1.35;
+}
+.frames-shop:hover,.frames-shop:focus-visible {border-color:#c6b0ff}
+.frames-art {display:flex; padding-left:14px}
+.frames-art img {width:56px; height:56px; border:2px solid #dbbfff; border-radius:50%; object-fit:cover; object-position:86% center; margin-left:-14px}
+.frames-art img:first-child {border-color:#ffca88}
+.frames-art img:last-child {border-color:#b0e5ff}
+.frames-shop strong {font-size:20px; letter-spacing:-.5px}
+.frames-shop small {display:block; margin-top:3px; font-size:14px; color:#ded5f2}
+.frames-shop b {margin-left:auto; background:#cebeff; color:#21143d; padding:11px 18px; border-radius:10px; font-size:15px; white-space:nowrap}
+@media(max-width:775px){
+    .frames-shop {display:grid; grid-template-columns:1fr auto; padding:13px; gap:10px; margin-bottom:14px}
+    .frames-shop span:nth-child(2) {grid-column:1/-1; grid-row:1}
+    .frames-art img {width:40px;height:40px}
+    .frames-shop strong {font-size:18px}
+    .frames-shop b {font-size:13px;padding:10px}
+}
 #frame-offer:hover { border-color: #c5b4ff; }
 #frame-offer small { display: block; color: #cec5e0; font-size: 13px; }
 #frame-offer img { object-fit: contain; }

@@ -43,7 +43,8 @@
         if(location.hostname !== 'obsmaskgenerator.com') return;
         function gtag() { window.dataLayer.push(arguments); }
         if (Array.isArray(window.dataLayer)) gtag('event', event, {
-            send_to:'G-C84663S6K3', frame_shape:shape.value, frame_design:design(), ...params
+            send_to:'G-C84663S6K3', frame_shape:shape.value, frame_design:design(),
+            frame_entry:query.get('from')==='homepage' ? 'homepage_feature' : 'other', ...params
         });
     }
     function photoTransform(){
@@ -62,8 +63,8 @@
         $('background').style.backgroundImage = 'url("'+room+'")';
         if(!blob) photo.src = room;
         photo.style.objectPosition = blob ? 'center' : '86% 54%';
-        opening.classList.toggle('custom',!!blob);
-        $('photoTools').hidden = !blob;
+        opening.classList.toggle('custom',!!blob && cam.hidden);
+        $('photoTools').hidden = !blob || !cam.hidden;
         $('camera').style.width = (88*9/16*(w+2*pad)/(h+2*pad))+'%';
         opening.style.inset = (100*pad/(h+2*pad))+'% '+(100*pad/(w+2*pad))+'%';
         const radius = free ? 26 : [48,18,8][Math.floor(selected/3)];
@@ -106,7 +107,7 @@
         const product = products[key];
         if(!/^pdt_[a-zA-Z0-9]+$/.test(product)) return;
         const link = document.createElement('a');
-        link.textContent = label+' · $'+price.toFixed(2);
+        link.textContent = label+' · $'+price.toFixed(2)+' USD';
         link.href = 'https://checkout.dodopayments.com/buy/'+product+'?quantity=1';
         link.setAttribute('aria-label','Buy '+title+' for $'+price.toFixed(2)+' USD');
         link.addEventListener('click',()=>metric('begin_checkout',{currency:'USD',value:price,items:[{item_id:key,item_name:title,price,quantity:1}]}));
@@ -119,7 +120,7 @@
         document.documentElement.style.setProperty('--accent',palette[selected]||'#c8baff');
         $('name').textContent = name;
         $('desc').textContent = free ? 'A soft band of lilac and aqua light moves around your camera.' : stories[selected];
-        $('seeScene').hidden = $('benefits').hidden = $('prices').hidden = free;
+        $('seeScene').hidden = $('benefits').hidden = $('support').hidden = free;
         $('cta').replaceChildren();
         if(free){
             const a=document.createElement('a');
@@ -127,12 +128,23 @@
             a.onclick=()=>metric('orbit_download');$('cta').append(a);
             $('status').textContent='Six shapes · WebM, PNG and matching masks · 1.75 MB ZIP';
         }else{
-            $('trio').textContent = family+' trio';
-            $('members').textContent='Trio includes '+cards.slice(group*3,group*3+3).map(c=>c.textContent.trim()).join(' + ')+'.';
-            button('Buy pack',design(),name,4.99);
-            button('Buy trio',family.toLowerCase().replaceAll(' ','-'),family+' trio',9.99);
+            button('Buy '+name,design(),name,4.99);
+            $('cta').append($('bundle').content.cloneNode(true));
+            $('trio').textContent = family+' · 3 packs';
+            for (const card of cards.slice(group*3,group*3+3)) {
+                const item = document.createElement('button');
+                const title = card.textContent.trim();
+                item.type = 'button';
+                item.append(card.querySelector('img').cloneNode(),document.createTextNode(title));
+                item.setAttribute('aria-label','Preview '+title);
+                item.setAttribute('aria-pressed',card===cards[selected]);
+                item.onclick=()=>{card.click();$('shape').focus({preventScroll:true})};
+                $('members').append(item);
+            }
+            button('Buy all 3 '+family+' packs',family.toLowerCase().replaceAll(' ','-'),family+' trio',9.99);
+            $('cta').lastElementChild.setAttribute('aria-describedby','members');
             $('status').textContent = $('cta').children.length ?
-                'Pay once via Dodo Payments · SaveTimeTools. Final currency and taxes shown at checkout. Download links by email.' :
+                'One-time payment via Dodo Payments (SaveTimeTools). Download links by email. Local currency and taxes shown at checkout.' :
                 'Paid downloads are being prepared. Try Orbit for free below.';
         }
         cards.forEach((c,i)=>c.setAttribute('aria-pressed',selected===i));
@@ -172,8 +184,94 @@
         else {video.play().catch(()=>renderFrame());$('pause').textContent='Pause'}
     };
     reduced.onchange=()=>{paused=reduced.matches;renderFrame()};
+    const cam = $('webcam'), live = $('live');
+    let cameraRequest = 0, starting = false;
+    function releaseCamera() {
+        ++cameraRequest;
+        starting = false;
+        cam.srcObject?.getTracks().forEach(track=>track.stop());
+        cam.srcObject = null;
+        cam.hidden = true;
+        photo.hidden = false;
+        $('photoTools').hidden = !blob;
+        opening.classList.toggle('custom',!!blob);
+        live.textContent = 'Try webcam';
+        live.setAttribute('aria-pressed','false');
+        $('privacyNote').textContent = 'Camera off · Video only, no audio. Nothing is recorded or uploaded.';
+    }
+    live.onclick = async () => {
+        $('msg').textContent = '';
+        if (starting || cam.srcObject) return releaseCamera();
+        if (!navigator.mediaDevices?.getUserMedia) {
+            $('msg').textContent='Camera preview requires a supported browser on HTTPS. You can still try a photo.';
+            return;
+        }
+        const request = ++cameraRequest;
+        starting = true;
+        live.textContent = 'Cancel webcam';
+        $('privacyNote').textContent = 'Allow camera access in your browser to preview. No microphone needed.';
+        try {
+            const stream = await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:false});
+            if (request!==cameraRequest || document.hidden) {
+                stream.getTracks().forEach(t=>t.stop());
+                if(request===cameraRequest) releaseCamera();
+                return;
+            }
+            cam.srcObject = stream;
+            stream.getVideoTracks()[0].onended = () => {
+                if (request!==cameraRequest) return;
+                releaseCamera();
+                $('msg').textContent='Camera disconnected. Try again or choose a photo.';
+            };
+            await cam.play();
+            if (request!==cameraRequest) return;
+            starting = false;
+            cam.hidden = false;
+            photo.hidden = true;
+            $('photoTools').hidden = true;
+            opening.classList.remove('custom');
+            live.textContent = 'Stop webcam';
+            live.setAttribute('aria-pressed','true');
+            $('privacyNote').textContent = 'Camera on · Mirrored preview only. Nothing is recorded or uploaded.';
+        } catch(err) {
+            if (request!==cameraRequest) return;
+            releaseCamera();
+            $('msg').textContent=err.name==='NotAllowedError'
+                ? 'Camera access was blocked. Allow it in site settings or try a photo.'
+                : 'Camera unavailable. Check the connection or close other camera apps, then try again.';
+        }
+    };
+    document.addEventListener('visibilitychange',()=>{if(document.hidden)releaseCamera()});
+    window.addEventListener('pagehide',releaseCamera);
+    document.addEventListener('click',event=>{
+        if(event.target.closest('a[href]:not([download]):not([href^="#"])'))releaseCamera();
+    });
+
+    const orbit = $('orbitLoop'), toggle = $('orbitPlay');
+    let orbitPaused = reduced.matches, inView = false;
+    function syncOrbit() {
+        const play = !orbitPaused && inView && !document.hidden;
+        toggle.textContent = orbitPaused ? 'Play' : 'Pause';
+        toggle.setAttribute('aria-label',toggle.textContent+' Orbit animation');
+        orbit.parentElement.classList.toggle('moving',play && !reduced.matches);
+        if (!play) { orbit.pause(); return; }
+        if (!orbit.hasAttribute('src')) orbit.src = 'preview/orbit-circle.webm';
+        orbit.play().catch(e=>{
+            if(e.name==='AbortError')return;
+            orbitPaused=true;
+            syncOrbit();
+            if(orbit.error)toggle.hidden=true;
+        });
+    }
+    toggle.onclick=()=>{orbitPaused=!orbitPaused;syncOrbit()};
+    reduced.addEventListener('change',()=>{orbitPaused=reduced.matches;syncOrbit()});
+    document.addEventListener('visibilitychange',syncOrbit);
+    if('IntersectionObserver' in window){
+        new IntersectionObserver(([entry])=>{inView=entry.isIntersecting;syncOrbit()}).observe(orbit);
+    }else{inView=true;syncOrbit()}
     $('choose').onclick=()=>$('upload').click();
     function replacePhoto(url){
+        releaseCamera();
         if(blob) URL.revokeObjectURL(blob);
         blob=url; x=0;y=0;$('zoom').value=1;photoTransform();
         if(blob)photo.src=blob;
@@ -192,7 +290,7 @@
     $('remove').onclick=()=>replacePhoto('');
     $('zoom').oninput=photoTransform;
     opening.onpointerdown=e=>{
-        if(!blob)return;
+        if(!blob || !cam.hidden)return;
         opening.setPointerCapture(e.pointerId);
         if(+$('zoom').value===1) $('zoom').value=1.25;
         drag=[e.clientX,e.clientY,x,y];
@@ -205,4 +303,5 @@
     };
     opening.onlostpointercapture=()=>{drag=null};
     show(false);
+    if(query.get('from')==='homepage') metric('frame_store_visit');
 })();
