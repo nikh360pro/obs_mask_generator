@@ -196,11 +196,14 @@ const ctx = elements.canvas.getContext('2d');
 
 let isDrawScheduled = false;
 
-/**
- * Schedule a draw on the next animation frame
- * Optimizes INP by preventing main thread blocking during rapid inputs
- */
+function hideFrameOffer() {
+    const offer = document.getElementById('frame-offer');
+    if (offer) offer.hidden = true;
+}
+
+/** Schedule a single draw on the next animation frame during rapid inputs. */
 function requestDraw() {
+    hideFrameOffer();
     if (!isDrawScheduled) {
         isDrawScheduled = true;
         requestAnimationFrame(() => {
@@ -599,6 +602,7 @@ function updateZoomButtons() {
  * Apply a preset configuration
  */
 function applyPreset(presetName) {
+    hideFrameOffer();
     const preset = presets[presetName];
     if (!preset) return;
 
@@ -630,8 +634,23 @@ function applyPreset(presetName) {
 }
 
 /**
- * Download canvas as PNG
+ * Suggest a matching shape after the free download.
  */
+function previewWebcamFrames() {
+    const offer = document.getElementById('frame-offer');
+    if (!offer) return;
+    const ratio = config.width / config.height;
+    // Suggest a standard opening. The download still uses the exact custom mask.
+    let kind = ratio < 0.8 ? 'portrait' : ratio < 1.15 ? 'square' : ratio < 1.55 ? 'classic' : 'wide';
+    if (config.shape === 'ellipse' && Math.abs(ratio - 1) < 0.12) kind = 'circle';
+    if (config.shape === 'polygon' && config.polygonSides === 6) kind = 'hexagon';
+    offer.href = '/webcam-frames/?shape=' + kind;
+    offer.querySelector('strong').textContent = 'Try animated ' + kind + ' frames';
+    offer.querySelector('img').src = '/webcam-frames/preview/orbit-' + kind + '.webp';
+    offer.hidden = false;
+}
+
+/** Download the canvas as a PNG. */
 function downloadCanvas(canvas, filename) {
     const link = document.createElement('a');
     link.download = filename;
@@ -897,6 +916,7 @@ function setupEventListeners() {
         
         config.isDownloading = false;
         draw(); // Restore transparent preview if webcam is active
+        previewWebcamFrames();
 
     });
 

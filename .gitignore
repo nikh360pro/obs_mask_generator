@@ -15,3 +15,7 @@ node_modules/
 /User_behaviour.csv
 /obsmaskgenerator.com-*.xlsx
 /MONETIZATION_PROGRESS.md
+
+# Private local merchant configuration and traffic exports
+/dodo_payment_api*
+/Pages_and_screens_*.csv

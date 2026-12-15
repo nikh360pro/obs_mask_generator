@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Animated Webcam Frames for OBS | Free WebM & PNG Download</title>
+<meta name="description" content="Try animated webcam frames on your photo. Get six free Orbit frames for OBS with matching masks or choose one of nine complete 4K stream packs.">
+<link rel="canonical" href="https://obsmaskgenerator.com/webcam-frames/">
+<link rel="icon" href="/favicon.svg">
+<meta name="theme-color" content="#101116">
+<meta property="og:title" content="Animated webcam frames for OBS">
+<meta property="og:description" content="Try the frame on your photo, then take the free Orbit set into OBS.">
+<meta property="og:image" content="https://obsmaskgenerator.com/webcam-frames/preview/rainy-cottage/scene.webp">
+<meta property="og:url" content="https://obsmaskgenerator.com/webcam-frames/">
+<link rel="stylesheet" href="./frames.css">
+<script src="/components.js?v=frames1" defer></script>
+<script src="./frames.js" defer></script>
+</head>
+<body>
+<header><a href="/" class="brand"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="#ae94ff"/><circle cx="16" cy="16" r="9" fill="#15131f"/><path fill="#fff" d="M16 7a9 9 0 0 0 0 18z"/></svg>OBS Mask Generator</a><nav><a href="/">Free masks</a><a href="#collection">All designs</a><a href="#setup">OBS setup</a></nav></header>
+<main>
+<div class="top"><div><h1>Animated webcam frames for OBS</h1><p>Pick a shape and try your photo. Your image stays in this browser.</p></div>
+<a class="sample" href="./orbit-obs-frames.zip" download data-free><svg width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Download free Orbit set</a></div>
+<div class="grid" id="studio">
+<section class="try" aria-label="Preview your webcam frame">
+<div id="stage">
+<div id="background"></div>
+<div id="camera">
+<div id="opening"><img alt="" id="photo" src="preview/rainy-cottage/room.webp"></div>
+<img id="still" alt="" src="preview/rainy-cottage/circle.webp">
+<video muted playsinline loop id="motion" aria-label="Animated webcam frame preview" hidden></video>
+</div>
+<div class="onstage" id="mode">Frame preview</div>
+<button id="pause" class="onstage" type="button">Pause</button>
+</div>
+<div class="tools"><div class="row"><label for="shape">Shape</label><select id="shape">
+<option value="circle">Circle</option><option value="wide">Wide 16:9</option><option value="hexagon">Hexagon</option><option value="square">Square</option><option value="portrait">Portrait 9:16</option><option value="classic">Classic 4:3</option>
+</select><div id="trim" class="segment"><button aria-pressed="true" id="decor">Decor</button><button aria-pressed="false" id="clean">Clean</button></div></div>
+<button id="choose"><svg viewBox="0 0 24 24" width="17" height="17" stroke="currentColor" stroke-width="1.7" fill="none" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m4 19 5-5 3 3 5-6 4 5"/></svg>Try my photo</button><input type="file" hidden id="upload" accept="image/png,image/jpeg,image/webp"></div>
+<div id="photoTools" hidden><label>Zoom <input type="range" id="zoom" min="1" max="2.4" step=".05" value="1"></label><span>Drag to reposition</span><button id="remove">Remove photo</button></div>
+<p role="status" id="msg"></p>
+<button type="button" id="seeScene" aria-haspopup="dialog">Preview the matching Starting Soon screen <span aria-hidden="true">↗</span></button>
+<dialog id="scene" aria-labelledby="sceneName">
+<div class="sceneHead"><h2 id="sceneName">Starting Soon</h2><button id="closeScene" autofocus>Close</button></div>
+<img id="sceneImage" alt="" width="960" height="540">
+<p>Still preview of the 4K animation included in this pack.</p>
+</dialog>
+</section>
+<aside aria-label="Design details">
+<div id="group" class="eyebrow">Cozy Cottage</div>
+<h2 id="name" aria-live="polite">Rainy Cottage</h2>
+<p id="desc">A sleeping cat, amber lamplight and rain on the window.</p>
+<ul id="benefits"><li>12 animated borders in six shapes</li><li>Matching PNG masks and still frames</li><li>4K scenes, alerts, transitions and timer</li></ul>
+<div id="prices">
+<div class="price"><span>One complete pack</span><b>$4.99 USD</b></div>
+<div class="price"><span id="trio">Cozy Cottage trio</span><b>$9.99 USD</b></div>
+<p class="hint" id="members"></p>
+</div>
+<div id="cta"></div>
+<small id="status"></small>
+</aside></div>
+<noscript><p>Enable JavaScript to switch frame styles. The free Orbit ZIP and installation steps work without JavaScript.</p></noscript>
+<section id="collection"><div class="collections-title"><h2>Choose a design</h2><small>One style per trio · Save $4.98</small></div>
+<div class="shelf">
+<div class="family"><h3>Cozy Cottage</h3><div class="choices"><button class="choice" data-design="rainy-cottage" aria-pressed="true"><img src="preview/rainy-cottage/room.webp" alt="" loading="lazy" width="320" height="180"><span>Rainy Cottage</span></button><button class="choice" data-design="bloom-room" aria-pressed="false"><img src="preview/bloom-room/room.webp" alt="" loading="lazy" width="320" height="180"><span>Bloom Room</span></button><button class="choice" data-design="moonlit-library" aria-pressed="false"><img src="preview/moonlit-library/room.webp" alt="" loading="lazy" width="320" height="180"><span>Moonlit Library</span></button></div></div>
+<div class="family"><h3>Retro Desktop</h3><div class="choices"><button class="choice" data-design="peach-desktop" aria-pressed="false"><img src="preview/peach-desktop/room.webp" alt="" loading="lazy" width="320" height="180"><span>Peach Desktop</span></button><button class="choice" data-design="neon-arcade" aria-pressed="false"><img src="preview/neon-arcade/room.webp" alt="" loading="lazy" width="320" height="180"><span>Neon Arcade</span></button><button class="choice" data-design="pocket-stereo" aria-pressed="false"><img src="preview/pocket-stereo/room.webp" alt="" loading="lazy" width="320" height="180"><span>Pocket Stereo</span></button></div></div>
+<div class="family"><h3>Dark Minimal</h3><div class="choices"><button class="choice" data-design="liquid-chrome" aria-pressed="false"><img src="preview/liquid-chrome/room.webp" alt="" loading="lazy" width="320" height="180"><span>Liquid Chrome</span></button><button class="choice" data-design="obsidian-wave" aria-pressed="false"><img src="preview/obsidian-wave/room.webp" alt="" loading="lazy" width="320" height="180"><span>Obsidian Wave</span></button><button class="choice" data-design="prism-glass" aria-pressed="false"><img src="preview/prism-glass/room.webp" alt="" loading="lazy" width="320" height="180"><span>Prism Glass</span></button></div></div>
+</div></section>
+<section class="free" id="orbit">
+<img alt="Orbit lilac and aqua circle" src="preview/orbit-circle.webp" loading="lazy" width="80" height="80">
+<div><h2>Start free with Orbit</h2><p>Six lilac and aqua frames with transparent WebM loops, still PNGs and matching masks. No sign-up required.</p></div>
+<button id="freeTry">Try Orbit</button><a class="sample" href="orbit-obs-frames.zip" data-free download>Free ZIP · 1.75 MB</a></section>
+<section class="info" id="setup">
+<div><h2>How to add a webcam frame in OBS</h2>
+<ol><li>Extract the ZIP. Crop your camera to the aspect ratio of the included mask.</li>
+<li>In the camera’s <b>Filters</b>, add <b>Image Mask/Blend</b>. Choose <b>Alpha Mask (Alpha Channel)</b> and load the matching mask PNG.</li>
+<li>Add the WebM as a <b>Media Source</b> above the camera. Enable <b>Loop</b>. Center the camera in the opening, then group and scale both sources.</li></ol></div>
+<div><h2>Before you download</h2>
+<details><summary>Will it match my custom mask?</summary><p>The preview uses six standard shapes. Use the mask supplied with your frame for an exact fit. Custom sizes, rounded corners and rotations from the generator may differ.</p></details>
+<details><summary>What comes in a full pack?</summary><p>Each design includes 12 animated frames, six masks, 4K Starting Soon, BRB, Ending and Offline scenes, three backdrops, five layouts, two stingers, eight alert animations, panels and an offline editor with a countdown. The clips are silent. Chat and alert events require your own service.</p></details>
+<details><summary>How do I pay and get my files?</summary><p>Dodo Payments handles checkout for SaveTimeTools. Prices here are in USD. Checkout shows the final amount, including any local taxes or currency conversion. Pay once, then check your email for download links. Each design has a smaller webcam ZIP and a complete pack ZIP. A trio gives you both files for all three designs. <a href="/contact.html">Get help with an order</a>.</p></details>
+<details><summary>What resolution do I need?</summary><p>Full scenes are 3840 × 2160. Frames fit their camera openings and can be scaled down. For lighter setups use the still PNG instead of the WebM.</p></details>
+<details><summary>Can I use them on monetized streams?</summary><p>Yes. Each license covers one creator’s channels, videos and clips. You can customize the artwork for your stream. Reselling or redistributing the files is excluded.</p></details>
+</div></section>
+</main>
+<footer><a href="/">OBS Mask Generator</a><a href="/contact.html">Support</a><a href="/privacy-policy.html">Privacy</a><a href="/terms.html">Terms</a></footer>
+</body></html>

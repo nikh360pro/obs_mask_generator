@@ -84,15 +84,9 @@ body {
     color: var(--text-primary);
     line-height: 1.5;
     min-height: 100vh;
-    padding-bottom: 60px; /* Reserve space for sticky promo banner */
     overflow-x: hidden;
 }
 
-@media (max-width: 768px) {
-    body {
-        padding-bottom: 110px; /* Taller banner on mobile */
-    }
-}
 
 /* App Container */
 .app-container {
@@ -1257,3 +1251,23 @@ body {
     font-size: 0.85rem;
     margin-top: auto;
 }
+
+/* Optional next step after a completed mask export. */
+#frame-offer:not([hidden]) {
+    display: flex;
+    align-items: center;
+    text-align: left;
+    gap: 12px;
+    width: 100%;
+    padding: 9px 14px;
+    color: #f6f2ff;
+    background: #242035;
+    border: 1px solid #494060;
+    border-radius: 12px;
+    font-size: 14px;
+    text-decoration: none;
+}
+#frame-offer:hover { border-color: #c5b4ff; }
+#frame-offer small { display: block; color: #cec5e0; font-size: 13px; }
+#frame-offer img { object-fit: contain; }
+#frame-offer span:last-child { margin-left: auto; color: #d8caff; font-size: 21px; }
