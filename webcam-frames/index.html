@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Animated Webcam Frames for OBS | Free WebM & PNG Download</title>
+<title>Animated Webcam Frames &amp; 4K Stream Packs for OBS | Free Frames</title>
 <meta name="description" content="Try animated webcam frames on your photo. Get six free Orbit frames for OBS with matching masks or choose one of nine complete 4K stream packs.">
 <link rel="canonical" href="https://obsmaskgenerator.com/webcam-frames/">
 <link rel="icon" href="/favicon.svg">
@@ -12,17 +12,41 @@
 <meta property="og:description" content="Try the frame on your photo, then take the free Orbit set into OBS.">
 <meta property="og:image" content="https://obsmaskgenerator.com/webcam-frames/preview/rainy-cottage/scene.webp">
 <meta property="og:url" content="https://obsmaskgenerator.com/webcam-frames/">
-<link rel="stylesheet" href="./frames.css?v=2">
+<link rel="stylesheet" href="./frames.css?v=3">
 <script src="/components.js?v=frames1" defer></script>
-<script src="./frames.js?v=2" defer></script>
+<script src="./frames.js?v=3" defer></script>
 </head>
 <body>
 <header><a href="/" class="brand"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="#ae94ff"/><circle cx="16" cy="16" r="9" fill="#15131f"/><path fill="#fff" d="M16 7a9 9 0 0 0 0 18z"/></svg>OBS Mask Generator</a><nav><a href="/">Free masks</a><a href="#collection">All designs</a><a href="#setup">OBS setup</a></nav></header>
 <main>
-<div class="top"><div><h1>Animated webcam frames for OBS</h1><p>Try your webcam or photo in six shapes. Your preview stays on this device.</p></div>
+<div class="top"><div><h1>OBS stream packs &amp; webcam frames</h1><p>Watch the full stream pack or try your webcam in six shapes. Your camera stays on this device.</p></div>
 <a class="sample" href="#orbit"><svg width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Get 6 free frames</a></div>
 <div class="grid" id="studio">
-<section class="try" aria-label="Preview your webcam frame">
+<section class="try" aria-label="Preview the selected stream pack">
+<div id="packNav">
+<div class="packHeading"><strong id="previewTitle"></strong><span>113 files · Preview only</span><a href="#purchase">See prices ↓</a></div>
+<div id="categoryList" aria-label="Explore this pack" role="group"></div>
+</div>
+<div id="assetViewer" hidden>
+<div id="screen">
+<img id="assetPoster" alt="">
+<video id="assetVideo" muted loop playsinline disablepictureinpicture controlslist="nodownload" hidden></video>
+<div id="clockBadge" hidden><span id="streamer"></span><b id="digits"></b></div>
+</div>
+<div class="viewerControls">
+<button id="prevAsset" aria-label="Previous asset">‹</button><strong id="assetName" aria-live="polite"></strong><button id="nextAsset" aria-label="Next asset">›</button>
+<button id="playAsset">Pause</button><button id="staticAsset">View PNG</button><button id="expandAsset">Enlarge</button>
+</div>
+<div id="timerSettings" hidden>
+<label>Channel name <input id="channelDemo" placeholder="Your channel" maxlength="18" autocomplete="off"></label>
+<label>Minutes <select id="durationDemo"><option>1</option><option selected>5</option><option>10</option><option>15</option></select></label>
+<button id="holdTimer">Pause timer</button><button id="restartTimer">Restart</button>
+</div>
+<p id="assetDetail"></p>
+</div>
+<dialog id="wideViewer" aria-label="Enlarged preview"></dialog>
+<div id="frameViewer">
+
 <div id="stage">
 <div id="background"></div>
 <div id="camera">
@@ -40,18 +64,14 @@
 <p id="privacyNote">Camera off · Video only, no audio. Nothing is recorded or uploaded.</p>
 <div id="photoTools" hidden><label>Zoom <input type="range" id="zoom" min="1" max="2.4" step=".05" value="1"></label><span>Drag to reposition</span><button id="remove">Remove photo</button></div>
 <p role="status" id="msg"></p>
-<button type="button" id="seeScene" aria-haspopup="dialog">Preview the matching Starting Soon screen <span aria-hidden="true">↗</span></button>
-<dialog id="scene" aria-labelledby="sceneName">
-<div class="sceneHead"><h2 id="sceneName">Starting Soon</h2><button id="closeScene" autofocus>Close</button></div>
-<img id="sceneImage" alt="" width="960" height="540">
-<p>Still preview of the 4K animation included in this pack.</p>
-</dialog>
+</div>
+<div id="assetRail"><h3 id="railTitle">Watch the included screens</h3><div id="assetList"></div></div>
 </section>
-<aside aria-label="Design details">
+<aside id="purchase" aria-label="Design details">
 <div id="group" class="eyebrow">Cozy Cottage</div>
 <h2 id="name" aria-live="polite">Rainy Cottage</h2>
 <p id="desc">A sleeping cat, amber lamplight and rain on the window.</p>
-<ul id="benefits"><li>12 animated borders in six shapes</li><li>Matching PNG masks and still frames</li><li>4K scenes, alerts, transitions and timer</li></ul>
+<ul id="benefits"><li>12 animated borders in six shapes</li><li>Matching PNG masks and still frames</li><li>4 animated 4K scenes and 3 backdrops</li><li>5 layouts, 8 alerts and 2 transitions</li><li>25 panels, 3 banners and 8 accents</li><li>4 chat frames, timer and offline editor</li></ul>
 <div id="cta"></div>
 <template id="bundle">
 <div id="prices">

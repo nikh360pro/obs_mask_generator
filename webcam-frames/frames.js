@@ -55,6 +55,7 @@
         photo.style.transform = 'translate('+x+'%, '+y+'%) scale('+z+')';
     }
     function renderFrame(){
+        if(section!=='Webcam')return;
         const id = ++generation;
         const free = selected < 0, kind = shape.value;
         let [w,h] = sizes[kind], pad = 96;
@@ -120,7 +121,7 @@
         document.documentElement.style.setProperty('--accent',palette[selected]||'#c8baff');
         $('name').textContent = name;
         $('desc').textContent = free ? 'A soft band of lilac and aqua light moves around your camera.' : stories[selected];
-        $('seeScene').hidden = $('benefits').hidden = $('support').hidden = free;
+        $('benefits').hidden = $('support').hidden = free;
         $('cta').replaceChildren();
         if(free){
             const a=document.createElement('a');
@@ -128,7 +129,7 @@
             a.onclick=()=>metric('orbit_download');$('cta').append(a);
             $('status').textContent='Six shapes · WebM, PNG and matching masks · 1.75 MB ZIP';
         }else{
-            button('Buy '+name,design(),name,4.99);
+            button('Buy '+name+' pack',design(),name,4.99);
             $('cta').append($('bundle').content.cloneNode(true));
             $('trio').textContent = family+' · 3 packs';
             for (const card of cards.slice(group*3,group*3+3)) {
@@ -138,7 +139,7 @@
                 item.append(card.querySelector('img').cloneNode(),document.createTextNode(title));
                 item.setAttribute('aria-label','Preview '+title);
                 item.setAttribute('aria-pressed',card===cards[selected]);
-                item.onclick=()=>{card.click();$('shape').focus({preventScroll:true})};
+                item.onclick=()=>{card.click();catButtons[groups.indexOf(section)].focus({preventScroll:true})};
                 $('members').append(item);
             }
             button('Buy all 3 '+family+' packs',family.toLowerCase().replaceAll(' ','-'),family+' trio',9.99);
@@ -149,29 +150,206 @@
         }
         cards.forEach((c,i)=>c.setAttribute('aria-pressed',selected===i));
         $('freeTry').setAttribute('aria-pressed',free);
-        renderFrame();
+        openGroup(section,item);
         if(scroll) $('studio').scrollIntoView({behavior:reduced.matches?'instant':'smooth',block:'start'});
     }
     function updateAddress(){
         const url=new URL(location.href);
         url.searchParams.set('design',design());url.searchParams.set('shape',shape.value);url.hash='';
+        if(section==='Webcam')url.searchParams.delete('view');
+        else url.searchParams.set('view',section.toLowerCase());
         if(location.protocol !== 'file:') history.replaceState(null,'',url);
     }
     cards.forEach((card,i)=>card.onclick=()=>{selected=i;show(true);updateAddress();metric('frame_preview')});
-    $('seeScene').onclick=()=>{
-        if(selected<0) return;
-        const label = $('name').textContent+' · Starting Soon';
-        $('sceneName').textContent = label;
-        $('sceneImage').alt = label+' scene';
-        $('sceneImage').src = 'preview/'+design()+'/scene.webp';
-        $('scene').showModal();
-        if(!paused) video.pause();
-        metric('scene_preview');
+    // The gallery contains only small public samples. All paths come from the pack catalog.
+    const groups = ['Webcam','Scenes','Timer','Layouts','Alerts','Transitions','Backdrops','Chat','Panels','Banners','Accents','Masks','Editor'];
+    const hints = {
+        Scenes:'4K MP4 loop and matching PNG. Watch a silent preview or switch to the still.',
+        Backdrops:'4K animated background with a matching still. Add your own text or camera in OBS.',
+        Layouts:'PNG overlay. The patterned areas are transparent for your camera, chat or gameplay.',
+        Alerts:'Animated WebM and matching PNG. Add usernames and event triggers through your alert service.',
+        Transitions:'1.4-second WebM stinger shown between two scenes. Set the OBS switch point to 700 ms.',
+        Chat:'Transparent chat frame PNG. Add your own chat widget in OBS.',
+        Panels:'Channel panel PNG · 640 × 160. Personalize the blank panel in the included editor.',
+        Banners:'Channel artwork PNG. Personalize your text in the offline editor.',
+        Accents:'Layer these decorations over your scenes. Animated versions also include still PNGs.',
+        Masks:'PNG alpha mask for OBS. White shows the visible camera area.',
+        Timer:'Live demo of the countdown over Starting Soon. The pack includes a five-minute HTML timer and an offline editor for duration, name, position and end label.'
     };
-    $('closeScene').onclick=()=>$('scene').close();
-    $('scene').onclose=()=>{
-        if(!paused && !video.hidden) video.play().catch(()=>renderFrame());
+    const sceneOrder = ['Starting soon','Be right back','Stream ending','Offline'];
+    const editorInfo = {
+        'Stream editor':['editor.jpg','Open Start here.html offline to personalize the timer, channel name, title, position and end label. The editor can save an OBS browser overlay.'],
+        'Channel artwork':['artwork.jpg','Customize text on Twitch, YouTube and social banners or a blank panel. The paid editor saves the artwork as a PNG.'],
+        'Setup guide':['guide.webp','Setup.txt covers scene loops, countdowns, masks, layouts, alerts, transitions and artwork. This is an excerpt.'],
+        'License':['license.webp','One license per creator. Monetized streams and videos are allowed. Do not redistribute or resell source files.']
     };
+    const player=$('assetVideo'), poster=$('assetPoster'), screen=$('screen'), viewer=$('assetViewer');
+    let section=groups.find(key=>key.toLowerCase()===query.get('view'))||'Webcam', item=0, timerTick, endTime, stillMode=false, previewVersion=0;
+    let catalog;
+    const ready=fetch('gallery/catalog.json').then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{catalog=data}).catch(()=>{});
+    const catButtons = groups.map(key=>{
+        const b=document.createElement('button');
+        b.textContent=key;
+        b.onclick=()=>openGroup(key,0,true);
+        $('categoryList').append(b);
+        return b;
+    });
+    function listFor(group){
+        const dir='gallery/'+design()+'/';
+        if(group==='Editor')return Object.entries(editorInfo).map(([label,[file,detail]])=>({label,detail,image:dir+file}));
+        if(group==='Timer')return [{...listFor('Scenes')[0],label:'Countdown',detail:hints.Timer}];
+        const files=catalog[design()][group];
+        const keys=group==='Scenes'?sceneOrder:Object.keys(files);
+        const entries=keys.map(label=>{
+            const [base,format]=files[label];
+            return {label,format,image:dir+base+'.webp',clip:format?dir+base+'.mp4':'',detail:hints[group]};
+        });
+        if(group==='Layouts')for(const [label,[base]] of Object.entries(catalog[design()].Vertical))
+            entries.push({label:'Vertical '+label,image:dir+base+'.webp',detail:'Portrait PNG overlay · 2160 × 3840. Use a vertical OBS canvas.'});
+        return entries;
+    }
+    function tick(){
+        const s=Math.max(0,Math.ceil((endTime-Date.now())/1000));
+        $('digits').textContent=s?String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0'):'LIVE';
+        if(!s)clearInterval(timerTick);
+    }
+    let heldTime=null;
+    $('holdTimer').onclick=()=>{
+        if(heldTime===null){
+            heldTime=Math.max(0,endTime-Date.now());
+            clearInterval(timerTick);
+            $('holdTimer').textContent='Resume timer';
+        }else{
+            endTime=Date.now()+heldTime;
+            heldTime=null;
+            tick();timerTick=setInterval(tick,250);
+            $('holdTimer').textContent='Pause timer';
+        }
+    };
+    function startTimer(){
+        heldTime=null;
+        $('holdTimer').textContent='Pause timer';
+        clearInterval(timerTick);
+        endTime=Date.now()+Number($('durationDemo').value)*60000;
+        tick();timerTick=setInterval(tick,250);
+    }
+    $('durationDemo').onchange=$('restartTimer').onclick=startTimer;
+    $('channelDemo').oninput=()=>{$('streamer').textContent=$('channelDemo').value.trim()};
+    function resetMedia(){
+        clearInterval(timerTick);
+        player.onplaying=player.onerror=null;
+        player.pause();player.removeAttribute('src');player.load();
+        player.hidden=true;poster.hidden=false;
+    }
+    function fillThumbs(entries,quick){
+        $('assetList').replaceChildren();
+        entries.forEach((entry,i)=>{
+            const button=document.createElement('button'),img=new Image(),title=document.createElement('span');
+            img.alt='';img.loading='lazy';img.src=entry.image;
+            title.textContent=entry.label;button.append(img,title);
+            if(entry.clip)button.classList.add('hasMotion');
+            if(!quick)button.setAttribute('aria-pressed',i===item);
+            button.onclick=()=>openGroup(quick?(i===4?'Timer':'Scenes'):section,quick&&i===4?0:i,true);
+            $('assetList').append(button);
+        });
+    }
+    async function openGroup(key,index=0,user=false){
+        const version=++previewVersion;
+        const free=selected<0;
+        section=free?'Webcam':key;
+        const isFrame=section==='Webcam';
+        resetMedia();
+        $('packNav').hidden=$('assetRail').hidden=free;
+        $('previewTitle').textContent=free?'Orbit':cards[selected].textContent.trim()+' · Full pack';
+        $('frameViewer').hidden=!isFrame; viewer.hidden=isFrame;
+        catButtons.forEach((b,i)=>b.setAttribute('aria-pressed',groups[i]===section));
+        if(!isFrame){
+            ++generation;video.pause();releaseCamera();
+        }else renderFrame();
+        if(free)return;
+        if(user){
+            updateAddress();
+            metric('pack_preview',{asset_category:section,asset_index:index});
+            if(!$('wideViewer').open && $('packNav').getBoundingClientRect().top<0)
+                $('packNav').scrollIntoView({behavior:reduced.matches?'instant':'smooth',block:'start'});
+        }
+        if(!catalog)await ready;
+        if(version!==previewVersion)return;
+        if(!catalog){
+            $('assetRail').hidden=false;
+            $('railTitle').textContent='Could not load previews. Refresh the page to retry.';
+            if(!isFrame){viewer.hidden=true;$('frameViewer').hidden=false;renderFrame()}
+            return;
+        }
+        if(isFrame){
+            $('railTitle').textContent='Watch the included screens';
+            fillThumbs([...listFor('Scenes'),...listFor('Timer')],true);
+            return;
+        }
+        const entries=listFor(section);
+        item=(index+entries.length)%entries.length;
+        const current=entries[item],timer=section==='Timer';
+        $('assetRail').hidden=entries.length===1;
+        $('railTitle').textContent=section+' · '+entries.length+' included';
+        fillThumbs(entries,false);
+        $('assetName').textContent=current.label;
+        $('assetDetail').textContent=current.detail;
+        $('prevAsset').hidden=$('nextAsset').hidden=entries.length===1;
+        $('timerSettings').hidden=$('clockBadge').hidden=!timer;
+        if(timer){
+            $('clockBadge').className=design();
+            startTimer();
+        }
+        screen.dataset.group=section;
+        poster.alt=current.label+' preview';poster.src=current.image;
+        player.setAttribute('aria-label',current.label+' preview');
+        $('playAsset').hidden=!current.clip;
+        $('staticAsset').hidden=!current.clip||timer||section==='Transitions';
+        $('staticAsset').textContent='View PNG';
+        stillMode=false;
+        if(!current.clip)return;
+        const fallback=()=>{
+            if(version!==previewVersion)return;
+            player.hidden=true;poster.hidden=false;
+            $('playAsset').textContent=section==='Timer'?'Play scene':'Play';
+        };
+        player.onerror=()=>{fallback();$('assetDetail').textContent='Video unavailable. Showing the still preview.'};
+        player.onplaying=()=>{
+            if(version!==previewVersion||stillMode)return;
+            player.hidden=false;poster.hidden=true;
+            $('playAsset').textContent=section==='Timer'?'Pause scene':'Pause';
+        };
+        player.src=current.clip;
+        $('playAsset').textContent=section==='Timer'?'Play scene':'Play';
+        if(!reduced.matches)player.play().catch(fallback);
+    }
+    $('playAsset').onclick=()=>{
+        if(player.paused)player.play().catch(()=>{$('assetDetail').textContent='Could not play this clip. Try again.'});
+        else {player.pause();$('playAsset').textContent='Play'}
+    };
+    $('staticAsset').onclick=()=>{
+        stillMode=!stillMode;
+        player.pause();player.hidden=true;poster.hidden=false;
+        $('playAsset').hidden=stillMode;
+        $('staticAsset').textContent=stillMode?'Watch animation':'View PNG';
+        if(!stillMode)$('playAsset').click();
+    };
+    $('prevAsset').onclick=()=>openGroup(section,item-1,true);
+    $('nextAsset').onclick=()=>openGroup(section,item+1,true);
+    const wide=$('wideViewer');
+    $('expandAsset').onclick=()=>{
+        if(wide.open){wide.close();return}
+        const resume=!player.paused;
+        wide.append(viewer);wide.showModal();$('expandAsset').textContent='Close';
+        if(resume)player.play().catch(()=>{});
+    };
+    wide.onclose=()=>{
+        const resume=!player.paused;
+        wide.before(viewer);$('expandAsset').textContent='Enlarge';$('expandAsset').focus({preventScroll:true});
+        if(resume)player.play().catch(()=>{});
+    };
+
+
     $('freeTry').onclick=()=>{selected=-1;show(true);updateAddress();metric('frame_preview')};
     document.querySelectorAll('[data-free]').forEach(a=>a.onclick=()=>metric('orbit_download'));
     $('decor').onclick=()=>{clean=false;renderFrame()};
@@ -183,7 +361,7 @@
         else if(video.hidden)renderFrame();
         else {video.play().catch(()=>renderFrame());$('pause').textContent='Pause'}
     };
-    reduced.onchange=()=>{paused=reduced.matches;renderFrame()};
+    reduced.onchange=()=>{paused=reduced.matches;if(section==='Webcam')renderFrame();else if(paused){player.pause();$('playAsset').textContent='Play'}};
     const cam = $('webcam'), live = $('live');
     let cameraRequest = 0, starting = false;
     function releaseCamera() {
