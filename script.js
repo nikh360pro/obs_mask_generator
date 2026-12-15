@@ -636,6 +636,25 @@ function applyPreset(presetName) {
 /**
  * Suggest a matching shape after the free download.
  */
+function saveFrameOutline() {
+    const {width:w,height:h,rotation:angle}=config;
+    try {
+        sessionStorage.removeItem('obs-outline');
+        if (angle%360 || config.inverted || config.feathering || Math.max(w/h,h/w)>3 || Math.min(w,h)<32) return false;
+        const ops=[], path={};
+        for (const command of ['moveTo','lineTo','arcTo','ellipse','closePath']) {
+            path[command]=(...values)=>ops.push([command,...values]);
+        }
+        drawShapeToContext(path,config,w,h,config.borderEnabled?config.borderThickness:0);
+        sessionStorage.setItem('obs-outline',JSON.stringify({w,h,angle,ops}));
+        return true;
+    } catch { return false; }
+}
+document.querySelector('.frames-shop')?.addEventListener('click',event=>{
+    const link=event.currentTarget;
+    link.href='/webcam-frames/?from=homepage'+(saveFrameOutline()?'&mask=saved':'');
+});
+
 function previewWebcamFrames() {
     const offer = document.getElementById('frame-offer');
     if (!offer) return;
@@ -645,7 +664,8 @@ function previewWebcamFrames() {
     if (config.shape === 'ellipse' && Math.abs(ratio - 1) < 0.12) kind = 'circle';
     if (config.shape === 'polygon' && config.polygonSides === 6) kind = 'hexagon';
     offer.href = '/webcam-frames/?shape=' + kind;
-    offer.querySelector('strong').textContent = 'Try animated ' + kind + ' frames';
+    if (saveFrameOutline()) offer.href = '/webcam-frames/?mask=saved&shape=' + kind;
+    offer.querySelector('strong').textContent = offer.href.includes('mask=saved') ? 'Animate this mask' : 'Try animated ' + kind + ' frames';
     offer.querySelector('img').src = '/webcam-frames/preview/orbit-' + kind + '.webp';
     offer.hidden = false;
 }

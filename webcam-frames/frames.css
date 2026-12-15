@@ -176,3 +176,40 @@ dialog::backdrop{background:#070810dd}.info a{text-decoration:underline}
 #clockBadge.prism-glass{left:35%;top:77.8%;background:#110f23;color:#f6f3ff;border-left:.27cqw solid #cbabff;--timer-accent:#cbabff}
 
 #clockBadge.rainy-cottage{left:27.45%;top:63.1%;background:#502832;color:#fff0cf;border: .13cqw solid #ffaf52;border-radius:12cqw;--timer-accent:#ffaf52}
+
+#signatureCanvas {position:absolute;width:100%;height:100%;inset:0;pointer-events:none}
+#camera.noFrame :is(#signatureCanvas,#motion,#still){visibility:hidden}
+#before {inset:auto auto 14px 14px}
+#personal {margin-top:14px;background:linear-gradient(110deg,#1e1f2b,#181721);border:1px solid #39394a;border-radius:14px;padding:13px 16px}
+.brandHead,.brandInputs {display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.brandHead {justify-content:space-between;margin-bottom:8px}
+.brandHead strong {font-size:17px}
+#personal button,#usePreset {font-size:13px;padding:7px 10px;min-height:36px}
+#saveDraft {color:var(--accent);border-color:var(--accent)}
+.brandInputs {align-items:end}
+.brandInputs label {display:grid;gap:4px;color:#dedbeb;font-size:13px}
+.brandInputs label:first-child{flex:1 1 140px;min-width:0}
+.brandInputs input {height:37px;min-width:0;border-radius:8px;accent-color:var(--accent)}
+#brandName,#brandColor {width:100%;color:#fff;background:#10111a;padding:6px 9px;border:1px solid #48485a;font-size:15px}
+#brandColor{padding:1px 4px;cursor:pointer;width:54px}
+#energy{width:104px}
+#brandMsg{display:block;margin-top:9px;line-height:1.4}
+#sceneBrand {display:flex;gap:.65cqw;align-items:center;position:absolute;top:4%;left:3%;max-width:64%;background:#10121aec;border-left:.38cqw solid var(--brand);padding:.62cqw 1.2cqw;border-radius:.6cqw;color:white;font:bold 2.1cqw Arial}
+#sceneBrandLogo{height:3.7cqw;width:3.7cqw;border-radius:50%;object-fit:contain}
+#sceneBrandText{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#studio .tools{gap:9px}
+#studio .segment button {padding:6px 10px}
+@media(max-width:620px){
+ #before {left:7px;bottom:7px;min-height:29px;font-size:11px;padding:5px 9px}
+ #personal{padding:11px}
+ #studio .segment button{padding:6px 8px;font-size:12px}
+ .brandInputs label:first-child{flex-basis:55%}
+ #brandName{font-size:16px}
+ #energy{width:90px}
+}
+
+#brandShortcut {color:var(--accent);border:0;background:none;padding:3px 0;font-size:14px;min-height:30px}
+#brandShortcut:hover {text-decoration:underline}
+#keepProject {display:flex;gap:8px;align-items:center;font-size:13px;color:#dfdaec;margin-bottom:12px}
+#keepDesign {width:16px;height:16px;accent-color:var(--accent)}
+@media(max-width:620px){#brandShortcut{font-size:12px;order:3}#personal{scroll-margin-bottom:10px}}

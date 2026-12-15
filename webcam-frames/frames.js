@@ -33,6 +33,10 @@
     ];
     const sizes = {circle:[960,960],wide:[1280,720],classic:[1120,840],hexagon:[1088,944],portrait:[720,1280],square:[960,960]};
     const query = new URLSearchParams(location.search);
+    const referral=query.get('from');
+    const entry=query.get('mask')==='saved'&&referral!=='homepage'?'mask_export':
+        referral==='homepage'?'homepage_feature':
+        ['starting-screen','countdown-timer','overlay-generator','obs-background-removal'].includes(referral)?referral:'other';
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     const video = $('motion'), opening = $('opening'), photo = $('photo'), shape = $('shape');
     let selected = query.get('design') === 'orbit' ? -1 : Math.max(0,designs.indexOf(query.get('design')));
@@ -44,7 +48,7 @@
         function gtag() { window.dataLayer.push(arguments); }
         if (Array.isArray(window.dataLayer)) gtag('event', event, {
             send_to:'G-C84663S6K3', frame_shape:shape.value, frame_design:design(),
-            frame_entry:query.get('from')==='homepage' ? 'homepage_feature' : 'other', ...params
+            frame_entry:entry, ...params
         });
     }
     function photoTransform(){
@@ -54,6 +58,107 @@
         x = clamp(x,limit); y = clamp(y,limit);
         photo.style.transform = 'translate('+x+'%, '+y+'%) scale('+z+')';
     }
+    const brandCanvas=$('signatureCanvas'), badgeLogo=new Image();
+    const art=new Image();
+    let signature=true,outline=null,frameLoop,signatureFrame,settingsColor=false;
+    const personal=$('personal');
+    function draft(){
+        return {version:1,minutes:+$('durationDemo').value,timerName:$('channelDemo').value.trim(),shape:shape.value,name:$('brandName').value.trim(),logo:badgeLogo.getAttribute('src')||'',
+                color:$('brandColor').value,strength:+$('energy').value,outline};
+    }
+    if(query.get('mask')==='saved'){
+        try{
+            const exported=JSON.parse(sessionStorage.getItem('obs-outline'));
+            outline=readProject(JSON.stringify({...draft(),outline:exported})).outline;
+        }catch{}
+    }
+    const defaultMessage=$('brandMsg').textContent;
+    let lastSaved='';
+    function syncSave(){
+        const s=draft();
+        $('keepProject').hidden=selected<0||lastSaved===JSON.stringify(s)||
+            !(s.name||s.logo||s.outline||settingsColor||s.strength!==85||s.shape!=='circle'||s.timerName||s.minutes!==5);
+    }
+    $('brandShortcut').onclick=()=>{
+        if(personal.hidden)openGroup('Webcam',0,true);
+        chooseSignature();
+        $('brandName').focus({preventScroll:true});
+        personal.scrollIntoView({block:'end',behavior:reduced.matches?'instant':'smooth'});
+    };
+    function brandScene(){
+        syncSave();
+        const s=draft(),logo=$('sceneBrandLogo');
+        $('sceneBrand').hidden=selected<0||!['Scenes','Timer'].includes(section)||(!s.logo&&!s.name);
+        $('sceneBrandText').textContent=s.name;
+        if(s.logo)logo.src=s.logo;
+        logo.hidden=!s.logo;
+        $('sceneBrand').style.setProperty('--brand',s.color);
+    }
+    function paintSignature(){
+        cancelAnimationFrame(frameLoop);
+        if(!signatureFrame||section!=='Webcam'||!signature||selected<0)return;
+        signatureFrame.paint(paused ? .22 : (performance.now()%10000)/10000);
+        if(!paused)frameLoop=requestAnimationFrame(paintSignature);
+    }
+    function updateSignature(){
+        if(!signature||selected<0||section!=='Webcam')return;
+        const s=draft();
+        const atlas=selected>=6?'sculpture-'+selected+'.webp':'';
+        if(atlas && art.getAttribute('src')!==atlas)art.src=atlas;
+        signatureFrame=createFrame(brandCanvas,selected,s,badgeLogo.naturalWidth?badgeLogo:null,art);
+        const {w,h,W,H}=signatureFrame,fit=Math.min(1,16/9*H/W);
+        const scale=960/Math.max(W,H);
+        brandCanvas.width=Math.round(W*scale);brandCanvas.height=Math.round(H*scale);
+        $('camera').style.height=88*fit+'%';
+        $('camera').style.width=(88*fit*9/16*W/H)+'%';
+        opening.style.inset=(100*169/H)+'% '+(100*169/W)+'%';
+        opening.style.borderRadius='0';opening.style.clipPath='none';
+        const mask=document.createElement('canvas');
+        mask.width=Math.round(w*scale);mask.height=Math.round(h*scale);
+        signatureFrame.mask(mask);
+        opening.style.maskImage='url('+mask.toDataURL()+')';opening.style.maskSize='100% 100%';
+        $('mode').textContent=outline?'Your mask · Signature':'Signature preview';
+        paintSignature();
+    }
+    art.onload=paintSignature;
+    function updateBrand(){
+        brandScene();updateSignature();
+        $('saveDraft').textContent='Save my design';$('brandMsg').textContent=defaultMessage;
+        $('logoButton').textContent=badgeLogo.naturalWidth?'Change logo':'Add logo';
+        $('clearLogo').hidden=!badgeLogo.naturalWidth;
+    }
+    function chooseSignature(){
+        signature=true;
+        if(section==='Webcam'&&selected>=0)renderFrame();
+        brandScene();
+    }
+    $('signature').onclick=chooseSignature;
+    $('brandName').oninput=()=>{if(!signature)chooseSignature();updateBrand()};
+    $('brandColor').oninput=()=>{settingsColor=true;if(!signature)chooseSignature();updateBrand()};
+    $('energy').oninput=()=>{if(!signature)chooseSignature();updateBrand()};
+    $('logoButton').onclick=()=>$('logoFile').click();
+    $('logoFile').onchange=async()=>{
+        const file=$('logoFile').files[0];if(!file)return;
+        $('logoFile').value='';
+        try{
+            badgeLogo.src=await rasterLogo(file);await badgeLogo.decode();
+            $('brandMsg').textContent='';chooseSignature();updateBrand();
+        }catch{$('brandMsg').textContent='Use a valid JPG, PNG or WebP under 8 MB.'}
+    };
+    $('clearLogo').onclick=()=>{badgeLogo.removeAttribute('src');updateBrand()};
+    $('saveDraft').onclick=()=>{
+        saveBlob(new Blob([JSON.stringify(draft())],{type:'application/json'}),'my-obs-design.json');
+        $('saveDraft').textContent='Save again';
+        $('brandMsg').textContent='Open this settings file in the Signature Studio editor delivered with your purchase.';
+        lastSaved=JSON.stringify(draft());syncSave();metric('frame_design_saved');
+    };
+    $('usePreset').onclick=()=>{outline=null;syncSave();$('usePreset').hidden=true;chooseSignature();updateAddress()};
+    $('before').onclick=()=>{
+        const on=$('before').getAttribute('aria-pressed')!=='true';
+        $('before').setAttribute('aria-pressed',on);
+        $('before').textContent=on?'Show design':'Hide frame';
+        $('camera').classList.toggle('noFrame',on);
+    };
     function renderFrame(){
         if(section!=='Webcam')return;
         const id = ++generation;
@@ -71,17 +176,32 @@
         const radius = free ? 26 : [48,18,8][Math.floor(selected/3)];
         opening.style.borderRadius = kind==='circle' ? '50%' : kind==='hexagon' ? '0' : (radius/w*100)+'% / '+(radius/h*100)+'%';
         opening.style.clipPath = kind==='hexagon' ? 'polygon(0 50%,25% 0,75% 0,100% 50%,75% 100%,25% 100%)' : 'none';
+        const branded=!free&&signature;
+        $('signatureCanvas').hidden=!branded;
+        $('signature').setAttribute('aria-pressed',branded);
+        $('usePreset').hidden=!(branded&&outline);
+        shape.hidden=!!(branded&&outline);
+        document.querySelector('label[for="shape"]').hidden=shape.hidden;
+        opening.style.maskImage='';
+        $('camera').style.height='';
+        $('camera').classList.remove('noFrame');
+        $('before').setAttribute('aria-pressed','false');$('before').textContent='Hide frame';
+        cancelAnimationFrame(frameLoop);
         const file = free ? 'preview/orbit-'+kind : 'preview/'+design()+'/'+kind+(clean?'-clean':'');
         $('still').src = file+'.webp';
         $('still').hidden = false;
         $('trim').hidden = free;
-        $('decor').setAttribute('aria-pressed',!clean);
-        $('clean').setAttribute('aria-pressed',clean);
+        $('decor').setAttribute('aria-pressed',!clean&&!branded);
+        $('clean').setAttribute('aria-pressed',clean&&!branded);
         $('mode').textContent = free ? 'Free Orbit preview' : 'Frame preview';
         $('pause').hidden = false;
         $('pause').textContent = paused ? 'Play' : 'Pause';
         video.pause(); video.hidden = true;
         video.removeAttribute('src'); video.load();
+        if(branded){
+            $('still').hidden=true;
+            updateSignature();return;
+        }
         if(paused) return;
         function fallback(){
             if(id!==generation) return;
@@ -111,12 +231,16 @@
         link.textContent = label+' · $'+price.toFixed(2)+' USD';
         link.href = 'https://checkout.dodopayments.com/buy/'+product+'?quantity=1';
         link.setAttribute('aria-label','Buy '+title+' for $'+price.toFixed(2)+' USD');
+        link.addEventListener('click',()=>{
+            if(!$('keepProject').hidden&&$('keepDesign').checked)$('saveDraft').click();
+        });
         link.addEventListener('click',()=>metric('begin_checkout',{currency:'USD',value:price,items:[{item_id:key,item_name:title,price,quantity:1}]}));
         $('cta').append(link);
     }
     function show(scroll){
         const free = selected<0, group = Math.floor(selected/3);
         const family = families[group], name = free?'Orbit':cards[selected].textContent.trim();
+        if(!settingsColor&&!free)$('brandColor').value=palette[selected];
         $('group').textContent = free ? 'Free starter set' : family;
         document.documentElement.style.setProperty('--accent',palette[selected]||'#c8baff');
         $('name').textContent = name;
@@ -129,7 +253,7 @@
             a.onclick=()=>metric('orbit_download');$('cta').append(a);
             $('status').textContent='Six shapes · WebM, PNG and matching masks · 1.75 MB ZIP';
         }else{
-            button('Buy '+name+' pack',design(),name,4.99);
+            button('Get '+name+' pack',design(),name,4.99);
             $('cta').append($('bundle').content.cloneNode(true));
             $('trio').textContent = family+' · 3 packs';
             for (const card of cards.slice(group*3,group*3+3)) {
@@ -145,7 +269,7 @@
             button('Buy all 3 '+family+' packs',family.toLowerCase().replaceAll(' ','-'),family+' trio',9.99);
             $('cta').lastElementChild.setAttribute('aria-describedby','members');
             $('status').textContent = $('cta').children.length ?
-                'One-time payment via Dodo Payments (SaveTimeTools). Download links by email. Local currency and taxes shown at checkout.' :
+                'One-time payment via Dodo Payments (SaveTimeTools). Get the pack by email and open your design in the desktop editor. Taxes and currency shown at checkout.' :
                 'Paid downloads are being prepared. Try Orbit for free below.';
         }
         cards.forEach((c,i)=>c.setAttribute('aria-pressed',selected===i));
@@ -155,6 +279,7 @@
     }
     function updateAddress(){
         const url=new URL(location.href);
+        if(!outline)url.searchParams.delete('mask');
         url.searchParams.set('design',design());url.searchParams.set('shape',shape.value);url.hash='';
         if(section==='Webcam')url.searchParams.delete('view');
         else url.searchParams.set('view',section.toLowerCase());
@@ -233,8 +358,8 @@
         endTime=Date.now()+Number($('durationDemo').value)*60000;
         tick();timerTick=setInterval(tick,250);
     }
-    $('durationDemo').onchange=$('restartTimer').onclick=startTimer;
-    $('channelDemo').oninput=()=>{$('streamer').textContent=$('channelDemo').value.trim()};
+    $('durationDemo').onchange=$('restartTimer').onclick=()=>{syncSave();startTimer()};
+    $('channelDemo').oninput=()=>{syncSave();$('streamer').textContent=$('channelDemo').value.trim()};
     function resetMedia(){
         clearInterval(timerTick);
         player.onplaying=player.onerror=null;
@@ -259,12 +384,14 @@
         section=free?'Webcam':key;
         const isFrame=section==='Webcam';
         resetMedia();
+        personal.hidden=free||!['Webcam','Scenes','Timer'].includes(section);
+        brandScene();
         $('packNav').hidden=$('assetRail').hidden=free;
         $('previewTitle').textContent=free?'Orbit':cards[selected].textContent.trim()+' · Full pack';
         $('frameViewer').hidden=!isFrame; viewer.hidden=isFrame;
         catButtons.forEach((b,i)=>b.setAttribute('aria-pressed',groups[i]===section));
         if(!isFrame){
-            ++generation;video.pause();releaseCamera();
+            ++generation;cancelAnimationFrame(frameLoop);video.pause();releaseCamera();
         }else renderFrame();
         if(free)return;
         if(user){
@@ -352,11 +479,12 @@
 
     $('freeTry').onclick=()=>{selected=-1;show(true);updateAddress();metric('frame_preview')};
     document.querySelectorAll('[data-free]').forEach(a=>a.onclick=()=>metric('orbit_download'));
-    $('decor').onclick=()=>{clean=false;renderFrame()};
-    $('clean').onclick=()=>{clean=true;renderFrame()};
-    shape.onchange=()=>{renderFrame();updateAddress();metric('frame_preview')};
+    $('decor').onclick=()=>{signature=false;clean=false;renderFrame()};
+    $('clean').onclick=()=>{signature=false;clean=true;renderFrame()};
+    shape.onchange=()=>{syncSave();renderFrame();updateAddress();metric('frame_preview')};
     $('pause').onclick=()=>{
         paused=!paused;
+        if(signature&&selected>=0){paintSignature();$('pause').textContent=paused?'Play':'Pause';return}
         if(paused){video.pause();$('pause').textContent='Play'}
         else if(video.hidden)renderFrame();
         else {video.play().catch(()=>renderFrame());$('pause').textContent='Pause'}
@@ -481,5 +609,5 @@
     };
     opening.onlostpointercapture=()=>{drag=null};
     show(false);
-    if(query.get('from')==='homepage') metric('frame_store_visit');
+    metric('frame_store_visit');
 })();

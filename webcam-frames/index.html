@@ -12,25 +12,27 @@
 <meta property="og:description" content="Try the frame on your photo, then take the free Orbit set into OBS.">
 <meta property="og:image" content="https://obsmaskgenerator.com/webcam-frames/preview/rainy-cottage/scene.webp">
 <meta property="og:url" content="https://obsmaskgenerator.com/webcam-frames/">
-<link rel="stylesheet" href="./frames.css?v=3">
+<link rel="stylesheet" href="./frames.css?v=4">
 <script src="/components.js?v=frames1" defer></script>
-<script src="./frames.js?v=3" defer></script>
+<script src="./signature.js?v=1" defer></script>
+<script src="./frames.js?v=4" defer></script>
 </head>
 <body>
 <header><a href="/" class="brand"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="#ae94ff"/><circle cx="16" cy="16" r="9" fill="#15131f"/><path fill="#fff" d="M16 7a9 9 0 0 0 0 18z"/></svg>OBS Mask Generator</a><nav><a href="/">Free masks</a><a href="#collection">All designs</a><a href="#setup">OBS setup</a></nav></header>
 <main>
-<div class="top"><div><h1>OBS stream packs &amp; webcam frames</h1><p>Watch the full stream pack or try your webcam in six shapes. Your camera stays on this device.</p></div>
+<div class="top"><div><h1>OBS stream packs &amp; webcam frames</h1><p>Try your name, logo and colors on a live webcam. Preview free. Pay once for the complete pack.</p></div>
 <a class="sample" href="#orbit"><svg width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Get 6 free frames</a></div>
 <div class="grid" id="studio">
 <section class="try" aria-label="Preview the selected stream pack">
 <div id="packNav">
-<div class="packHeading"><strong id="previewTitle"></strong><span>113 files · Preview only</span><a href="#purchase">See prices ↓</a></div>
+<div class="packHeading"><strong id="previewTitle"></strong><button id="brandShortcut">Add my name &amp; logo ↓</button><a href="#purchase">See prices ↓</a></div>
 <div id="categoryList" aria-label="Explore this pack" role="group"></div>
 </div>
 <div id="assetViewer" hidden>
 <div id="screen">
 <img id="assetPoster" alt="">
 <video id="assetVideo" muted loop playsinline disablepictureinpicture controlslist="nodownload" hidden></video>
+<div id="sceneBrand" hidden><img alt="" id="sceneBrandLogo" hidden><span id="sceneBrandText"></span></div>
 <div id="clockBadge" hidden><span id="streamer"></span><b id="digits"></b></div>
 </div>
 <div class="viewerControls">
@@ -38,7 +40,7 @@
 <button id="playAsset">Pause</button><button id="staticAsset">View PNG</button><button id="expandAsset">Enlarge</button>
 </div>
 <div id="timerSettings" hidden>
-<label>Channel name <input id="channelDemo" placeholder="Your channel" maxlength="18" autocomplete="off"></label>
+<label>Timer label <input id="channelDemo" placeholder="Your channel" maxlength="18" autocomplete="off"></label>
 <label>Minutes <select id="durationDemo"><option>1</option><option selected>5</option><option>10</option><option>15</option></select></label>
 <button id="holdTimer">Pause timer</button><button id="restartTimer">Restart</button>
 </div>
@@ -51,27 +53,41 @@
 <div id="background"></div>
 <div id="camera">
 <div id="opening"><video id="webcam" muted playsinline hidden aria-label="Your live camera"></video><img alt="" id="photo" src="preview/rainy-cottage/room.webp"></div>
+<canvas id="signatureCanvas" hidden></canvas>
 <img id="still" alt="" src="preview/rainy-cottage/circle.webp">
 <video muted playsinline loop id="motion" aria-label="Animated webcam frame preview" hidden></video>
 </div>
 <div class="onstage" id="mode">Frame preview</div>
+<button id="before" class="onstage" aria-pressed="false">Hide frame</button>
 <button id="pause" class="onstage" type="button">Pause</button>
 </div>
-<div class="tools"><div class="row"><label for="shape">Shape</label><select id="shape">
+<div class="tools"><div class="row"><button id="usePreset" hidden>Change mask</button><label for="shape">Shape</label><select id="shape">
 <option value="circle">Circle</option><option value="wide">Wide 16:9</option><option value="hexagon">Hexagon</option><option value="square">Square</option><option value="portrait">Portrait 9:16</option><option value="classic">Classic 4:3</option>
-</select><div id="trim" class="segment"><button aria-pressed="true" id="decor">Decor</button><button aria-pressed="false" id="clean">Clean</button></div></div>
+</select><div id="trim" class="segment"><button id="signature" aria-pressed="true">Signature</button><button aria-pressed="false" id="decor">Decor</button><button aria-pressed="false" id="clean">Clean</button></div></div>
 <div class="inputChoice"><button id="live" aria-describedby="privacyNote">Try webcam</button><button id="choose"><svg viewBox="0 0 24 24" width="17" height="17" stroke="currentColor" stroke-width="1.7" fill="none" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m4 19 5-5 3 3 5-6 4 5"/></svg>Try my photo</button><input type="file" hidden id="upload" accept="image/png,image/jpeg,image/webp"></div></div>
 <p id="privacyNote">Camera off · Video only, no audio. Nothing is recorded or uploaded.</p>
 <div id="photoTools" hidden><label>Zoom <input type="range" id="zoom" min="1" max="2.4" step=".05" value="1"></label><span>Drag to reposition</span><button id="remove">Remove photo</button></div>
 <p role="status" id="msg"></p>
 </div>
+<section id="personal" aria-label="Personalize your stream">
+<div class="brandHead"><strong>Make it yours</strong><button id="saveDraft">Save my design</button></div>
+<div class="brandInputs">
+<label>Channel name<input type="text" placeholder="Your name" id="brandName" maxlength="24" autocomplete="off"></label>
+<label>Color<input type="color" id="brandColor" value="#ffbf72"></label>
+<label>Motion<input type="range" id="energy" min="15" max="100" value="85"></label>
+<button id="logoButton">Add logo</button><button id="clearLogo" hidden>Remove logo</button>
+<input hidden type="file" id="logoFile" accept="image/png,image/jpeg,image/webp">
+</div>
+<small id="brandMsg" role="status">Save your settings here. Load them in the included desktop editor to export the animation. Logos stay on this device.</small>
+</section>
 <div id="assetRail"><h3 id="railTitle">Watch the included screens</h3><div id="assetList"></div></div>
 </section>
 <aside id="purchase" aria-label="Design details">
 <div id="group" class="eyebrow">Cozy Cottage</div>
 <h2 id="name" aria-live="polite">Rainy Cottage</h2>
 <p id="desc">A sleeping cat, amber lamplight and rain on the window.</p>
-<ul id="benefits"><li>12 animated borders in six shapes</li><li>Matching PNG masks and still frames</li><li>4 animated 4K scenes and 3 backdrops</li><li>5 layouts, 8 alerts and 2 transitions</li><li>25 panels, 3 banners and 8 accents</li><li>4 chat frames, timer and offline editor</li></ul>
+<ul id="benefits"><li>Editable Signature frame + scene branding</li><li>12 more animated borders in six shapes</li><li>Matching PNG masks and still frames</li><li>4 animated 4K scenes and 3 backdrops</li><li>5 layouts, 8 alerts and 2 transitions</li><li>25 panels, 3 banners and 8 accents</li><li>4 chat frames, timer and offline editor</li></ul>
+<label id="keepProject" hidden><input type="checkbox" id="keepDesign" checked> Save my design file when I go to checkout</label>
 <div id="cta"></div>
 <template id="bundle">
 <div id="prices">
@@ -105,9 +121,10 @@
 <li>In the camera’s <b>Filters</b>, add <b>Image Mask/Blend</b>. Choose <b>Alpha Mask (Alpha Channel)</b> and load the matching mask PNG.</li>
 <li>Add the WebM as a <b>Media Source</b> above the camera. Enable <b>Loop</b>. Center the camera in the opening, then group and scale both sources.</li></ol></div>
 <div><h2>Before you download</h2>
-<details><summary>Will it match my custom mask?</summary><p>The preview uses six standard shapes. Use the mask supplied with your frame for an exact fit. Custom sizes, rounded corners and rotations from the generator may differ.</p></details>
+<details><summary>How do I get my personalized animation?</summary><p>Choose Signature and enter your details. Select Save my design or leave the save option checked at checkout. This saves a settings file on your device, including your chosen logo. After payment, extract the Signature Studio ZIP, open the editor in desktop Chrome or Edge and load that file. Export a looping transparent WebM, OBS browser source or PNG. You can also start fresh and edit again. The other pack files stay unchanged.</p></details>
+<details><summary>Will it fit my mask?</summary><p>After downloading a mask, use the animation link on the generator. Signature can follow standard, unrotated hard-edged outlines up to a 3:1 aspect ratio. Soft edges, inverted masks, rotated masks and extreme proportions use a standard shape instead. Always use the matching mask exported from Signature Studio. Decor, Clean and Orbit use the six standard shapes.</p></details>
 <details><summary>What comes in a full pack?</summary><p>Each design includes 12 animated frames, six masks, 4K Starting Soon, BRB, Ending and Offline scenes, three backdrops, five layouts, two stingers, eight alert animations, panels and an offline editor with a countdown. The clips are silent. Chat and alert events require your own service.</p></details>
-<details><summary>How do I pay and get my files?</summary><p>Dodo Payments handles checkout for SaveTimeTools. Prices here are in USD. Checkout shows the final amount, including any local taxes or currency conversion. Pay once, then check your email for download links. Each design has a smaller webcam ZIP and a complete pack ZIP. A trio gives you both files for all three designs. <a href="/contact.html">Get help with an order</a>.</p></details>
+<details><summary>How do I pay and get my files?</summary><p>Dodo Payments handles checkout for SaveTimeTools. Prices here are in USD. Checkout shows the final amount, including any local taxes or currency conversion. Pay once, then check your email for download links. Each design has a Signature Studio editor ZIP, a smaller webcam ZIP and a complete pack ZIP. A trio gives you all three files for each design. <a href="/contact.html">Get help with an order</a>.</p></details>
 <details><summary>What resolution do I need?</summary><p>Full scenes are 3840 × 2160. Frames fit their camera openings and can be scaled down. For lighter setups use the still PNG instead of the WebM.</p></details>
 <details><summary>Can I use them on monetized streams?</summary><p>Yes. Each license covers one creator’s channels, videos and clips. You can customize the artwork for your stream. Reselling or redistributing the files is excluded.</p></details>
 </div></section>

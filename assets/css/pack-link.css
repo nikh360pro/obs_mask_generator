@@ -1,0 +1,11 @@
+/* Keep suggestions below the free tool and outside exported canvases. */
+a.pack-preview-link {
+    display:flex; align-items:center; gap:12px; color:#f6f2ff; text-decoration:none;
+    background:linear-gradient(115deg,#29223d,#1b1b2a); border:1px solid #53496f;
+    border-radius:12px; padding:11px; margin:12px auto; width:100%; max-width:860px;
+    box-sizing:border-box; text-align:left; line-height:1.4; font-size:14px;
+}
+a.pack-preview-link:hover,a.pack-preview-link:focus-visible {border-color:#c7adff}
+.pack-preview-link img {width:clamp(58px,12vw,100px);height:auto;aspect-ratio:16/9;border-radius:7px;object-fit:cover}
+.pack-preview-link small {display:block;color:#d9d2ed;font-size:13px;margin-top:3px}
+.pack-preview-link span:last-child {margin-left:auto;color:#d7c2ff;font-size:20px}
