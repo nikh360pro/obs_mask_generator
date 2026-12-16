@@ -36,6 +36,7 @@
     const referral=query.get('from');
     const entry=query.get('mask')==='saved'&&referral!=='homepage'?'mask_export':
         referral==='homepage'?'homepage_feature':
+        !referral && query.has('shape') && document.referrer===location.origin+'/'?'mask_export':
         ['starting-screen','countdown-timer','overlay-generator','obs-background-removal'].includes(referral)?referral:'other';
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     const video = $('motion'), opening = $('opening'), photo = $('photo'), shape = $('shape');
@@ -43,13 +44,150 @@
     let paused = reduced.matches, clean = false, blob = '', x = 0, y = 0, drag, generation = 0;
     if (Object.hasOwn(sizes,query.get('shape'))) shape.value = query.get('shape');
     const design = () => designs[selected] || 'orbit';
-    function metric(event, params = {}) {
-        if(location.hostname !== 'obsmaskgenerator.com') return;
-        function gtag() { window.dataLayer.push(arguments); }
-        if (Array.isArray(window.dataLayer)) gtag('event', event, {
-            send_to:'G-C84663S6K3', frame_shape:shape.value, frame_design:design(),
-            frame_entry:entry, ...params
+    // Capture controlled labels only. No input values, filenames, media or per-visitor IDs.
+    let store;
+    function metric(event, params, action = event) {
+        try { store?.send(event, params, action); } catch { /* Keep the shop usable if analytics is blocked. */ }
+    }
+    function measureStore() {
+        if (location.hostname !== 'obsmaskgenerator.com' || !Array.isArray(window.dataLayer) ||
+            navigator.globalPrivacyControl || navigator.doNotTrack === '1') return;
+
+        const seen = new Set();
+        let last = 'arrived', depth = 0, lastArea = 'preview';
+        let visible = false, exited = false, visited = false;
+        let start = performance.now(), idle = start + 30000, elapsed = 0, reported = 0;
+        const areas = '#packNav,#assetViewer,#frameViewer,#personal,#assetRail,#purchase,#collection,#orbit,#setup,#wideViewer';
+        function area() {
+            if ($('wideViewer').open) return 'wideViewer';
+            // Both preview and prices can be visible side by side on desktop.
+            const recent = $(lastArea)?.getBoundingClientRect();
+            if (recent && recent.bottom > 0 && recent.top < innerHeight && recent.height) return lastArea;
+            const center = document.elementFromPoint(innerWidth / 2, innerHeight * .45);
+            return center?.closest(areas+',#studio')?.id || 'intro';
+        }
+        function seconds() {
+            return Math.floor((elapsed + (visible ? Math.min(performance.now(), idle) - start : 0)) / 1000);
+        }
+        function send(event, params = {}, action) {
+            if (!visited || exited) return;
+            if (action) last = action;
+            const t = seconds();
+            function gtag() { window.dataLayer.push(arguments); }
+            gtag('event', event, {
+                send_to:'G-C84663S6K3', frame_shape:shape.value, frame_design:design(), frame_entry:entry,
+                frame_action:last, frame_section:area(), asset_category:section,
+                frame_depth:depth+'%', frame_time:t<10?'0-9s':t<30?'10-29s':t<60?'30-59s':t<120?'60-119s':'120s+',
+                ...params
+            });
+        }
+        // Send only the increment since the previous checkpoint, even across tab switches.
+        function flush(event) {
+            const t = seconds();
+            send(event, {frame_seconds:t-reported});
+            reported = t;
+        }
+        function activity(e) {
+            if (!visible) return;
+            const now = performance.now();
+            if (now > idle) { elapsed += idle-start; start = now; }
+            idle = now + 30000;
+            lastArea = e.target.closest?.(areas)?.id || '';
+        }
+        function scrollDepth() {
+            const bottom = (scrollY + innerHeight) / Math.max(document.documentElement.scrollHeight,1);
+            depth = Math.max(depth, ...[25,50,75,90,100].filter(n=>bottom*100 >= n-.1));
+        }
+        for (const name of ['pointerdown','keydown','input','scroll'])
+            document.addEventListener(name,activity,{passive:true,capture:true});
+        window.addEventListener('scroll',scrollDepth,{passive:true});
+        scrollDepth();
+        let checkpoint;
+        function resume() {
+            if (document.hidden) return;
+            if (!visible) { start = performance.now(); idle = start + 30000; }
+            visible = true;
+            exited = false;
+            if (!visited) { visited = true; send('frame_store_visit'); }
+            else send('frame_return');
+            clearInterval(checkpoint);
+            checkpoint = setInterval(()=>{
+                if (seconds()-reported >= 15) flush('frame_activity');
+            }, 1000);
+            checkOffers();
+        }
+        function pause(event = 'frame_hidden') {
+            if (!visible) return;
+            clearInterval(checkpoint);
+            elapsed += Math.min(performance.now(), idle) - start;
+            visible = false;
+            clearTimeout(impression);
+            flush(event);
+        }
+        document.addEventListener('visibilitychange',()=>document.hidden ? pause() : !visible && resume());
+        window.addEventListener('pagehide',()=>{
+            if (!visited || exited) return;
+            if (visible) pause('frame_exit');
+            else send('frame_exit');
+            exited = true;
         });
+        window.addEventListener('pageshow',e=>{if(e.persisted && !visible)resume()});
+
+        // Count each offer once per design after half its button is visible for 600 ms.
+        const inView = new Set();
+        let impression;
+        function checkOffers() {
+            clearTimeout(impression);
+            if (!visible || !inView.size) return;
+            impression = setTimeout(()=>{
+                if (!visible) return;
+                for (const link of inView) {
+                    const offer = link.dataset.offer, key = design()+'-'+offer;
+                    if (!link.isConnected || seen.has(key)) continue;
+                    seen.add(key);
+                    send('frame_price_view',{frame_offer:offer,frame_section:'purchase'});
+                }
+            },600);
+        }
+        const observer = window.IntersectionObserver && new IntersectionObserver(entries=>{
+            for (const e of entries) {
+                if (e.intersectionRatio >= .5) inView.add(e.target);
+                else inView.delete(e.target);
+            }
+            checkOffers();
+        },{threshold:.5});
+        function offers() {
+            observer?.disconnect();
+            inView.clear();
+            clearTimeout(impression);
+            for (const link of $('cta').querySelectorAll('a[data-offer]')) observer?.observe(link);
+        }
+        const edits = {brandName:'name',brandColor:'color',energy:'motion',channelDemo:'timer_label',durationDemo:'duration'};
+        document.addEventListener('input',e=>{
+            if (!Object.hasOwn(edits,e.target.id)) return;
+            last = 'edit_'+edits[e.target.id];
+            const key = design()+'-'+last;
+            if (seen.has(key)) return;
+            seen.add(key);
+            send('frame_customize');
+        });
+        const controls = ['brandShortcut','signature','decor','clean','before','pause','usePreset','expandAsset',
+            'playAsset','staticAsset','holdTimer','restartTimer','clearLogo','keepDesign','orbitPlay'];
+        document.addEventListener('click',e=>{
+            const button = e.target.closest('button,input');
+            if (controls.includes(button?.id)) send('frame_control',{},button.id);
+            if (e.target.closest('a[href="#collection"]')) send('frame_navigation',{},'all_designs');
+            if (e.target.closest('a[href="#setup"]')) send('frame_navigation',{},'setup');
+            if (e.target.closest('#support a')) send('frame_help',{},'contact');
+            if (e.target.closest('a[href="/"]')) send('frame_navigation',{},'free_masks');
+            if (e.target.closest('a[href="#orbit"]')) send('frame_navigation',{},'free_sample');
+        },true);
+        const topics = ['personalize','mask_fit','contents','payment','resolution','license'];
+        document.querySelectorAll('#setup details').forEach((el,i)=>el.addEventListener('toggle',()=>{
+            if (el.open) send('frame_help',{},topics[i] || 'setup');
+        }));
+        resume();
+        return {send,offers};
     }
     function photoTransform(){
         const z = +$('zoom').value;
@@ -141,16 +279,16 @@
         const file=$('logoFile').files[0];if(!file)return;
         $('logoFile').value='';
         try{
-            badgeLogo.src=await rasterLogo(file);await badgeLogo.decode();
+            badgeLogo.src=await rasterLogo(file);await badgeLogo.decode();metric('frame_customize',{},'edit_logo');
             $('brandMsg').textContent='';chooseSignature();updateBrand();
-        }catch{$('brandMsg').textContent='Use a valid JPG, PNG or WebP under 8 MB.'}
+        }catch{metric('frame_error',{},'logo');$('brandMsg').textContent='Use a valid JPG, PNG or WebP under 8 MB.'}
     };
     $('clearLogo').onclick=()=>{badgeLogo.removeAttribute('src');updateBrand()};
     $('saveDraft').onclick=()=>{
         saveBlob(new Blob([JSON.stringify(draft())],{type:'application/json'}),'my-obs-design.json');
         $('saveDraft').textContent='Save again';
         $('brandMsg').textContent='Open this settings file in the Signature Studio editor delivered with your purchase.';
-        lastSaved=JSON.stringify(draft());syncSave();metric('frame_design_saved');
+        lastSaved=JSON.stringify(draft());syncSave();metric('frame_design_saved',{},autoSaving?'checkout_save':'manual_save');
     };
     $('usePreset').onclick=()=>{outline=null;syncSave();$('usePreset').hidden=true;chooseSignature();updateAddress()};
     $('before').onclick=()=>{
@@ -206,6 +344,7 @@
         function fallback(){
             if(id!==generation) return;
             video.hidden = true; $('still').hidden = false;
+            metric('frame_error',{},'still_fallback');
             $('mode').textContent = 'Still preview'; $('pause').hidden = true;
         }
         video.onplaying = () => {
@@ -224,6 +363,7 @@
         video.src = file+'.webm';
         video.play().catch(fallback);
     }
+    let autoSaving = false;
     function button(label,key,title,price){
         const product = products[key];
         if(!/^pdt_[a-zA-Z0-9]+$/.test(product)) return;
@@ -231,10 +371,16 @@
         link.textContent = label+' · $'+price.toFixed(2)+' USD';
         link.href = 'https://checkout.dodopayments.com/buy/'+product+'?quantity=1';
         link.setAttribute('aria-label','Buy '+title+' for $'+price.toFixed(2)+' USD');
+        const offer = key===design()?'single':'trio';
+        link.dataset.offer = offer;
         link.addEventListener('click',()=>{
-            if(!$('keepProject').hidden&&$('keepDesign').checked)$('saveDraft').click();
+            if(!$('keepProject').hidden&&$('keepDesign').checked){
+                autoSaving = true;
+                try { $('saveDraft').click(); } finally { autoSaving = false; }
+            }
+            metric('begin_checkout',{frame_offer:offer,currency:'USD',value:price,
+                items:[{item_id:key,item_name:title,price,quantity:1}]},'checkout_'+offer);
         });
-        link.addEventListener('click',()=>metric('begin_checkout',{currency:'USD',value:price,items:[{item_id:key,item_name:title,price,quantity:1}]}));
         $('cta').append(link);
     }
     function show(scroll){
@@ -275,6 +421,7 @@
         cards.forEach((c,i)=>c.setAttribute('aria-pressed',selected===i));
         $('freeTry').setAttribute('aria-pressed',free);
         openGroup(section,item);
+        store?.offers();
         if(scroll) $('studio').scrollIntoView({behavior:reduced.matches?'instant':'smooth',block:'start'});
     }
     function updateAddress(){
@@ -285,7 +432,7 @@
         else url.searchParams.set('view',section.toLowerCase());
         if(location.protocol !== 'file:') history.replaceState(null,'',url);
     }
-    cards.forEach((card,i)=>card.onclick=()=>{selected=i;show(true);updateAddress();metric('frame_preview')});
+    cards.forEach((card,i)=>card.onclick=()=>{selected=i;show(true);updateAddress();metric('frame_preview',{},'design')});
     // The gallery contains only small public samples. All paths come from the pack catalog.
     const groups = ['Webcam','Scenes','Timer','Layouts','Alerts','Transitions','Backdrops','Chat','Panels','Banners','Accents','Masks','Editor'];
     const hints = {
@@ -396,7 +543,7 @@
         if(free)return;
         if(user){
             updateAddress();
-            metric('pack_preview',{asset_category:section,asset_index:index});
+            if (isFrame) metric('pack_preview',{asset_index:0},'preview_webcam');
             if(!$('wideViewer').open && $('packNav').getBoundingClientRect().top<0)
                 $('packNav').scrollIntoView({behavior:reduced.matches?'instant':'smooth',block:'start'});
         }
@@ -404,6 +551,7 @@
         if(version!==previewVersion)return;
         if(!catalog){
             $('assetRail').hidden=false;
+            metric('frame_error',{},'catalog');
             $('railTitle').textContent='Could not load previews. Refresh the page to retry.';
             if(!isFrame){viewer.hidden=true;$('frameViewer').hidden=false;renderFrame()}
             return;
@@ -415,6 +563,7 @@
         }
         const entries=listFor(section);
         item=(index+entries.length)%entries.length;
+        if (user) metric('pack_preview',{asset_index:item},'preview_'+section.toLowerCase()+'_'+(item+1));
         const current=entries[item],timer=section==='Timer';
         $('assetRail').hidden=entries.length===1;
         $('railTitle').textContent=section+' · '+entries.length+' included';
@@ -440,7 +589,7 @@
             player.hidden=true;poster.hidden=false;
             $('playAsset').textContent=section==='Timer'?'Play scene':'Play';
         };
-        player.onerror=()=>{fallback();$('assetDetail').textContent='Video unavailable. Showing the still preview.'};
+        player.onerror=()=>{metric('frame_error',{},'clip');fallback();$('assetDetail').textContent='Video unavailable. Showing the still preview.'};
         player.onplaying=()=>{
             if(version!==previewVersion||stillMode)return;
             player.hidden=false;poster.hidden=true;
@@ -477,11 +626,11 @@
     };
 
 
-    $('freeTry').onclick=()=>{selected=-1;show(true);updateAddress();metric('frame_preview')};
+    $('freeTry').onclick=()=>{selected=-1;show(true);updateAddress();metric('frame_preview',{},'try_free')};
     document.querySelectorAll('[data-free]').forEach(a=>a.onclick=()=>metric('orbit_download'));
     $('decor').onclick=()=>{signature=false;clean=false;renderFrame()};
     $('clean').onclick=()=>{signature=false;clean=true;renderFrame()};
-    shape.onchange=()=>{syncSave();renderFrame();updateAddress();metric('frame_preview')};
+    shape.onchange=()=>{syncSave();renderFrame();updateAddress();metric('frame_preview',{},'shape')};
     $('pause').onclick=()=>{
         paused=!paused;
         if(signature&&selected>=0){paintSignature();$('pause').textContent=paused?'Play':'Pause';return}
@@ -508,7 +657,9 @@
     live.onclick = async () => {
         $('msg').textContent = '';
         if (starting || cam.srcObject) return releaseCamera();
+        metric('frame_camera_request');
         if (!navigator.mediaDevices?.getUserMedia) {
+            metric('frame_error',{},'camera_unsupported');
             $('msg').textContent='Camera preview requires a supported browser on HTTPS. You can still try a photo.';
             return;
         }
@@ -533,6 +684,7 @@
             if (request!==cameraRequest) return;
             starting = false;
             cam.hidden = false;
+            metric('frame_camera_ready');
             photo.hidden = true;
             $('photoTools').hidden = true;
             opening.classList.remove('custom');
@@ -542,6 +694,7 @@
         } catch(err) {
             if (request!==cameraRequest) return;
             releaseCamera();
+            metric('frame_error',{},err.name==='NotAllowedError'?'camera_denied':'camera_unavailable');
             $('msg').textContent=err.name==='NotAllowedError'
                 ? 'Camera access was blocked. Allow it in site settings or try a photo.'
                 : 'Camera unavailable. Check the connection or close other camera apps, then try again.';
@@ -587,11 +740,11 @@
         const file=$('upload').files[0];
         if(!file) return;
         if(!['image/png','image/jpeg','image/webp'].includes(file.type)||file.size>16*1024*1024){
-            $('msg').textContent='Choose a PNG, JPG or WebP up to 16 MB.';return;
+            metric('frame_error',{},'photo_format');$('msg').textContent='Choose a PNG, JPG or WebP up to 16 MB.';return;
         }
         const url=URL.createObjectURL(file), im=new Image(); im.src=url;
-        try { await im.decode();replacePhoto(url); }
-        catch { URL.revokeObjectURL(url);$('msg').textContent='This image could not be opened. Try another photo.'; }
+        try { await im.decode();replacePhoto(url);metric('frame_photo_ready'); }
+        catch { URL.revokeObjectURL(url);metric('frame_error',{},'photo_decode');$('msg').textContent='This image could not be opened. Try another photo.'; }
     };
     $('remove').onclick=()=>replacePhoto('');
     $('zoom').oninput=photoTransform;
@@ -608,6 +761,6 @@
         photoTransform();
     };
     opening.onlostpointercapture=()=>{drag=null};
+    try { store = measureStore(); } catch { /* Analytics is optional. */ }
     show(false);
-    metric('frame_store_visit');
 })();
