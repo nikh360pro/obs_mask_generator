@@ -213,3 +213,30 @@ dialog::backdrop{background:#070810dd}.info a{text-decoration:underline}
 #keepProject {display:flex;gap:8px;align-items:center;font-size:13px;color:#dfdaec;margin-bottom:12px}
 #keepDesign {width:16px;height:16px;accent-color:var(--accent)}
 @media(max-width:620px){#brandShortcut{font-size:12px;order:3}#personal{scroll-margin-bottom:10px}}
+
+/* Pack selection and short setup walkthrough. */
+#watchDemo {width:100%;justify-content:flex-start;background:none;padding:6px 0;border:none;color:var(--accent);margin-top:5px}
+#watchDemo:hover,#changeMix:hover {text-decoration:underline}
+#watchDemo span {background:#32303e;color:#fff;border-radius:50%;width:30px;line-height:30px;font-size:12px}
+#benefits {margin:8px 0 16px}
+#mixError:empty {display:none}
+#mixError {color:#ffb797}
+#changeMix {justify-content:space-between;color:#d8ccff;background:transparent;padding:0;border:0;font-size:14px;width:100%;min-height:36px}
+#buyMix,#applyMix {background:#302843;color:#f4edff;border:1px solid #a88be4;width:100%;font-weight:700;padding:13px 6px;font-size:15px}
+#buyMix:hover,#applyMix:hover {background:#443860}
+.shopDialog {width:min(590px,95vw);max-width:96vw;max-height:92dvh;background:#171822;border:1px solid #494559;color:#faf9ff;border-radius:18px;padding:clamp(14px,3vw,26px);overscroll-behavior:contain}
+.shopDialog form,.mixFoot {display:flex;align-items:center;justify-content:space-between;gap:10px}
+.shopDialog form button {padding:0 13px}
+.shopDialog p,.mixFoot,.shopDialog ol {font-size:14px;color:#ccc8df;margin:10px 0 16px}
+#mixChoices {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+#mixChoices button {display:block;position:relative;font-size:clamp(11px,2vw,14px);line-height:1.35;padding:4px 4px 8px;border:2px solid transparent}
+#mixChoices img {display:block;aspect-ratio:16/9;height:auto;width:100%;margin-bottom:5px;border-radius:6px}
+#mixChoices button[aria-pressed=true] {border-color:#ccbaff;background:#372e4d}
+#mixChoices button[aria-pressed=true]:after {content:"✓";position:absolute;right:7px;top:7px;border-radius:50%;width:22px;line-height:22px;background:#decfff;color:#201831;font-weight:800}
+.shopDialog button:disabled,#buyMix:disabled {opacity:.58;cursor:default}
+#applyMix {background:#d5c5ff;color:#231735}
+#applyMix:enabled:hover {background:#ebdfff}
+#tour {width:min(840px,95vw)}
+#walkthrough {display:block;width:100%;aspect-ratio:16/9;margin-top:15px;border-radius:12px;background:#111}
+#tour li {margin:5px 0}
+html:has(.shopDialog[open]) {overflow:hidden}

@@ -946,6 +946,7 @@ function setupEventListeners() {
         const timestamp = Date.now();
         const shapeName = config.shape.charAt(0).toUpperCase() + config.shape.slice(1);
         downloadCanvas(borderCanvas, `OBS_Border_${shapeName}_${config.width}x${config.height}_${timestamp}.png`);
+        previewWebcamFrames();
     });
 
     // Zoom controls

@@ -23,6 +23,7 @@
         document.querySelector('#directory details').open = true;
     });
     window.trackToolExport = format => {
+        queueMicrotask(()=>window.dispatchEvent(new CustomEvent('studio-export',{detail:format})));
         const message = document.getElementById('export-note');
         if (message) {
             const hints = {

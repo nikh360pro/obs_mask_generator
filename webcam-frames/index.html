@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Animated Webcam Frames &amp; 4K Stream Packs for OBS | Free Frames</title>
-<meta name="description" content="Try animated webcam frames on your photo. Get six free Orbit frames for OBS with matching masks or choose one of nine complete 4K stream packs.">
+<meta name="description" content="Try animated OBS webcam frames with your name, logo or camera. Download six free frames, get a complete 4K stream pack for $4.99 or choose any three for $9.99.">
 <link rel="canonical" href="https://obsmaskgenerator.com/webcam-frames/">
 <link rel="icon" href="/favicon.svg">
 <meta name="theme-color" content="#101116">
@@ -12,20 +12,20 @@
 <meta property="og:description" content="Try the frame on your photo, then take the free Orbit set into OBS.">
 <meta property="og:image" content="https://obsmaskgenerator.com/webcam-frames/preview/rainy-cottage/scene.webp">
 <meta property="og:url" content="https://obsmaskgenerator.com/webcam-frames/">
-<link rel="stylesheet" href="./frames.css?v=4">
+<link rel="stylesheet" href="./frames.css?v=6">
 <script src="/components.js?v=frames1" defer></script>
 <script src="./signature.js?v=1" defer></script>
-<script src="./frames.js?v=5" defer></script>
+<script src="./frames.js?v=6" defer></script>
 </head>
 <body>
 <header><a href="/" class="brand"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="#ae94ff"/><circle cx="16" cy="16" r="9" fill="#15131f"/><path fill="#fff" d="M16 7a9 9 0 0 0 0 18z"/></svg>OBS Mask Generator</a><nav><a href="/">Free masks</a><a href="#collection">All designs</a><a href="#setup">OBS setup</a></nav></header>
 <main>
-<div class="top"><div><h1>OBS stream packs &amp; webcam frames</h1><p>Try your name, logo and colors on a live webcam. Preview free. Pay once for the complete pack.</p></div>
+<div class="top"><div><h1>OBS stream packs &amp; webcam frames</h1><p>Try your name and logo on camera for free. Get one full pack for $4.99 or mix any 3 for $9.99.</p></div>
 <a class="sample" href="#orbit"><svg width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Get 6 free frames</a></div>
 <div class="grid" id="studio">
 <section class="try" aria-label="Preview the selected stream pack">
 <div id="packNav">
-<div class="packHeading"><strong id="previewTitle"></strong><button id="brandShortcut">Add my name &amp; logo ↓</button><a href="#purchase">See prices ↓</a></div>
+<div class="packHeading"><strong id="previewTitle"></strong><button id="brandShortcut">Add my name &amp; logo ↓</button><a href="#purchase">$4.99 · Any 3 for $9.99 ↓</a></div>
 <div id="categoryList" aria-label="Explore this pack" role="group"></div>
 </div>
 <div id="assetViewer" hidden>
@@ -86,20 +86,36 @@
 <div id="group" class="eyebrow">Cozy Cottage</div>
 <h2 id="name" aria-live="polite">Rainy Cottage</h2>
 <p id="desc">A sleeping cat, amber lamplight and rain on the window.</p>
+<button id="watchDemo" aria-haspopup="dialog"><span aria-hidden="true">▶</span> Watch the 15-second setup guide</button>
 <ul id="benefits"><li>Editable Signature frame + scene branding</li><li>12 more animated borders in six shapes</li><li>Matching PNG masks and still frames</li><li>4 animated 4K scenes and 3 backdrops</li><li>5 layouts, 8 alerts and 2 transitions</li><li>25 panels, 3 banners and 8 accents</li><li>4 chat frames, timer and offline editor</li></ul>
 <label id="keepProject" hidden><input type="checkbox" id="keepDesign" checked> Save my design file when I go to checkout</label>
 <div id="cta"></div>
 <template id="bundle">
 <div id="prices">
 <div class="price"><strong id="trio"></strong><span>Save $4.98</span></div>
+<button id="changeMix" type="button" aria-haspopup="dialog">Choose your 3 designs <span aria-hidden="true">↗</span></button>
 <div id="members"></div>
 </div>
+<button id="buyMix" type="button" data-offer="trio">Get these 3 packs · $9.99 USD</button>
+<small role="status" id="mixError"></small>
 </template>
+<dialog id="mixDialog" class="shopDialog" aria-labelledby="mixTitle">
+<form method="dialog"><h2 id="mixTitle">Choose any 3 packs</h2><button aria-label="Close pack picker">✕</button></form>
+<p>Mix styles for $9.99 USD. Each includes the full pack and editor.</p>
+<div id="mixChoices"></div>
+<div class="mixFoot"><span id="mixCount" aria-live="polite"></span><button id="clearMix">Clear</button></div>
+<button id="applyMix">Use these 3 packs</button>
+</dialog>
+<dialog id="tour" class="shopDialog" aria-labelledby="tourTitle">
+<form method="dialog"><h2 id="tourTitle">From preview to OBS</h2><button aria-label="Close walkthrough">✕</button></form>
+<video id="walkthrough" aria-label="Silent 15-second walkthrough with on-screen instructions" controls muted playsinline preload="none" poster="setup-poster.webp" src="setup-demo.mp4"></video>
+<ol><li>Personalize the preview and click <b>Save my design</b>.</li><li>After purchase, unzip Signature Studio and open the HTML editor in desktop Chrome or Edge.</li><li>Choose <b>Open my saved design</b>, load the saved JSON and export Animated HTML and Matching mask.</li><li>Apply the mask to your camera. In OBS, add the HTML as a Browser Source above it. Enable Local file and use the dimensions shown in Studio.</li></ol>
+</dialog>
 <small id="status"></small>
 <p id="support">One creator license · Monetized streams welcome · <a href="/contact.html">Order support</a></p>
 </aside></div>
 <noscript><p>Enable JavaScript to switch frame styles. The free Orbit ZIP and installation steps work without JavaScript.</p></noscript>
-<section id="collection"><div class="collections-title"><h2>Choose a design</h2><small>One style per trio · Save $4.98</small></div>
+<section id="collection"><div class="collections-title"><h2>Choose a design</h2><small>Any 3 designs · $9.99 USD</small></div>
 <div class="shelf">
 <div class="family"><h3>Cozy Cottage</h3><div class="choices"><button class="choice" data-design="rainy-cottage" aria-pressed="true"><img src="preview/rainy-cottage/room.webp" alt="" loading="lazy" width="320" height="180"><span>Rainy Cottage</span></button><button class="choice" data-design="bloom-room" aria-pressed="false"><img src="preview/bloom-room/room.webp" alt="" loading="lazy" width="320" height="180"><span>Bloom Room</span></button><button class="choice" data-design="moonlit-library" aria-pressed="false"><img src="preview/moonlit-library/room.webp" alt="" loading="lazy" width="320" height="180"><span>Moonlit Library</span></button></div></div>
 <div class="family"><h3>Retro Desktop</h3><div class="choices"><button class="choice" data-design="peach-desktop" aria-pressed="false"><img src="preview/peach-desktop/room.webp" alt="" loading="lazy" width="320" height="180"><span>Peach Desktop</span></button><button class="choice" data-design="neon-arcade" aria-pressed="false"><img src="preview/neon-arcade/room.webp" alt="" loading="lazy" width="320" height="180"><span>Neon Arcade</span></button><button class="choice" data-design="pocket-stereo" aria-pressed="false"><img src="preview/pocket-stereo/room.webp" alt="" loading="lazy" width="320" height="180"><span>Pocket Stereo</span></button></div></div>
@@ -124,7 +140,7 @@
 <details><summary>How do I get my personalized animation?</summary><p>Choose Signature and enter your details. Select Save my design or leave the save option checked at checkout. This saves a settings file on your device, including your chosen logo. After payment, extract the Signature Studio ZIP, open the editor in desktop Chrome or Edge and load that file. Export a looping transparent WebM, OBS browser source or PNG. You can also start fresh and edit again. The other pack files stay unchanged.</p></details>
 <details><summary>Will it fit my mask?</summary><p>After downloading a mask, use the animation link on the generator. Signature can follow standard, unrotated hard-edged outlines up to a 3:1 aspect ratio. Soft edges, inverted masks, rotated masks and extreme proportions use a standard shape instead. Always use the matching mask exported from Signature Studio. Decor, Clean and Orbit use the six standard shapes.</p></details>
 <details><summary>What comes in a full pack?</summary><p>Each design includes 12 animated frames, six masks, 4K Starting Soon, BRB, Ending and Offline scenes, three backdrops, five layouts, two stingers, eight alert animations, panels and an offline editor with a countdown. The clips are silent. Chat and alert events require your own service.</p></details>
-<details><summary>How do I pay and get my files?</summary><p>Dodo Payments handles checkout for SaveTimeTools. Prices here are in USD. Checkout shows the final amount, including any local taxes or currency conversion. Pay once, then check your email for download links. Each design has a Signature Studio editor ZIP, a smaller webcam ZIP and a complete pack ZIP. A trio gives you all three files for each design. <a href="/contact.html">Get help with an order</a>.</p></details>
+<details><summary>How do I pay and get my files?</summary><p>Dodo Payments handles checkout for SaveTimeTools. Prices here are in USD. Checkout shows the final amount, including any local taxes or currency conversion. Pay once, then check your email for download links. Each design has a Signature Studio editor ZIP, a smaller webcam ZIP and a complete pack ZIP. Choose any three designs for $9.99, including different styles. You get all three ZIPs for each design. <a href="/contact.html">Get help with an order</a>.</p></details>
 <details><summary>What resolution do I need?</summary><p>Full scenes are 3840 × 2160. Frames fit their camera openings and can be scaled down. For lighter setups use the still PNG instead of the WebM.</p></details>
 <details><summary>Can I use them on monetized streams?</summary><p>Yes. Each license covers one creator’s channels, videos and clips. You can customize the artwork for your stream. Reselling or redistributing the files is excluded.</p></details>
 </div></section>

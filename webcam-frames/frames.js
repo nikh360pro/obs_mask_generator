@@ -33,8 +33,11 @@
     ];
     const sizes = {circle:[960,960],wide:[1280,720],classic:[1120,840],hexagon:[1088,944],portrait:[720,1280],square:[960,960]};
     const query = new URLSearchParams(location.search);
+    if (['1','5','10','15'].includes(query.get('minutes'))) $('durationDemo').value=query.get('minutes');
     const referral=query.get('from');
-    const entry=query.get('mask')==='saved'&&referral!=='homepage'?'mask_export':
+    const sources=['mask','starting-screen','countdown-timer','overlay-generator','chat-overlay-editor','vertical-stream-layout'];
+    const entry=query.get('after')==='export' && sources.includes(referral) ? referral+'_export' :
+        query.get('mask')==='saved'&&referral!=='homepage'?'mask_export':
         referral==='homepage'?'homepage_feature':
         !referral && query.has('shape') && document.referrer===location.origin+'/'?'mask_export':
         ['starting-screen','countdown-timer','overlay-generator','obs-background-removal'].includes(referral)?referral:'other';
@@ -59,6 +62,8 @@
         let start = performance.now(), idle = start + 30000, elapsed = 0, reported = 0;
         const areas = '#packNav,#assetViewer,#frameViewer,#personal,#assetRail,#purchase,#collection,#orbit,#setup,#wideViewer';
         function area() {
+            if ($('mixDialog').open) return 'picker';
+            if ($('tour').open) return 'walkthrough';
             if ($('wideViewer').open) return 'wideViewer';
             // Both preview and prices can be visible side by side on desktop.
             const recent = $(lastArea)?.getBoundingClientRect();
@@ -160,7 +165,7 @@
             observer?.disconnect();
             inView.clear();
             clearTimeout(impression);
-            for (const link of $('cta').querySelectorAll('a[data-offer]')) observer?.observe(link);
+            for (const link of $('cta').querySelectorAll('[data-offer]')) observer?.observe(link);
         }
         const edits = {brandName:'name',brandColor:'color',energy:'motion',channelDemo:'timer_label',durationDemo:'duration'};
         document.addEventListener('input',e=>{
@@ -364,24 +369,103 @@
         video.play().catch(fallback);
     }
     let autoSaving = false;
-    function button(label,key,title,price){
-        const product = products[key];
-        if(!/^pdt_[a-zA-Z0-9]+$/.test(product)) return;
-        const link = document.createElement('a');
-        link.textContent = label+' · $'+price.toFixed(2)+' USD';
-        link.href = 'https://checkout.dodopayments.com/buy/'+product+'?quantity=1';
-        link.setAttribute('aria-label','Buy '+title+' for $'+price.toFixed(2)+' USD');
-        const offer = key===design()?'single':'trio';
-        link.dataset.offer = offer;
-        link.addEventListener('click',()=>{
-            if(!$('keepProject').hidden&&$('keepDesign').checked){
-                autoSaving = true;
-                try { $('saveDraft').click(); } finally { autoSaving = false; }
-            }
-            metric('begin_checkout',{frame_offer:offer,currency:'USD',value:price,
-                items:[{item_id:key,item_name:title,price,quantity:1}]},'checkout_'+offer);
+    const packName = i=>cards[i].textContent.trim();
+    const requested = (query.get('packs')||'').split(',').map(k=>designs.indexOf(k));
+    let custom = requested.length===3 && !requested.includes(-1) && new Set(requested).size===3 ? requested : null;
+    let picks = [];
+    const choices = cards.map((card,i)=>{
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.append(card.querySelector('img').cloneNode(),document.createTextNode(packName(i)));
+        b.onclick=()=>{
+            if (picks.includes(i)) picks=picks.filter(n=>n!==i);
+            else if (picks.length<3) picks.push(i);
+            updatePicker();
+        };
+        $('mixChoices').append(b);
+        return b;
+    });
+    function updatePicker(){
+        choices.forEach((b,i)=>{
+            b.setAttribute('aria-pressed',picks.includes(i));
+            b.disabled=picks.length===3 && !picks.includes(i);
         });
-        $('cta').append(link);
+        $('mixCount').textContent=picks.length===3?'3 of 3 selected. Deselect one to swap.':picks.length+' of 3 selected';
+        $('applyMix').disabled=picks.length!==3;
+    }
+    $('clearMix').onclick=()=>{picks=[];updatePicker()};
+    $('applyMix').onclick=()=>{
+        if(picks.length!==3)return;
+        custom=[...picks];
+        $('mixDialog').close();
+        if(!custom.includes(selected))selected=custom[0];
+        show(false);updateAddress();
+        $('changeMix').focus({preventScroll:true});
+        $('purchase').scrollIntoView({block:'nearest'});
+        metric('frame_bundle',{frame_offer:'trio'},'mix_saved');
+    };
+    $('watchDemo').onclick=()=>{
+        $('tour').showModal();
+        $('walkthrough').play().catch(()=>{});
+        metric('frame_demo',{},'demo_open');
+    };
+    $('tour').onclose=()=>$('walkthrough').pause();
+    $('walkthrough').onended=()=>metric('frame_demo',{},'demo_complete');
+    function saveBeforeCheckout(){
+        if(!$('keepProject').hidden&&$('keepDesign').checked){
+            autoSaving = true;
+            try { $('saveDraft').click(); } finally { autoSaving = false; }
+        }
+    }
+    function bundle(group){
+        const trio=custom || [group*3,group*3+1,group*3+2];
+        const keys=trio.map(i=>designs[i]);
+        const titles=trio.map(packName);
+        $('cta').append($('bundle').content.cloneNode(true));
+        $('trio').textContent=custom?'Your three packs':'Mix any 3 packs';
+        $('changeMix').onclick=()=>{
+            picks=custom?[...custom]:[selected];
+            updatePicker();
+            $('mixDialog').showModal();
+            metric('frame_bundle',{frame_offer:'trio'},'mix_open');
+        };
+        for(const i of trio){
+            const b=document.createElement('button');
+            b.type='button';
+            b.append(cards[i].querySelector('img').cloneNode(),document.createTextNode(packName(i)));
+            b.setAttribute('aria-label','Preview '+packName(i));
+            b.setAttribute('aria-pressed',i===selected);
+            b.onclick=()=>{cards[i].click();catButtons[groups.indexOf(section)].focus({preventScroll:true})};
+            $('members').append(b);
+        }
+        const buy=$('buyMix');
+        buy.setAttribute('aria-label','Buy '+titles.join(', ')+' for $9.99 USD');
+        const note=$('mixError');
+        buy.onclick=async()=>{
+            if(buy.disabled)return;
+            note.textContent='';
+            buy.disabled=true;
+            buy.textContent='Opening secure checkout…';
+            saveBeforeCheckout();
+            metric('frame_bundle',{frame_offer:'trio'},'checkout_request');
+            try{
+                const response=await fetch('/api/obs-trio',{method:'POST',headers:{'Content-Type':'application/json'},
+                    body:JSON.stringify(keys),signal:AbortSignal.timeout?.(22000)});
+                if(!response.ok) throw Error();
+                const target=new URL((await response.json()).url);
+                if(target.origin!=='https://checkout.dodopayments.com')throw Error();
+                if(!buy.isConnected)return;
+                metric('begin_checkout',{frame_offer:'trio',currency:'USD',value:9.99,
+                    items:keys.map((key,i)=>({item_id:key,item_name:titles[i],price:3.33,discount:1.66,quantity:1}))},'checkout_trio');
+                location.assign(target.href);
+            }catch{
+                note.textContent='Checkout couldn’t open. Your picks are safe. Please retry in a minute or contact order support.';
+                metric('frame_error',{frame_offer:'trio'},'checkout_unavailable');
+            }finally{
+                buy.disabled=false;
+                buy.textContent='Get these 3 packs · $9.99 USD';
+            }
+        };
     }
     function show(scroll){
         const free = selected<0, group = Math.floor(selected/3);
@@ -399,25 +483,20 @@
             a.onclick=()=>metric('orbit_download');$('cta').append(a);
             $('status').textContent='Six shapes · WebM, PNG and matching masks · 1.75 MB ZIP';
         }else{
-            button('Get '+name+' pack',design(),name,4.99);
-            $('cta').append($('bundle').content.cloneNode(true));
-            $('trio').textContent = family+' · 3 packs';
-            for (const card of cards.slice(group*3,group*3+3)) {
-                const item = document.createElement('button');
-                const title = card.textContent.trim();
-                item.type = 'button';
-                item.append(card.querySelector('img').cloneNode(),document.createTextNode(title));
-                item.setAttribute('aria-label','Preview '+title);
-                item.setAttribute('aria-pressed',card===cards[selected]);
-                item.onclick=()=>{card.click();catButtons[groups.indexOf(section)].focus({preventScroll:true})};
-                $('members').append(item);
-            }
-            button('Buy all 3 '+family+' packs',family.toLowerCase().replaceAll(' ','-'),family+' trio',9.99);
-            $('cta').lastElementChild.setAttribute('aria-describedby','members');
-            $('status').textContent = $('cta').children.length ?
-                'One-time payment via Dodo Payments (SaveTimeTools). Get the pack by email and open your design in the desktop editor. Taxes and currency shown at checkout.' :
-                'Paid downloads are being prepared. Try Orbit for free below.';
+            const link=document.createElement('a');
+            link.textContent='Get '+name+' · $4.99 USD';
+            link.href='https://checkout.dodopayments.com/buy/'+products[design()]+'?quantity=1&singlePage=true';
+            link.dataset.offer='single';
+            link.onclick=()=>{
+                saveBeforeCheckout();
+                metric('begin_checkout',{frame_offer:'single',currency:'USD',value:4.99,
+                    items:[{item_id:design(),item_name:name,price:4.99,quantity:1}]},'checkout_single');
+            };
+            $('cta').append(link);
+            bundle(group);
+            $('status').textContent='Pay once via Dodo Payments (SaveTimeTools). Download links arrive by email. Taxes and local currency shown at checkout.';
         }
+        $('watchDemo').hidden=free;
         cards.forEach((c,i)=>c.setAttribute('aria-pressed',selected===i));
         $('freeTry').setAttribute('aria-pressed',free);
         openGroup(section,item);
@@ -427,6 +506,7 @@
     function updateAddress(){
         const url=new URL(location.href);
         if(!outline)url.searchParams.delete('mask');
+        if(custom)url.searchParams.set('packs',custom.map(i=>designs[i]).join(','));
         url.searchParams.set('design',design());url.searchParams.set('shape',shape.value);url.hash='';
         if(section==='Webcam')url.searchParams.delete('view');
         else url.searchParams.set('view',section.toLowerCase());
@@ -456,7 +536,7 @@
         'License':['license.webp','One license per creator. Monetized streams and videos are allowed. Do not redistribute or resell source files.']
     };
     const player=$('assetVideo'), poster=$('assetPoster'), screen=$('screen'), viewer=$('assetViewer');
-    let section=groups.find(key=>key.toLowerCase()===query.get('view'))||'Webcam', item=0, timerTick, endTime, stillMode=false, previewVersion=0;
+    let section=groups.find(key=>key.toLowerCase()===query.get('view'))||'Webcam', item=section==='Layouts'&&referral==='vertical-stream-layout'?3:0, timerTick, endTime, stillMode=false, previewVersion=0;
     let catalog;
     const ready=fetch('gallery/catalog.json').then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{catalog=data}).catch(()=>{});
     const catButtons = groups.map(key=>{
