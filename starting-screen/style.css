@@ -96,7 +96,8 @@ body {
 
 .template-card {
     flex-shrink: 0;
-    width: 120px;
+    width: 178px;
+    align-items: center;
     background: var(--bg-secondary);
     border: 2px solid var(--border-color);
     border-radius: 10px;
@@ -124,11 +125,6 @@ body {
     box-shadow: 0 0 0 1px var(--accent-primary), 0 4px 15px rgba(145, 70, 255, 0.3);
 }
 
-.template-preview {
-    width: 100%;
-    height: 70px;
-}
-
 .template-name {
     display: block;
     padding: 8px 6px;
@@ -146,12 +142,6 @@ body {
     gap: 1.5rem;
 }
 
-@media (min-width: 900px) {
-    .main-content {
-        grid-template-columns: 1.6fr 1fr;
-    }
-}
-
 .preview-section,
 .controls-section {
     background: var(--bg-secondary);
@@ -166,30 +156,32 @@ body {
     margin-bottom: 1.25rem;
 }
 
-/* ========== LIVE PREVIEW (iframe) ========== */
-.preview-wrapper {
-    position: relative;
-    width: 100%;
-    overflow: hidden;
-    border-radius: 8px;
-    border: 1px solid var(--border-color);
-    background: #000;
-    margin-bottom: 1rem;
-    /* height is set dynamically by JS */
+/* Live preview and gallery */
+.preview-wrapper { overflow:hidden; border-radius:9px; background:#101118; margin-bottom:14px }
+#live-preview { width:100%; height:auto; display:block }
+.main-content { align-items:start; grid-template-columns:minmax(0,1fr) }
+.gallery-bar,.preview-title { display:flex; align-items:center; gap:8px; margin-bottom:10px }
+.gallery-bar .section-title,.preview-title .section-title { margin:0 auto 0 0; font-size:16px }
+.gallery-bar button,#cancel { cursor:pointer; color:#e9e0ff; background:#232532; border:1px solid #393952; border-radius:8px; padding:7px 11px; font-weight:600 }
+.gallery-bar button:hover,#cancel:hover { background:#443461 }
+.template-scroll { padding:5px 4px 10px; scroll-padding:4px; gap:10px }
+.template-card img { width:100%; height:auto; aspect-ratio:16/9 }
+.template-scroll.expanded { display:grid; grid-template-columns:repeat(auto-fill,minmax(155px,1fr)); max-height:45vh; overflow-y:auto; scroll-snap-type:none }
+.template-scroll.expanded .template-card { width:100% }
+.template-gallery:has(.expanded) :is(#previous,#next) {display:none}
+.preview-title span,#loop-info,#export-note { font-size:13px; color:var(--text-secondary) }
+#loop-info,#export-note:not(:empty),#cancel { margin-top:10px }
+#export-note { color:#b2ebd9 }
+.download-btn:disabled { opacity:.55; cursor:default; transform:none }
+.toggle input:focus-visible + .toggle-slider { outline:3px solid #72dfef }
+.social-input .platform { width:65px; font-size:13px }
+.control-sub input { min-width:0 }
+@media (min-width:900px) {
+    .main-content { grid-template-columns:minmax(0,1fr) 350px }
+    .preview-section { position:sticky; top:14px }
 }
-
-.preview-wrapper iframe {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 1920px;
-    height: 1080px;
-    border: none;
-    transform-origin: top left;
-    pointer-events: none;
-    display: block;
-    /* transform: scale() is set dynamically by JS */
-}
+@media (prefers-reduced-motion:no-preference) { .template-scroll { scroll-behavior:smooth } }
+@media (prefers-reduced-motion:reduce) { .template-card,.toggle-slider,.toggle-slider:before { transition:none } }
 
 /* ========== DOWNLOAD BUTTONS ========== */
 .download-buttons {
@@ -570,14 +562,15 @@ input[type="color"] {
 }
 
 /* ========== RESPONSIVE ========== */
-@media (max-width: 600px) {
-    .template-card {
-        width: 110px;
-    }
-    .template-preview {
-        height: 55px;
-    }
-    .download-buttons {
-        flex-direction: column;
-    }
+@media (max-width:600px) {
+    .template-card { width:155px }
+    .template-name { font-size:11px; max-width:100% }
+    .preview-section,.controls-section { padding:13px }
+    .download-buttons { flex-wrap:wrap; gap:7px }
+    .download-btn { font-size:13px; padding:12px 6px }
+    [data-studio] .download-btn.primary { flex-basis:100%; padding:11px }
+    .gallery-bar { gap:4px }
+    .gallery-bar button { padding:7px 8px }
+    .gallery-bar .section-title { font-size:14px }
+    .color-presets { flex-wrap:wrap }
 }

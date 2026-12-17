@@ -30,6 +30,7 @@
                 mask: 'PNG ready. In OBS, add Image Mask/Blend to your camera and choose Alpha Mask (Color Channel).',
                 border: 'Add the border as an Image source above your masked camera in OBS.',
                 zip: 'Extract the ZIP first. Apply one mask to each camera source in OBS.',
+                mp4: 'In OBS, add the MP4 as a Media Source and enable Loop.',
                 png: 'Add the PNG as an Image source in OBS.',
                 html: 'In OBS, add a Browser source, check Local file and select your HTML file.',
                 css: 'Paste the CSS into the Custom CSS field of your chat Browser source.'

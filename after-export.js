@@ -30,7 +30,14 @@
         if(!Object.hasOwn(destinations,tool))return;
         const zip=format==='zip';
         const base='/webcam-frames/';
-        const [design,view,title]=destinations[tool];
+        let [design,view,title]=destinations[tool];
+        if(tool==='starting-screen'){
+            const packs=['rainy-cottage','bloom-room','moonlit-library','pocket-stereo','peach-desktop',
+                'neon-arcade','liquid-chrome','obsidian-wave','prism-glass'];
+            const chosen=document.body.dataset.exportPack;
+            if(packs.includes(chosen))design=chosen;
+            title='Explore '+design.split('-').map(word=>word[0].toUpperCase()+word.slice(1)).join(' ')+' · 4K stream pack';
+        }
         const mask=tool==='mask'&&!zip;
         let link=mask?document.querySelector('#frame-offer'):document.querySelector(zip?'#zipOffer':'.pack-preview-link');
         if(!link){
@@ -59,6 +66,7 @@
         link.classList.add('motion-offer');
         if(!mask)link.querySelector('strong').textContent=zip?'Give your webcam an animated frame':title;
         link.querySelector('small').textContent='Preview free · Full pack $4.99 · Any 3 for $9.99';
+        if(tool==='starting-screen')link.querySelector('small').textContent='Preview scenes, webcam frames and alerts · $4.99 USD once or pick any 3 for $9.99';
         const poster=link.querySelector('img');
         poster.src=base+'preview/'+design+'/room.webp';
         poster.hidden=false;
