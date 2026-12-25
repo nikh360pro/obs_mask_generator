@@ -591,10 +591,13 @@ body {
 }
 
 .canvas-wrapper {
+    max-width: 100%;
     animation: float 3s ease-in-out infinite;
 }
 
 #preview-canvas {
+    max-width: 100%;
+    height: auto;
     display: block;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
 }
@@ -813,7 +816,7 @@ body {
 @keyframes slideInRight {
     from {
         opacity: 0;
-        transform: translateX(30px);
+        transform: translateY(12px);
     }
 
     to {
@@ -861,6 +864,9 @@ body {
     .app-container {
         padding: 15px;
     }
+
+    .canvas-container { padding: 10px; }
+    .preview-panel { min-width: 0; padding: 15px; }
 
     .logo h1 {
         font-size: 1.4rem;
