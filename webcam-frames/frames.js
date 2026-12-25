@@ -741,11 +741,29 @@
         player.pause();player.removeAttribute('src');player.load();
         player.hidden=true;poster.hidden=false;
     }
+    let sceneThumbs;
+    function loadThumb(img,path){
+        if(!/^gallery\/[^/]+\/scenes-/.test(path)){
+            img.src=path;
+            return;
+        }
+        // One small sheet for all designs. Keep original images as an independent fallback.
+        sceneThumbs ??= fetch('gallery/scene-thumbs.json')
+            .then(r=>r.ok?r.json():null).catch(()=>null);
+        sceneThumbs.then(sheet=>{
+            if(!img.isConnected)return;
+            const src=sheet?.[path];
+            if(src?.startsWith('data:image/webp;base64,')){
+                img.onerror=()=>{img.onerror=null;img.src=path};
+                img.src=src;
+            }else img.src=path;
+        });
+    }
     function fillThumbs(entries,quick){
         $('assetList').replaceChildren();
         entries.forEach((entry,i)=>{
             const button=document.createElement('button'),img=new Image(),title=document.createElement('span');
-            img.alt='';img.loading='lazy';img.src=entry.image;
+            img.alt='';img.loading='lazy';loadThumb(img,entry.image);
             title.textContent=entry.label;button.append(img,title);
             if(entry.clip)button.classList.add('hasMotion');
             if(!quick)button.setAttribute('aria-pressed',i===item);
