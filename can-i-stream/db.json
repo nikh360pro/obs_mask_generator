@@ -370,6 +370,7 @@
         }
     ],
     "games": [
+        { "id": "helldivers-2", "name": "Helldivers 2", "score": 80, "cpu_heavy": true, "type": "Co-op Shooter" },
         {
             "id": "subnautica-2",
             "name": "Subnautica 2",

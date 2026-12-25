@@ -11,9 +11,8 @@
     <link rel="stylesheet" href="../../assets/css/common.css">
     <!-- Google tag (gtag.js) -->
     <link rel="canonical" href="https://obsmaskgenerator.com/guides/hyperx-quadcast-filters/">
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4560264570048889"
-        crossorigin="anonymous"></script>
-    <script src="/components.js" defer></script>
+    <script src="/components.js?v=consent3" defer></script>
+    <link rel="stylesheet" href="/assets/css/obs-check.css?v=1">
 </head>
 
 <body>
@@ -34,21 +33,17 @@
             <h1>Best OBS Filters for HyperX QuadCast</h1>
             <div class="quick-answer"
                 style="background: #e6fffa; border: 1px solid #38b2ac; padding: 15px; border-radius: 8px; margin-bottom: 30px; color: #234e52;">
-                <strong>Quick Answer:</strong> The QuadCast is a condenser mic that sounds bright. To make it sound
-                "fuller", use the <strong>3-Band Equalizer</strong> to boost the Lows (+2dB) and a
-                <strong>Compressor</strong> to even out volume.
+                <strong>First check</strong> For a single person, start in cardioid. Aim the front at your mouth and keep keyboard noise behind the mic. Check that the mic is unmuted before changing any filter.
             </div>
-
-            <h2>Step 1: Polar Pattern</h2>
-            <p>Ensure the dial on the back is set to the <strong>Cardioid</strong> symbol (Heart shape). This focuses on
-                your voice and ignores your keyboard.</p>
-
-            <h2>The Filter Chain</h2>
-            <ol>
-                <li><strong>Noise Suppression:</strong> RNNoise.</li>
-                <li><strong>3-Band Equalizer:</strong> High: 0, Mid: -1, Low: +2 (Adds warmth/bass).</li>
-                <li><strong>Compressor:</strong> Ratio: 3:1, Threshold: -20dB, Output Gain: +4dB.</li>
-            </ol>
+            <section class="obs-check">
+              <h2>Compare placement and EQ separately</h2>
+              <ol><li>Record ten seconds at normal desk distance without EQ. Include typing and a phrase with clear S sounds. Keep a few seconds of room tone at the end.</li>
+                  <li>Move the mic closer and turn down gain to match your previous speaking level. Record the same phrase. Listen to both takes at equal volume, especially during pauses.</li>
+                  <li>If the closer take still sounds thin, add a 3-Band Equalizer and try a modest 1–2 dB low boost. If the mic already picks up desk rumble, skip the boost. Adjust one band at a time.</li></ol>
+              <h3>Check the recording</h3>
+              <p>Toggle the EQ by its eye icon in Filters while recording. If the voice only sounds better because it is louder, reduce output level and listen again.</p><p>Try noise suppression only if the position change leaves steady fan noise. If S sounds break up, lighten the processing. Mechanical desk vibration calls for a position or mounting change.</p>
+              <p><a href="/noise-gate-calculator/">Calculate a noise gate</a> · <a href="https://obsproject.com/kb/Filters-Guide">OBS filter reference</a></p>
+            </section>
 
             <!-- Sticky Tool Widget -->
             <div

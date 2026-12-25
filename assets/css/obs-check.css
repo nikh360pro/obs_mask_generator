@@ -1,0 +1,11 @@
+.obs-check {box-sizing:border-box;width:100%;margin:24px auto;line-height:1.7;text-align:left;overflow-wrap:anywhere}
+.obs-check p,.obs-check li {margin:.7rem 0}
+.obs-check h2,.obs-check h3 {line-height:1.3;margin:1.4rem 0 .65rem}
+.obs-check a {color:#c5b5ff;text-decoration:underline;text-underline-offset:3px}
+.obs-check ol,.obs-check ul {padding-left:1.45em}
+.obs-check li::marker {color:#beaaff;font-weight:bold}
+.obs-check figure {margin:1.4rem auto;background:#191924;border:1px solid #3c394c;border-radius:12px;padding:12px;max-width:100%;box-sizing:border-box}
+.obs-check img {display:block;max-width:100%;width:auto;height:auto;margin:auto;border-radius:6px}
+.obs-check figcaption {color:#cecbd9;font:14px/1.55 system-ui;margin:10px auto 0}
+.obs-check details {padding:10px;border-bottom:1px solid #434250}
+.obs-check summary {cursor:pointer;font-weight:600}

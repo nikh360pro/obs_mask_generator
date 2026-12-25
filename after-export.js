@@ -22,9 +22,19 @@
     }
     const runs=new WeakMap();
     function record(event){
-        if(location.hostname!=='obsmaskgenerator.com'||navigator.globalPrivacyControl||navigator.doNotTrack==='1')return;
+        if(window.obsAnalyticsAllowed===false||location.hostname!=='obsmaskgenerator.com'||navigator.globalPrivacyControl||navigator.doNotTrack==='1')return;
         function gtag(){window.dataLayer?.push(arguments)}
         gtag('event',event,{send_to:'G-C84663S6K3',frame_entry:tool+'_export'});
+    }
+    async function logoThumbnail(src){
+        if(!src)return '';
+        const image=new Image();image.src=src;
+        await image.decode();
+        const thumb=document.createElement('canvas');
+        thumb.width=thumb.height=224;
+        const scale=224/Math.max(image.width,image.height);
+        thumb.getContext('2d').drawImage(image,(224-image.width*scale)/2,(224-image.height*scale)/2,image.width*scale,image.height*scale);
+        return thumb.toDataURL();
     }
     async function preview(format){
         if(!Object.hasOwn(destinations,tool))return;
@@ -39,6 +49,10 @@
             title='Explore '+design.split('-').map(word=>word[0].toUpperCase()+word.slice(1)).join(' ')+' · 4K stream pack';
         }
         const mask=tool==='mask'&&!zip;
+        const screen=tool==='starting-screen'?window.obsScreenSample:null;
+        const scene=({starting:'starting-soon',brb:'be-right-back',ending:'stream-ending',offline:'offline'})[screen?.type]||'starting-soon';
+        const pack=design.split('-').map(word=>word[0].toUpperCase()+word.slice(1)).join(' ');
+        const carry={design,logo:'',color:screen?.color|| (design==='liquid-chrome'?'#aeedff':'#ffbf72'),name:''};
         let link=mask?document.querySelector('#frame-offer'):document.querySelector(zip?'#zipOffer':'.pack-preview-link');
         if(!link){
             link=document.createElement('a');
@@ -62,18 +76,35 @@
             if(['1','5','10','15'].includes(minutes))q.set('minutes',minutes);
         }
         link.href=url.pathname+url.search;
-        link.onclick=()=>record('frame_offer_click');
+        if(screen){
+            q.set('scene',screen.type);
+            link.href=url.pathname+url.search;
+        }
+        link.onclick=()=>{
+            if(screen||mask||tool==='overlay-generator'){
+                try{sessionStorage.setItem('obs-screen-preview',JSON.stringify({...carry,time:Date.now(),tool}))}catch{}
+            }
+            record('frame_offer_click');
+        };
         link.classList.add('motion-offer');
-        if(!mask)link.querySelector('strong').textContent=zip?'Give your webcam an animated frame':title;
-        link.querySelector('small').textContent='Preview free · Full pack $4.99 · Any 3 for $9.99';
-        if(tool==='starting-screen')link.querySelector('small').textContent='Preview scenes, webcam frames and alerts · $4.99 USD once or pick any 3 for $9.99';
+        if(!mask)link.querySelector('strong').textContent=zip?'Animate your webcam':screen?'Complete your stream':title;
+        else link.querySelector('strong').textContent=q.has('mask')?'See your mask in motion':'Try a matching animated frame';
+        link.querySelector('small').textContent=pack+' · Frames, 4K screens & alerts';
+        const action=link.lastElementChild;
+        action.className='offer-price';
+        action.removeAttribute('aria-hidden');
+        action.textContent='View pack · $4.99 →';
         const poster=link.querySelector('img');
         poster.src=base+'preview/'+design+'/room.webp';
         poster.hidden=false;
         const sample=document.createElement('span');
         sample.className='motion-sample';
         sample.setAttribute('aria-hidden','true');
-        let paint,video,raf,shown=false,disposed=false,visible=false,last=-100;
+        let paint,video,raf,shown=false,disposed=false,visible=false,last=-100,field;
+        function impression(){
+            if(visible&&!shown&&window.obsAnalyticsAllowed!==false){shown=true;record('frame_offer_seen')}
+        }
+        window.addEventListener('obs-analytics-ready',impression);
         function tick(t){
             if(!visible||disposed||document.hidden)return;
             if(t-last>40){paint((t%10000)/10000);last=t}
@@ -87,13 +118,15 @@
         }
         const observer=new IntersectionObserver(([e])=>{
             visible=e.isIntersecting;
-            if(visible&&!shown){shown=true;record('frame_offer_seen')}
+            impression();
             sync();
         });
         observer.observe(link);
         document.addEventListener('visibilitychange',sync);
         reduced.addEventListener('change',sync);
         runs.set(link,()=>{
+            window.removeEventListener('obs-analytics-ready',impression);
+            field?.remove();
             disposed=true;observer.disconnect();document.removeEventListener('visibilitychange',sync);
             reduced.removeEventListener('change',sync);sync();sample.remove();
         });
@@ -106,7 +139,21 @@
             if(disposed)return;
             const cfg={name:'',strength:85,shape:q.get('shape')||'circle',color:id?'#aeedff':'#ffbf72'};
             if(mask&&q.get('mask')==='saved')cfg.outline=JSON.parse(sessionStorage.getItem('obs-outline'));
-            const f=createFrame(canvas,id,cfg,null,atlas);
+            let f=createFrame(canvas,id,cfg,null,atlas);
+            if(mask||tool==='overlay-generator'){
+                field=document.createElement('label');
+                field.className='offer-name';
+                field.append('Try your name');
+                const input=document.createElement('input');
+                input.type='text';input.placeholder='Channel name';input.autocomplete='off';input.maxLength=24;
+                input.oninput=()=>{
+                    carry.name=cfg.name=input.value.trim();
+                    f=createFrame(canvas,id,cfg,null,atlas);
+                    canvas.width=Math.round(f.W*scale);canvas.height=Math.round(f.H*scale);
+                    paint=f.paint;paint(.22);
+                };
+                field.append(input);link.after(field);
+            }
             const scale=420/Math.max(f.W,f.H);
             canvas.width=Math.round(f.W*scale);canvas.height=Math.round(f.H*scale);
             sample.style.backgroundImage='url("'+poster.src+'")';
@@ -123,10 +170,25 @@
             }
         }else{
             video=document.createElement('video');
-            video.poster=base+'gallery/'+design+'/scenes-starting-soon.webp';
+            const prefix=base+'gallery/'+design+'/scenes-'+scene;
+            video.poster=prefix+'.webp';
             video.muted=true;video.loop=true;video.playsInline=true;
-            if(!reduced.matches)video.src=base+'gallery/'+design+'/scenes-starting-soon.mp4';
+            if(!reduced.matches)video.src=prefix+'.mp4';
+            video.onerror=()=>{
+                if(disposed)return;
+                const still=new Image();still.alt='';still.src=video.poster;
+                video.replaceWith(still);
+            };
             sample.append(video);
+            if(screen?.logo){
+                carry.logo=await logoThumbnail(screen.logo).catch(()=>'');
+                if(disposed)return;
+                if(carry.logo){
+                    const mark=new Image();mark.alt='';mark.src=carry.logo;mark.className='offer-mark';
+                    mark.style.borderColor=carry.color;
+                    sample.append(mark);
+                }
+            }
             if(view==='timer'){
                 const clock=document.createElement('b');
                 clock.textContent=(q.get('minutes')||'5').padStart(2,'0')+':00';

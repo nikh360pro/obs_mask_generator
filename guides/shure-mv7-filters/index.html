@@ -11,9 +11,8 @@
     <link rel="stylesheet" href="../../assets/css/common.css">
     <!-- Google tag (gtag.js) -->
     <link rel="canonical" href="https://obsmaskgenerator.com/guides/shure-mv7-filters/">
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4560264570048889"
-        crossorigin="anonymous"></script>
-    <script src="/components.js" defer></script>
+    <script src="/components.js?v=consent3" defer></script>
+    <link rel="stylesheet" href="/assets/css/obs-check.css?v=1">
 </head>
 
 <body>
@@ -34,22 +33,17 @@
             <h1>Best OBS Settings for Shure MV7</h1>
             <div class="quick-answer"
                 style="background: #e6fffa; border: 1px solid #38b2ac; padding: 15px; border-radius: 8px; margin-bottom: 30px; color: #234e52;">
-                <strong>Quick Answer:</strong> This dynamic mic is naturally quiet. You need <strong>Gain</strong>. Use
-                the
-                <strong>Compressor</strong> aggressively to keep volume consistent even if you move away from the mic.
+                <strong>First check</strong> Record the same line near the mic and at your normal seated distance. Raising gain also raises room noise. Correct a large change in level with placement first.
             </div>
-
-            <h2>Why it sounds quiet</h2>
-            <p>The MV7 is a dynamic microphone (unlike the Yeti). It needs you to be very close (2-4 inches). If you
-                lean
-                back, volume drops effectively.</p>
-
-            <h2>The Loudness Chain</h2>
-            <ol>
-                <li><strong>Gain:</strong> +3dB to +6dB (if maximizing the Shure app wasn't enough).</li>
-                <li><strong>Compressor:</strong> Ratio: 4:1, Threshold: -20dB, Attack: 2ms, Release: 100ms.</li>
-                <li><strong>Limiter:</strong> -2dB.</li>
-            </ol>
+            <section class="obs-check">
+              <h2>Find the cause of a quiet MV7</h2>
+              <ol><li>Choose one input in the OBS mixer. If using USB, check the mic software’s output level. With XLR, check the gain at the interface. Start with the OBS fader at 0 dB and filters bypassed.</li>
+                  <li>Talk into the end of the mic a few inches away, slightly off axis. Move the mic with you when you lean back. Check that normal words register clearly and your loudest laugh stays below clipping.</li>
+                  <li>If speech still jumps in volume, try a compressor at 3:1 with a threshold just below the loud phrases. Start with no output gain, then bring the processed speech back to the listening level of the original.</li></ol>
+              <h3>Check the recording</h3>
+              <p>Record yourself saying a quiet greeting and then calling out a win. Play both back through headphones at the same volume. If the room suddenly swells after the loud line, reduce compression or output gain.</p><p>A limiter at the end can catch occasional peaks. It cannot recover distortion that is already in the USB signal or interface. Lower the input gain if the raw recording crackles.</p>
+              <p><a href="/guides/audio-desync/#calculate">Check lip sync</a> · <a href="https://obsproject.com/kb/Filters-Guide">OBS filter reference</a></p>
+            </section>
 
             <!-- Sticky Tool Widget -->
             <div

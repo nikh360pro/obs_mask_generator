@@ -10,8 +10,6 @@
     <link rel="stylesheet" href="../../style.css">
     <link rel="stylesheet" href="../../assets/css/common.css">
     <!-- Google tag (gtag.js) -->
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4560264570048889"
-        crossorigin="anonymous"></script>
     <link rel="canonical" href="https://obsmaskgenerator.com/guides/nvenc-error/">
     <script type="application/ld+json">
     {
@@ -25,7 +23,8 @@
       ]
     }
     </script>
-    <script src="/components.js" defer></script>
+    <script src="/components.js?v=consent3" defer></script>
+    <link rel="stylesheet" href="/assets/css/obs-check.css?v=1">
 </head>
 
 <body>
@@ -58,14 +57,7 @@
                 call a function that doesn't exist yet on your PC.</p>
 
             <h2>Reason 2: Unsupported Resolution (Older Cards)</h2>
-            <p>If you are using an older GPU (like a GTX 660 or 750 Ti), it might not support encoding at resolutions
-                like
-                1920x1080 or specific odd resolutions.</p>
-            <ol>
-                <li>Try lowering your <strong>Output Resolution</strong> to 1280x720.</li>
-                <li>Try switching from <strong>Rescale Output</strong> to changing the <strong>Base Canvas</strong>.
-                </li>
-            </ol>
+            <p>Check the resolution, frame rate and codec supported by your graphics card. If the issue started after a resolution change, restore the last working output setting before testing another encoder.</p>
 
             <h2>Reason 3: Too Many NVENC Sessions</h2>
             <p>Consumer NVIDIA cards (GTX/RTX) used to have a limit of 3 simultaneous encoding sessions. If you are
@@ -74,6 +66,10 @@
             </p>
             <p><strong>Fix:</strong> Close other programs that use the GPU (Plex, Video Editors, ShadowPlay).</p>
 
+            <section class="obs-check">
+                <h2>Find the setting that fails</h2><ol><li>Save your current profile. In a test profile, choose Simple output mode, hardware H.264 if available and a standard 1280 × 720 output at 30 fps. Try a local recording.</li><li>If that works, restore resolution, frame rate and advanced encoder options one by one. Test after each change. When recording and streaming work separately but fail together, try recording with the stream encoder.</li><li>If the encoder still fails on its own, open Help → Log Files → View Current Log and find the first encoder error after your test. Record the exact error, encoder and driver version before asking for help. Avoid sharing stream keys.</li></ol>
+<figure><img src="/assets/images/simple.webp" loading="lazy" alt="OBS Simple Output with the hardware NVENC H.264 encoder selected"><figcaption>The encoder dropdown in Simple output mode. The bitrate shown here is an example. Use the <a href="/bitrate-calculator/">bitrate calculator</a> for your connection.</figcaption></figure>
+            </section>
             <!-- Sticky Tool Widget -->
             <div
                 style="background: linear-gradient(45deg, #1a1a1a, #2a2a2a); border: 1px solid #9146ff; border-radius: 12px; padding: 30px; margin-top: 60px; text-align: center;">

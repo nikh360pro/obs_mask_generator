@@ -11,9 +11,8 @@
     <link rel="stylesheet" href="../../assets/css/common.css">
     <!-- Google tag (gtag.js) -->
     <link rel="canonical" href="https://obsmaskgenerator.com/guides/elgato-wave-3-filters/">
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4560264570048889"
-        crossorigin="anonymous"></script>
-    <script src="/components.js" defer></script>
+    <script src="/components.js?v=consent3" defer></script>
+    <link rel="stylesheet" href="/assets/css/obs-check.css?v=1">
 </head>
 
 <body>
@@ -34,24 +33,17 @@
             <h1>Best OBS Settings for Elgato Wave:3</h1>
             <div class="quick-answer"
                 style="background: #e6fffa; border: 1px solid #38b2ac; padding: 15px; border-radius: 8px; margin-bottom: 30px; color: #234e52;">
-                <strong>Quick Answer:</strong> The Wave:3 has built-in "Clipguard". Enable this in the Wave Link
-                software
-                first. In OBS, do NOT use a Limiter, as Clipguard handles it better. Focus on EQ.
+                <strong>First check</strong> Pick one microphone path. If OBS captures both a Wave Link mix and the direct Wave:3, a slight delay between them can sound like an echo.
             </div>
-
-            <h2>Wave Link vs. OBS Filters</h2>
-            <p>You have a choice: run filters inside the Wave Link app (using VSTs) or inside OBS. Running them in Wave
-                Link
-                is better because it applies to Discord too, not just your stream.</p>
-
-            <h2>Recommended Chain (VST or OBS)</h2>
-            <ol>
-                <li><strong>Noise Removal:</strong> Elgato Noise Removal (AI) is better than OBS RNNoise. Install it
-                    from
-                    the Elgato marketplace.</li>
-                <li><strong>EQ:</strong> Boost the lows slightly for presence.</li>
-                <li><strong>Compressor:</strong> Ratio 3:1.</li>
-            </ol>
+            <section class="obs-check">
+              <h2>Isolate the route before changing EQ</h2>
+              <ol><li>Make a temporary scene. With a local recording running, say “direct” with only the raw mic active, then “mix” with just the processed route active. Check global Mic/Aux too.</li>
+                  <li>Keep the route you actually want to broadcast. Use the processed microphone route when you need its effects, or the direct input if you prefer to process in OBS. Avoid repeating the same filters in both.</li>
+                  <li>Bring up music or a game. Listen for changes to the other sources while you speak. If you process the entire stream mix, the compressor reacts to everything in it. Apply voice processing before the mix instead.</li></ol>
+              <h3>Check the recording</h3>
+              <p>Record a laugh followed by a normal sentence. If the input itself overloads, reduce microphone gain and check Clipguard if your setup offers it. If only the final mix clips, lower its loudest source first.</p><p>Clap in view of the camera and compare the sound with the picture. Digital routing can shift timing. Measure that offset before entering a delay.</p>
+              <p><a href="/guides/audio-desync/">Measure audio delay</a> · <a href="https://obsproject.com/kb/Filters-Guide">OBS filter reference</a></p>
+            </section>
 
             <!-- Sticky Tool Widget -->
             <div

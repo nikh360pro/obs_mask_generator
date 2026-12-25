@@ -218,6 +218,8 @@ player(document.querySelector('canvas'),${config},${draw}).then(p=>p.play());
             link.click();
             setTimeout(()=>URL.revokeObjectURL(link.href),60000);
             document.body.dataset.exportPack=item.pack;
+            // Only retain this export's artwork in memory, never in the analytics event.
+            window.obsScreenSample={logo:s.logo, color:s.ink, type};
             note.textContent='Download ready.';
             window.trackToolExport?.(format);
         } catch(error) {

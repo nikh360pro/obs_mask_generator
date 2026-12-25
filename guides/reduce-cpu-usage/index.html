@@ -10,8 +10,6 @@
     <link rel="stylesheet" href="../../style.css">
     <link rel="stylesheet" href="../../assets/css/common.css">
     <!-- Google tag (gtag.js) -->
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4560264570048889"
-        crossorigin="anonymous"></script>
     <link rel="canonical" href="https://obsmaskgenerator.com/guides/reduce-cpu-usage/">
     <script type="application/ld+json">
     {
@@ -25,7 +23,8 @@
       ]
     }
     </script>
-    <script src="/components.js" defer></script>
+    <script src="/components.js?v=consent3" defer></script>
+    <link rel="stylesheet" href="/assets/css/obs-check.css?v=1">
 </head>
 
 <body>
@@ -73,6 +72,11 @@
                 breathing
                 room for OBS.</p>
 
+            <section class="obs-check">
+                <h2>A repeatable load test</h2><p>Open View → Stats and use the same minute of gameplay for each test. Note CPU usage, missed frames due to rendering lag and skipped frames due to encoding lag. Use a recording with your stream encoder, then repeat with only your capture source visible in a new test scene.</p>
+<p>If the simpler scene helps, add browser sources and filters back individually. When only the encoding counter climbs, compare hardware encoding with your current x264 preset. When rendering lag climbs, cap your game frame rate to leave room for OBS to draw the scene.</p>
+<p>If both recordings are clean but your live stream drops frames, look at <a href="/guides/dropped-frames/">network drops</a>. Changing the CPU preset won’t fix an unstable upload.</p>
+            </section>
             <!-- Sticky Tool Widget -->
             <div
                 style="background: linear-gradient(45deg, #1a1a1a, #2a2a2a); border: 1px solid #9146ff; border-radius: 12px; padding: 30px; margin-top: 60px; text-align: center;">

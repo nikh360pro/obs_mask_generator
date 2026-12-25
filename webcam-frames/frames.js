@@ -75,7 +75,7 @@
             return Math.floor((elapsed + (visible ? Math.min(performance.now(), idle) - start : 0)) / 1000);
         }
         function send(event, params = {}, action) {
-            if (!visited || exited) return;
+            if (!visited || exited || window.obsAnalyticsAllowed===false) return;
             if (action) last = action;
             const t = seconds();
             function gtag() { window.dataLayer.push(arguments); }
@@ -215,6 +215,19 @@
             outline=readProject(JSON.stringify({...draft(),outline:exported})).outline;
         }catch{}
     }
+    // Logo and accent travel only in this tab. Never put creator data in a URL.
+    if (['starting-screen_export','overlay-generator_export','mask_export'].includes(entry)) {
+        try {
+            const carry=JSON.parse(sessionStorage.getItem('obs-screen-preview'));
+            if(carry.tool===referral && carry.design===design() && Date.now()-carry.time<1800000){
+                const preset=readProject(JSON.stringify({...draft(),name:carry.name,logo:carry.logo,color:carry.color}));
+                $('brandName').value=preset.name;
+                settingsColor=referral==='starting-screen';
+                $('brandColor').value=preset.color;
+                if(preset.logo)badgeLogo.src=preset.logo;
+            }
+        } catch { /* Storage can be blocked. The editor still works. */ }
+    }
     const defaultMessage=$('brandMsg').textContent;
     let lastSaved='';
     function syncSave(){
@@ -292,7 +305,7 @@
     $('saveDraft').onclick=()=>{
         saveBlob(new Blob([JSON.stringify(draft())],{type:'application/json'}),'my-obs-design.json');
         $('saveDraft').textContent='Save again';
-        $('brandMsg').textContent='Open this settings file in the Signature Studio editor delivered with your purchase.';
+        $('brandMsg').textContent='Restore this backup under “I have a pack” on this page.';
         lastSaved=JSON.stringify(draft());syncSave();metric('frame_design_saved',{},autoSaving?'checkout_save':'manual_save');
     };
     $('usePreset').onclick=()=>{outline=null;syncSave();$('usePreset').hidden=true;chooseSignature();updateAddress()};
@@ -339,6 +352,7 @@
         $('mode').textContent = free ? 'Free Orbit preview' : 'Frame preview';
         $('pause').hidden = false;
         $('pause').textContent = paused ? 'Play' : 'Pause';
+        video.onplaying=video.onerror=null;
         video.pause(); video.hidden = true;
         video.removeAttribute('src'); video.load();
         if(branded){
@@ -346,14 +360,18 @@
             updateSignature();return;
         }
         if(paused) return;
-        function fallback(){
-            if(id!==generation) return;
-            video.hidden = true; $('still').hidden = false;
-            metric('frame_error',{},'still_fallback');
-            $('mode').textContent = 'Still preview'; $('pause').hidden = true;
+        let switched=false;
+        function fallback(error){
+            if(id!==generation || switched || error?.name==='AbortError')return;
+            switched=true;
+            video.pause(); video.hidden=true; $('still').hidden=false;
+            paused=true;
+            $('pause').textContent='Retry motion';
+            $('mode').textContent='Still preview';
+            if(error?.name!=='NotAllowedError')metric('frame_error',{},'still_fallback');
         }
         video.onplaying = () => {
-            if(id!==generation) return;
+            if(id!==generation||switched) return;
             // Some browsers decode the color track but discard WebM transparency.
             const canvas = document.createElement('canvas');
             canvas.width=canvas.height=1;
@@ -404,6 +422,117 @@
         $('purchase').scrollIntoView({block:'nearest'});
         metric('frame_bundle',{frame_offer:'trio'},'mix_saved');
     };
+    const openedPacks=new Set();
+    const ownerMessage=$('ownerStatus');
+    function ownerControls(){
+        const opened=openedPacks.has(design());
+        $('exportFiles').hidden=!opened;
+        ownerMessage.textContent=opened ? packName(selected)+' ready. Export the Signature style below.' :
+            'Choose the original full pack ZIP from your receipt. It stays on this device.';
+    }
+    $('openPack').onclick=()=>$('ownerFile').click();
+    $('ownerFile').onchange=async e=>{
+        const file=e.target.files[0];
+        e.target.value='';
+        if(!file)return;
+        try{
+            const key=await recognizePack(file);
+            const index=designs.indexOf(key);
+            if(index<0){
+                ownerMessage.textContent='Unrecognized file. Use the original paid pack ZIP, not Orbit or a re-zipped folder. For help, contact order support.';
+                return;
+            }
+            openedPacks.add(key);
+            selected=index;signature=true;section='Webcam';item=0;
+            show(false);updateAddress();$('ownerPanel').open=true;
+            metric('frame_help',{},'pack_opened');
+        }catch{
+            ownerMessage.textContent='Could not read the pack. Try the original ZIP in desktop Chrome or Edge.';
+        }
+    };
+    $('loadDraft').onclick=()=>$('draftFile').click();
+    $('draftFile').onchange=async e=>{
+        const file=e.target.files[0];
+        e.target.value='';
+        if(!file)return;
+        try{
+            if(file.size>500000)throw Error();
+            const s=readProject(await file.text());
+            if(s.logo){const check=new Image();check.src=s.logo;await check.decode()}
+            $('brandName').value=s.name;$('brandColor').value=s.color;settingsColor=true;
+            $('channelDemo').value=s.timerName;
+            if([1,5,10,15].includes(s.minutes))$('durationDemo').value=s.minutes;
+            shape.value=s.shape;outline=s.outline;$('energy').value=s.strength;
+            if(s.logo){badgeLogo.src=s.logo;await badgeLogo.decode()}else badgeLogo.removeAttribute('src');
+            signature=true;openGroup('Webcam');updateBrand();updateAddress();
+            ownerMessage.textContent='Design restored. Choose your original pack ZIP if you haven’t opened it yet.';
+        }catch{ownerMessage.textContent='Choose a valid settings file saved from this preview.'}
+    };
+    $('exportFiles').onclick=async e=>{
+        const button=e.target.closest('[data-save]');
+        if(!button||!openedPacks.has(design()))return;
+        const kind=button.dataset.save;
+        if(kind==='scene'&&!draft().logo&&!draft().name){
+            ownerMessage.textContent='Enter a name or choose a logo first.';return;
+        }
+        button.disabled=true;
+        const key=design();
+        try{
+            if(kind!=='scene'&&(!signature||section!=='Webcam')){
+                signature=true;openGroup('Webcam');updateAddress();
+            }
+            const message=await saveSignature(kind,key,selected,draft());
+            if(key===design())ownerMessage.textContent=message;
+            metric('frame_help',{},'save_'+kind);
+        }catch{ownerMessage.textContent='Could not build the file. Check your connection and retry.'}
+        finally{button.disabled=false}
+    };
+    $('findOwner').onclick=e=>{
+        e.preventDefault();$('ownerPanel').open=true;
+        if(personal.hidden)openGroup('Webcam');
+        $('ownerPanel').scrollIntoView({block:'center'});$('openPack').focus({preventScroll:true});
+    };
+    const reel=$('reel'), reelDialog=$('reelDialog');
+    $('seePack').onclick=()=>{
+        $('reelTitle').textContent=packName(selected)+' · Stream preview';
+        $('reelNote').textContent='Decor frame on a sample background, then three scenes. Preview resolution.';
+        reel.poster=$('reelStill').src;
+        reel.src='reels/'+design()+'.mp4';
+        reelDialog.showModal();
+        reel.play().catch(()=>{});
+        metric('frame_demo',{},'before_after_open');
+    };
+    $('mobileDemo').onclick=()=>$('seePack').click();
+    reel.onended=()=>metric('frame_demo',{},'before_after_complete');
+    reel.onerror=()=>{
+        if(!reelDialog.open)return;
+        $('reelNote').textContent='This video could not play here. Close it and try Scenes to browse the stills.';
+        metric('frame_error',{},'reel');
+    };
+    reelDialog.onclose=()=>reel.pause();
+    $('reelBack').onclick=()=>{
+        reelDialog.close();
+        $('purchase').scrollIntoView({block:'start',behavior:reduced.matches?'instant':'smooth'});
+        $('cta').querySelector('a')?.focus({preventScroll:true});
+    };
+    $('getHelper').onclick=()=>metric('frame_help',{},'obs_helper');
+    const answers={
+        free:['Orbit has six animated shapes, masks and PNGs. No checkout required.','See the free set','#orbit'],
+        setup:['The optional OBS helper creates looping scenes. For frames, follow the three manual steps below it.','See setup steps','#quickSetup'],
+        style:['Compare cozy, retro and minimal styles with your own colors.','Compare nine designs','#collection'],
+        price:['Keep the free set, or choose a single design for $4.99 once. There’s no subscription.','Try Orbit free','#orbit'],
+        preview:['Try a still preview or another browser. If it persists, tell us your browser and pack name.','Get preview help','/contact.html']
+    };
+    $('reasons').onclick=e=>{
+        const reason=e.target.dataset.reason;
+        if(!Object.hasOwn(answers,reason))return;
+        const [message,label,destination]=answers[reason];
+        for(const b of $('reasons').children)b.setAttribute('aria-pressed',b===e.target);
+        $('feedbackNote').textContent=message;
+        const link=$('nextTip');
+        link.textContent=label;link.href=destination;link.hidden=false;
+        metric('frame_feedback',{},'reason_'+reason);
+    };
     $('watchDemo').onclick=()=>{
         $('tour').showModal();
         $('walkthrough').play().catch(()=>{});
@@ -414,7 +543,7 @@
     function saveBeforeCheckout(){
         if(!$('keepProject').hidden&&$('keepDesign').checked){
             autoSaving = true;
-            try { $('saveDraft').click(); } finally { autoSaving = false; }
+            try { $('saveDraft').click(); } catch { $('brandMsg').textContent='Use Save my design to retry the backup.'; } finally { autoSaving = false; }
         }
     }
     function bundle(group){
@@ -471,6 +600,7 @@
         const free = selected<0, group = Math.floor(selected/3);
         const family = families[group], name = free?'Orbit':cards[selected].textContent.trim();
         if(!settingsColor&&!free)$('brandColor').value=palette[selected];
+        ownerControls();
         $('group').textContent = free ? 'Free starter set' : family;
         document.documentElement.style.setProperty('--accent',palette[selected]||'#c8baff');
         $('name').textContent = name;
@@ -494,9 +624,10 @@
             };
             $('cta').append(link);
             bundle(group);
-            $('status').textContent='Pay once via Dodo Payments (SaveTimeTools). Download links arrive by email. Taxes and local currency shown at checkout.';
+            $('status').textContent='SaveTimeTools · One ZIP per design. Final taxes and local currency appear at checkout.';
         }
-        $('watchDemo').hidden=free;
+        $('watchDemo').hidden=$('proof').hidden=free;
+        if(!free)$('reelStill').src='preview/'+design()+'/scene.webp';
         cards.forEach((c,i)=>c.setAttribute('aria-pressed',selected===i));
         $('freeTry').setAttribute('aria-pressed',free);
         openGroup(section,item);
@@ -508,6 +639,8 @@
         if(!outline)url.searchParams.delete('mask');
         if(custom)url.searchParams.set('packs',custom.map(i=>designs[i]).join(','));
         url.searchParams.set('design',design());url.searchParams.set('shape',shape.value);url.hash='';
+        if(section==='Scenes')url.searchParams.set('scene',['starting','brb','ending','offline'][item]);
+        else url.searchParams.delete('scene');
         if(section==='Webcam')url.searchParams.delete('view');
         else url.searchParams.set('view',section.toLowerCase());
         if(location.protocol !== 'file:') history.replaceState(null,'',url);
@@ -536,7 +669,7 @@
         'License':['license.webp','One license per creator. Monetized streams and videos are allowed. Do not redistribute or resell source files.']
     };
     const player=$('assetVideo'), poster=$('assetPoster'), screen=$('screen'), viewer=$('assetViewer');
-    let section=groups.find(key=>key.toLowerCase()===query.get('view'))||'Webcam', item=section==='Layouts'&&referral==='vertical-stream-layout'?3:0, timerTick, endTime, stillMode=false, previewVersion=0;
+    let section=groups.find(key=>key.toLowerCase()===query.get('view'))||'Webcam', item=section==='Layouts'&&referral==='vertical-stream-layout'?3:section==='Scenes'?Math.max(0,['starting','brb','ending','offline'].indexOf(query.get('scene'))):0, timerTick, endTime, stillMode=false, previewVersion=0;
     let catalog;
     const ready=fetch('gallery/catalog.json').then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{catalog=data}).catch(()=>{});
     const catButtons = groups.map(key=>{
@@ -622,7 +755,7 @@
         }else renderFrame();
         if(free)return;
         if(user){
-            updateAddress();
+            if(isFrame)updateAddress();
             if (isFrame) metric('pack_preview',{asset_index:0},'preview_webcam');
             if(!$('wideViewer').open && $('packNav').getBoundingClientRect().top<0)
                 $('packNav').scrollIntoView({behavior:reduced.matches?'instant':'smooth',block:'start'});
@@ -643,6 +776,7 @@
         }
         const entries=listFor(section);
         item=(index+entries.length)%entries.length;
+        if(user)updateAddress();
         if (user) metric('pack_preview',{asset_index:item},'preview_'+section.toLowerCase()+'_'+(item+1));
         const current=entries[item],timer=section==='Timer';
         $('assetRail').hidden=entries.length===1;
@@ -669,17 +803,32 @@
             player.hidden=true;poster.hidden=false;
             $('playAsset').textContent=section==='Timer'?'Play scene':'Play';
         };
-        player.onerror=()=>{metric('frame_error',{},'clip');fallback();$('assetDetail').textContent='Video unavailable. Showing the still preview.'};
+        let retried=false;
+        player.onerror=()=>{
+            if(version!==previewVersion || stillMode)return;
+            if(!retried && navigator.onLine && player.error?.code===2){
+                retried=true;
+                player.load();
+                if(!reduced.matches)player.play().catch(error=>{if(error.name!=='AbortError'&&!player.error)fallback()});
+                return;
+            }
+            fallback();
+            metric('frame_error',{},'clip');
+            $('assetDetail').textContent='Showing the still image. Select Retry video to try again.';
+            $('playAsset').textContent='Retry video';
+        };
         player.onplaying=()=>{
             if(version!==previewVersion||stillMode)return;
             player.hidden=false;poster.hidden=true;
+            $('assetDetail').textContent=current.detail;
             $('playAsset').textContent=section==='Timer'?'Pause scene':'Pause';
         };
         player.src=current.clip;
         $('playAsset').textContent=section==='Timer'?'Play scene':'Play';
-        if(!reduced.matches)player.play().catch(fallback);
+        if(!reduced.matches)player.play().catch(error=>{if(error.name!=='AbortError'&&!player.error)fallback()});
     }
     $('playAsset').onclick=()=>{
+        if(player.error)player.load();
         if(player.paused)player.play().catch(()=>{$('assetDetail').textContent='Could not play this clip. Try again.'});
         else {player.pause();$('playAsset').textContent='Play'}
     };
@@ -841,6 +990,11 @@
         photoTransform();
     };
     opening.onlostpointercapture=()=>{drag=null};
-    try { store = measureStore(); } catch { /* Analytics is optional. */ }
+    function startReport(){
+        if(window.obsAnalyticsAllowed===false || store)return;
+        try { store=measureStore(); store?.offers(); } catch { /* Analytics is optional. */ }
+    }
+    window.addEventListener('obs-analytics-ready',startReport);
+    startReport();
     show(false);
 })();

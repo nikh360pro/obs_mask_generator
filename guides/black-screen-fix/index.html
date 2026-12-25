@@ -10,8 +10,6 @@
     <link rel="stylesheet" href="../../style.css">
     <link rel="stylesheet" href="../../assets/css/common.css">
     <!-- Google tag (gtag.js) -->
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4560264570048889"
-        crossorigin="anonymous"></script>
     <link rel="canonical" href="https://obsmaskgenerator.com/guides/black-screen-fix/">
     <script type="application/ld+json">
     {
@@ -25,7 +23,8 @@
       ]
     }
     </script>
-    <script src="/components.js" defer></script>
+    <script src="/components.js?v=consent3" defer></script>
+    <link rel="stylesheet" href="/assets/css/obs-check.css?v=1">
 </head>
 
 <body>
@@ -46,41 +45,18 @@
             <h1>OBS Game Capture Black Screen? 3 Solutions</h1>
             <div class="quick-answer"
                 style="background: #e6fffa; border: 1px solid #38b2ac; padding: 15px; border-radius: 8px; margin-bottom: 30px; color: #234e52;">
-                <strong>Quick Answer:</strong> The #1 cause of black screen is lack of permissions. Close OBS,
-                right-click
-                the shortcut, and select <strong>"Run as Administrator"</strong>. This allows OBS to hook into the game
-                process.
+                <strong>First check</strong> Add a temporary scene with just one Game Capture source. Start the game and leave it running while you test.
             </div>
-
-            <h2>Solution 1: Run as Administrator (The Magic Fix)</h2>
-            <p>Games like Call of Duty, Destiny 2, and Valorant have anti-cheat that blocks OBS if it's running as a
-                normal
-                user. Running as Admin bypasses this restriction legally.</p>
-
-            <h2>Solution 2: The Laptop GPU Switch (NVIDIA Optimus)</h2>
-            <p>If you are on a laptop, your desktop might be running on the Intel/AMD integrated graphics, while your
-                game
-                runs on the NVIDIA GPU. OBS can't capture across GPUs easily.</p>
-            <ol>
-                <li>Go to Windows <strong>Settings</strong> > <strong>System</strong> > <strong>Display</strong> >
-                    <strong>Graphics</strong>.
-                </li>
-                <li>Add <strong>OBS Studio</strong> (obs64.exe) to the list.</li>
-                <li>Click <strong>Options</strong>.</li>
-                <li>Choose <strong>High Performance</strong> (NVIDIA GPU).</li>
-                <li>Restart OBS.</li>
-            </ol>
-
-            <h2>Solution 3: Anti-Cheat Compatibility Hook</h2>
-            <p>If Game Capture still fails:</p>
-            <ol>
-                <li>Go to your <strong>Game Capture</strong> source properties.</li>
-                <li>Uncheck "Use anti-cheat compatibility hook".</li>
-                <li>Or try checking it if it was off.</li>
-                <li>Some games (like CS2) require you to add `-allow_third_party_software` to launch options (Warning:
-                    lowers Trust Factor).</li>
-            </ol>
-
+            <section class="obs-check">
+            <h2>1. Rule out a hidden source</h2>
+            <p>Check the eye icon next to the source. Right-click it and choose Transform → Fit to Screen. Set Game Capture to capture a specific window, select the game itself and make a short recording with the game in focus. Some games stop drawing frames when you switch windows.</p>
+            <h2>2. Check which GPU is drawing the game</h2>
+            <p>On a Windows laptop, open System → Display → Graphics and check the preferences for the game and OBS. If they are using different GPUs, test them on the same high-performance GPU. Restart both applications before recording again.</p>
+            <h2>3. Try a supported capture method</h2>
+            <p>Some titles restrict Game Capture. Switch the game to borderless windowed mode and try Window Capture. For a launcher that opens a separate game process, select the new window when the match starts.</p>
+            <p>Record the menu and 20 seconds of gameplay. A visible menu followed by black gameplay points to a change of window or capture mode. If only the original scene fails, re-enable its sources one at a time to identify what covers the game.</p>
+            <p>Check <a href="https://obsproject.com/kb/game-capture-troubleshooting">OBS’s game-specific advice</a>. If using Display Capture, check the full preview for messages and other private windows before going live.</p>
+            </section>
             <!-- Sticky Tool Widget -->
             <div
                 style="background: linear-gradient(45deg, #1a1a1a, #2a2a2a); border: 1px solid #9146ff; border-radius: 12px; padding: 30px; margin-top: 60px; text-align: center;">

@@ -45,9 +45,8 @@
         }
     </style>
     <!-- Google tag (gtag.js) -->
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4560264570048889"
-        crossorigin="anonymous"></script>
-    <script src="/components.js" defer></script>
+    <script src="/components.js?v=consent3" defer></script>
+    <link rel="stylesheet" href="/assets/css/obs-check.css?v=1">
 </head>
 
 <body>
@@ -67,7 +66,7 @@
         <main class="main-content">
             <h1 style="text-align: center; margin-bottom: 10px;">OBS Studio Troubleshooting Hub</h1>
             <p style="text-align: center; color: var(--text-secondary); max-width: 600px; margin: 0 auto 40px;">
-                Don't let errors ruin your stream. Find the instant fix for your specific OBS problem below.
+                Start with the symptom you see. Make one change, record a short test and compare the result.
             </p>
 
             <h2 style="border-bottom: 1px solid var(--border-color); padding-bottom: 10px;">Common Streaming Errors</h2>
@@ -126,7 +125,14 @@
                         Calculator</a>
                 </div>
             </div>
-        </main>
+        <section class="obs-check">
+                <h2>Check the symptom before changing settings</h2>
+<details><summary>The preview looks fine, but the stream stutters</summary><p>Compare a local recording with a live test. Start with <a href="/guides/dropped-frames/">connection drops</a> for live-only issues or <a href="/guides/encoding-overloaded/">encoding load</a> if both stutter.</p></details>
+<details><summary>My voice is out of sync or cuts off</summary><p>Use the <a href="/guides/audio-desync/#calculate">clap test and delay calculator</a> for timing. If words disappear, check gate thresholds for your microphone.</p></details>
+<h3>Microphone setup by model</h3>
+<p><a href="/guides/blue-yeti-filters/">Blue Yeti</a> · <a href="/guides/elgato-wave-3-filters/">Wave:3</a> · <a href="/guides/hyperx-quadcast-filters/">QuadCast</a> · <a href="/guides/razer-seiren-mini-filters/">Seiren Mini</a> · <a href="/guides/shure-mv7-filters/">Shure MV7</a></p>
+            </section>
+            </main>
 
         <footer class="footer">
             <p>Free OBS Tools & Generators | No signup required</p>

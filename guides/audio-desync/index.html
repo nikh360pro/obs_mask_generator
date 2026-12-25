@@ -10,8 +10,6 @@
     <link rel="stylesheet" href="../../style.css">
     <link rel="stylesheet" href="../../assets/css/common.css">
     <!-- Google tag (gtag.js) -->
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4560264570048889"
-        crossorigin="anonymous"></script>
     <link rel="canonical" href="https://obsmaskgenerator.com/guides/audio-desync/">
     <script type="application/ld+json">
     {
@@ -25,7 +23,8 @@
       ]
     }
     </script>
-    <script src="/components.js" defer></script>
+    <script src="/components.js?v=consent3" defer></script>
+    <link rel="stylesheet" href="/assets/css/obs-check.css?v=1">
 </head>
 
 <body>
@@ -46,38 +45,16 @@
             <h1>Fix OBS Audio Delay & Sync Issues</h1>
             <div class="quick-answer"
                 style="background: #e6fffa; border: 1px solid #38b2ac; padding: 15px; border-radius: 8px; margin-bottom: 30px; color: #234e52;">
-                <strong>Quick Answer:</strong> Click the <strong>Gear Icon</strong> in the Audio Mixer >
-                <strong>Advanced
-                    Audio Properties</strong>. Use the <strong>Sync Offset (ms)</strong> column. If audio is
-                <em>early</em>
-                (heard before seen), add a positive number (e.g., 200ms). If audio is <em>late</em>, use a negative
-                number.
+                <strong>First check</strong> Record a clap before changing Sync Offset. Measure which arrives first, then delay the earlier source.
             </div>
-
-            <h2>Why Does Desync Happen?</h2>
-            <p>Webcams and Capture Cards have latency (processing time). Your microphone is usually instant. This means
-                your
-                voice arrives 200-500ms before your face moves on screen. This "Mouth moves later than voice" effect is
-                extremely distracting for viewers.</p>
-
-            <h2>The Clap Test Method</h2>
-            <ol>
-                <li>Start a <strong>Local Recording</strong> in OBS (don't stream yet).</li>
-                <li>Clap your hands loudly in front of the camera. Do this 3-4 times clearly.</li>
-                <li>Stop recording and watch the video in a player like VLC.</li>
-                <li>Pause exactly when you hear the sound. Is your hands touching yet?</li>
-                <li>Guestimate the delay (e.g., "sound was half a second early").</li>
-            </ol>
-
-            <h2>Applying the Fix</h2>
-            <ol>
-                <li>Go to <strong>Advanced Audio Properties</strong> in OBS.</li>
-                <li>Find your <strong>Mic/Aux</strong>.</li>
-                <li>Set <strong>Sync Offset</strong> to <strong>200ms</strong> (start here).</li>
-                <li>Record another test. If it's better but not perfect, try 300ms.</li>
-                <li>Repeat until the clap sound and visual clash perfectly.</li>
-            </ol>
-
+            <section class="obs-check">
+            <h2>Measure the gap in frames</h2>
+            <p>Record three claps in camera view. In a video editor, find the first frame where your hands touch and the peak of each clap in the audio waveform. Count the frames between them. Use the middle measurement to reduce the effect of a misread frame.</p>
+            <p>For example, if the sound comes three frames early in a 60 fps recording, delay the microphone by 50 ms. At 30 fps, the same three frames mean 100 ms. Use the recording frame rate, even if the camera supports a faster one.</p>
+            <figure><img loading="lazy" src="/assets/images/advance_audio_prop.webp" alt="Advanced Audio Properties in OBS showing a Sync Offset field for each audio source"><figcaption>In the Audio Mixer, open Advanced Audio Properties. Change the offset for the affected source only.</figcaption></figure>
+            <h2>Check the direction</h2>
+            <p>If your hands meet before the sound, try a Render Delay filter on the camera instead. Repeat the recording with the same framing. If the gap keeps growing over a longer test, a constant offset only fixes one moment. Check device sample rates and reconnect the affected source before retesting.</p>
+            </section>
             <section id="calculate" style="padding:24px;background:#191a24;border-radius:12px;margin-top:36px">
                 <h2>Audio sync calculator</h2>
                 <p>Record a clap. Count the frames between your hands meeting and the sound in the recording, then enter your recording frame rate.</p>

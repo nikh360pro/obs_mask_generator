@@ -77,10 +77,10 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&family=Orbitron:wght@400;700;900&family=Poppins:wght@400;600;700&family=Bebas+Neue&family=Russo+One&family=Press+Start+2P&family=Righteous&family=Permanent+Marker&display=swap"
         rel="stylesheet" media="print" onload="this.media='all'">
-    <script src="/components.js?v=studio2" defer></script>
-    <script src="/after-export.js?v=studio2" defer></script>
+    <script src="/components.js?v=consent3" defer></script>
+    <script src="/after-export.js?v=offer3" defer></script>
     <link rel="stylesheet" href="/assets/css/studio.css">
-    <link rel="stylesheet" href="/assets/css/pack-link.css?v=checkout1">
+    <link rel="stylesheet" href="/assets/css/pack-link.css?v=offer3">
 </head>
 
 <body data-studio="starting-screen">
@@ -294,6 +294,7 @@
             <p>Choose a template, add your logo and edit the message. For a background without text, clear both text fields and turn off the timer. Your images stay in this browser.</p>
             <details open><summary>Which file should I use in OBS?</summary><p>For an animated loop, download the MP4, add a Media Source in OBS and enable Loop. For a live countdown, add the HTML as a Browser Source, check Local file and set 1920 × 1080. For a still screen, add the PNG as an Image source.</p></details>
             <details><summary>How do I make a matching BRB or ending screen?</summary><p>Choose a template and set your colors first. Save your Starting Soon screen, switch Screen Type to Be Right Back, Stream Ending or Offline, and check both text fields before exporting again. Give each file its own name.</p></details>
+            <details><summary>How do I switch from Starting Soon to gameplay without a black screen?</summary><p>Create a separate OBS scene for each screen. Add the downloaded MP4 as a looping Media Source and check it plays through the eight-second loop. Keep your game capture in its own scene. Switch to it in a short test recording. If the game is missing, follow the <a href="/guides/black-screen-fix/">Game Capture checks</a>. You can also <a href="/webcam-frames/#quickSetup">set up all four scenes together</a> with the free OBS helper.</p></details>
             <details><summary>How can I add a live countdown?</summary><p>Enable Countdown Timer, set the minutes and download the animated HTML. To control the timer separately, use the <a href="/countdown-timer/">countdown editor</a> and place its Browser source above your screen.</p></details>
         </section>
         <footer class="studio-footer" id="directory">
@@ -315,7 +316,7 @@
     <script src="scenes.js?v=studio2" defer></script>
     <script src="player.js?v=studio2" defer></script>
     <script src="mp4.js?v=studio2" defer></script>
-    <script src="script.js?v=studio2" defer></script>
+    <script src="script.js?v=offer3" defer></script>
 </body>
 
 </html>

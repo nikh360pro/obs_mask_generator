@@ -22,6 +22,37 @@ a.motion-offer, #frame-offer.motion-offer:not([hidden]) {
 .motion-offer .motion-sample :is(video,canvas,img){display:block;width:100%;height:100%;position:absolute;inset:0;object-fit:contain}
 .motion-sample b {position:absolute;bottom:6%;color:white;background:#161323de;border-radius:3px;font:700 11px/1.3 monospace;padding:1px 5px}
 #zipOffer {max-width:92%;margin:0 auto 12px}
-@container (max-width:315px){a.motion-offer span:last-child {display:none}.motion-offer strong {font-size:14px}}
+@container (max-width:315px){.motion-offer strong {font-size:14px}}
 .motion-offer .motion-portraits {display:flex;align-items:center;justify-content:center;gap:4%;aspect-ratio:1;box-shadow:inset 0 0 0 180px #15152aaa}
 .motion-offer .motion-portraits img {position:static;width:44%;height:85%;border-radius:3px;filter:drop-shadow(0 3px 5px #000a)}
+
+/* The free download stays above this optional preview. */
+a.motion-offer,#frame-offer.motion-offer:not([hidden]) {
+    position:relative;display:grid;grid-template-columns:minmax(0,40%) minmax(0,1fr);
+    align-items:center;gap:8px 15px;margin-bottom:0;padding:14px;
+    box-sizing:border-box;background:linear-gradient(120deg,#29203a,#171622);text-decoration:none
+}
+.motion-offer .motion-sample,.motion-offer>img:first-child {
+    grid-area:1/1/3/2;width:100%;max-width:240px;margin:auto;height:auto;justify-self:center
+}
+.motion-offer span:has(>strong) {grid-column:2;align-self:end}
+.motion-offer strong {font-size:clamp(14px,4cqi,18px);line-height:1.25}
+.motion-offer small,#frame-offer.motion-offer small {color:#d8d2e5;font-size:13px;line-height:1.45;display:block;margin-top:4px}
+a.motion-offer .offer-price,#frame-offer.motion-offer .offer-price {
+    display:inline-flex;justify-self:start;align-self:start;grid-column:2;
+    font-size:13px;font-weight:700;line-height:1.4;border-radius:8px;margin:0;
+    padding:7px 10px;background:#cfbfff;color:#201635
+}
+.motion-offer .motion-sample img.offer-mark {
+    width:19%;height:auto;aspect-ratio:1;inset:6% auto auto 5%;
+    border:2px solid;border-radius:50%;background:#141222c9
+}
+.offer-name {display:flex;align-items:center;justify-content:center;gap:10px;
+    margin:8px auto 14px;width:100%;color:#d6cced;font:500 13px/1.4 system-ui;max-width:860px}
+.offer-name input {flex:1;min-width:0;max-width:260px;border-radius:8px;padding:8px 10px;background:#171520;
+    border:1px solid #49445a;font:inherit;color:#fff}
+.motion-offer[hidden]+.offer-name {display:none}
+@container (max-width:345px){
+    .motion-offer strong{font-size:14px}
+    a.motion-offer .offer-price,#frame-offer.motion-offer .offer-price{font-size:12px;padding:6px}
+}

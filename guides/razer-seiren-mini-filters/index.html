@@ -11,9 +11,8 @@
     <link rel="stylesheet" href="../../assets/css/common.css">
     <!-- Google tag (gtag.js) -->
     <link rel="canonical" href="https://obsmaskgenerator.com/guides/razer-seiren-mini-filters/">
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4560264570048889"
-        crossorigin="anonymous"></script>
-    <script src="/components.js" defer></script>
+    <script src="/components.js?v=consent3" defer></script>
+    <link rel="stylesheet" href="/assets/css/obs-check.css?v=1">
 </head>
 
 <body>
@@ -34,24 +33,17 @@
             <h1>Best OBS Filters for Razer Seiren Mini</h1>
             <div class="quick-answer"
                 style="background: #e6fffa; border: 1px solid #38b2ac; padding: 15px; border-radius: 8px; margin-bottom: 30px; color: #234e52;">
-                <strong>Quick Answer:</strong> This mic is "always on" (no physical mute/gain). It picks up desk
-                vibrations
-                easily. Use a <strong>Noise Gate</strong> heavily to cut out keyboard clacking.
+                <strong>First check</strong> Move the stand away from the keyboard before adding a gate. A noise gate only closes between phrases, so it cannot remove every key press while you speak.
             </div>
-
-            <h2>Step 1: Mount It (Crucial)</h2>
-            <p>Because it's so small, if you put it on your desk near your keyboard, it will sound like an earthquake
-                every
-                time you type. Put it on a cheap boom arm ($15) to isolate vibrations.</p>
-
-            <h2>The Filter Chain</h2>
-            <ol>
-                <li><strong>Noise Suppression:</strong> RNNoise.</li>
-                <li><strong>Noise Gate:</strong> This is critical. Raise the "Close Threshold" to -28dB until your
-                    typing
-                    disappears when you aren't talking.</li>
-                <li><strong>Gain:</strong> +2dB (It's a bit quiet usually).</li>
-            </ol>
+            <section class="obs-check">
+              <h2>Separate desk vibration from keyboard noise</h2>
+              <ol><li>Record three short segments in OBS. First type without talking. Then speak while typing. Finally tap the desk lightly next to the stand.</li>
+                  <li>Repeat with the stand on a stable, vibration-damping surface and the mic closer to your mouth. Keep the front aimed toward your face. If only the taps get quieter, mounting was one source of noise.</li>
+                  <li>Set the operating system input level so the loudest phrase stays below clipping. For steady background noise, try Noise Suppression. For noise during pauses, try a gate with its open threshold between background and quiet speech.</li></ol>
+              <h3>Check the recording</h3>
+              <p>Read “start the stream” softly after a two-second pause. If the S disappears, lower the open threshold or shorten the attack. When the last word cuts off, lengthen the hold or release.</p><p>If the voice sounds watery after suppression, listen once without it. Prefer the least processing that fixes the problem. Save your final filter values before changing microphone position again.</p>
+              <p><a href="/noise-gate-calculator/">Find a starting threshold</a> · <a href="https://obsproject.com/kb/Filters-Guide">OBS filter reference</a></p>
+            </section>
 
             <!-- Sticky Tool Widget -->
             <div

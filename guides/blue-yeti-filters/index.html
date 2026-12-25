@@ -6,14 +6,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Best OBS Audio Filters for Blue Yeti (Pro Sound Guide 2026)</title>
     <meta name="description"
-        content="Make your Blue Yeti sound like a studio broadcast microphone. The perfect filter chain (Noise Suppression, Compressor, EQ) for OBS Studio.">
+        content="Make your Blue Yeti sound like a studio broadcast microphone. Measure noise and speech levels to set a gate, test suppression and check soft speech in OBS Studio.">
     <link rel="stylesheet" href="../../style.css">
     <link rel="stylesheet" href="../../assets/css/common.css">
     <!-- Google tag (gtag.js) -->
     <link rel="canonical" href="https://obsmaskgenerator.com/guides/blue-yeti-filters/">
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4560264570048889"
-        crossorigin="anonymous"></script>
-    <script src="/components.js" defer></script>
+    <script src="/components.js?v=consent3" defer></script>
+    <link rel="stylesheet" href="/assets/css/obs-check.css?v=1">
 </head>
 
 <body>
@@ -34,24 +33,17 @@
             <h1>Best OBS Filters for Blue Yeti</h1>
             <div class="quick-answer"
                 style="background: #e6fffa; border: 1px solid #38b2ac; padding: 15px; border-radius: 8px; margin-bottom: 30px; color: #234e52;">
-                <strong>Quick Answer:</strong> The Blue Yeti is very sensitive and picks up keyboard clicks. You need a
-                <strong>Noise Gate</strong> (-32dB) and <strong>Noise Suppression</strong> (RNNoise) to silence the
-                background.
+                <strong>First check</strong> Turn the pattern dial to cardioid (the heart symbol) and speak into the front of the mic. Point the back toward your keyboard.
             </div>
-
-            <h2>Step 1: Proper Gain</h2>
-            <p>Before adding filters, turn the <strong>Gain Knob</strong> on the back of the Yeti down to about 25-30%.
-                If
-                it's too high, it captures room echo.</p>
-
-            <h2>The Perfect Filter Chain</h2>
-            <p>Add these filters in this exact order (Right-click Mic > Filters):</p>
-            <ol>
-                <li><strong>Noise Suppression:</strong> Method: RNNoise (Good Quality).</li>
-                <li><strong>Noise Gate:</strong> Close Threshold: -32dB, Open Threshold: -26dB.</li>
-                <li><strong>Compressor:</strong> Ratio: 4:1, Threshold: -18dB. (Makes loud screams quieter).</li>
-                <li><strong>Limiter:</strong> Threshold: -3dB. (Prevents peaking/distortion).</li>
-            </ol>
+            <section class="obs-check">
+              <h2>Set the gate from two meter readings</h2>
+              <ol><li>Disable your existing gate temporarily. At your usual mic distance, listen to a short local recording of room noise, ordinary typing and soft speech. Keep the gain low enough that laughter does not clip.</li>
+                  <li>Note the loudest background peak and the quietest part of a sentence you want to keep. For example, if typing peaks at −46 dB and soft speech reaches −31 dB, start with an open threshold of −34 dB and a close threshold of −43 dB.</li>
+                  <li>Add Noise Gate under the mic’s Filters. Try a short attack and a release around 150 ms. Use the calculator below with your own readings.</li></ol>
+              <h3>Check the recording</h3>
+              <p>Whisper “seven silver stars,” then type during a pause. A missing first syllable means the gate may open too late. Lower the open threshold in 2 dB steps. If words vanish at the end, try a longer hold.</p><p>When typing and speech overlap in level, a gate cannot separate them. Move the mic closer, reduce the gain and try light noise suppression. Compare the same phrase with suppression off to catch metallic artifacts.</p>
+              <p><a href="#noise-gate">Calculate gate thresholds</a> · <a href="https://obsproject.com/kb/Filters-Guide">OBS filter reference</a></p>
+            </section>
 
             <section id="noise-gate" style="padding:20px;background:#191a24;border-radius:12px;scroll-margin-top:80px">
                 <h2>Noise gate calculator for OBS</h2>

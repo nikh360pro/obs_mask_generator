@@ -59,7 +59,8 @@
         }
     </style>
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <script src="/components.js" defer></script>
+    <script src="/components.js?v=consent3" defer></script>
+    <link rel="stylesheet" href="/assets/css/obs-check.css?v=1">
 </head>
 
 <body>
@@ -144,7 +145,10 @@
                     <a href="../../settings-generator/rtx-4060/" class="related-link">RTX 4060 Settings</a>
                 </div>
             </div>
-        </article>
+        <section class="obs-check">
+                <h2>Prove the change helped</h2><p>Use a repeatable gameplay segment. With View → Stats open, record a minute using your stream encoder, then repeat at 30 fps with the same resolution. Compare the skipped frames due to encoding lag. A lower counter on the second run suggests your original settings left too little time per frame.</p><p>If the rendering counter also rises, limit game FPS first and repeat. Avoid changing both resolution and encoder in the same run so you can tell which change helped. See <a href="https://obsproject.com/kb/encoding-performance-troubleshooting">OBS performance troubleshooting</a>.</p>
+            </section>
+            </article>
     </main>
     <footer class="footer">
         <p>Free OBS Tools | <a href="../../privacy-policy.html">Privacy</a></p>

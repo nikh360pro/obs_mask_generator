@@ -9,9 +9,6 @@
         content="Check if your PC can stream specific games on Twitch/YouTube. Select your CPU, GPU, and Game to get an instant answer.">
     <link rel="stylesheet" href="../style.css">
     <link rel="stylesheet" href="../assets/css/common.css">
-    <!-- Google AdSense -->
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4560264570048889"
-        crossorigin="anonymous"></script>
     <style>
         .calculator-container {
             max-width: 800px;
@@ -95,8 +92,13 @@
         .search-box {
             position: relative;
         }
+    #quick-pick, .field-guide {background:var(--bg-tertiary,#1d1e27);padding:18px;border-radius:12px}
+        .calculator-container p, .field-guide {line-height:1.65;margin:16px auto}
+        .field-guide {max-width:740px; padding:24px; margin:0 auto 42px}
+        .field-guide li {margin:10px 0 10px 22px}
+        .field-guide a {color:#bdaaff}
     </style>
-    <script src="/components.js" defer></script>
+    <script src="/components.js?v=consent3" defer></script>
     <link rel="canonical" href="https://obsmaskgenerator.com/can-i-stream/">
 </head>
 
@@ -115,7 +117,9 @@
 
         <main>
             <div class="calculator-container">
-                <h1 style="text-align: center; margin-bottom: 30px;">Can I Stream This? 🎮</h1>
+                <h1 style="text-align:center;margin-bottom:14px">Can I Stream This?</h1>
+                <p>Pick your game and graphics card for a starting point. Add your CPU to refine the resolution and frame rate. These are estimates based on hardware tiers, not measured benchmarks.</p>
+                <p id="quick-pick" role="status" hidden></p>
 
                 <div class="select-group">
                     <label for="game-select">1. Select Game</label>
@@ -161,6 +165,17 @@
                     </div>
                 </div>
             </div>
+            <section class="field-guide">
+                <h2>Test these settings in OBS</h2>
+                <ol>
+                    <li>Open <b>Settings → Video</b> and set the suggested output resolution and FPS. In <b>Output</b>, start with a hardware encoder your platform accepts. If AV1 is unavailable, try hardware H.264. Check your service’s bitrate limits and your sustained upload speed.</li>
+                    <li>Make a 60-second local recording using your stream encoder. Use a busy part of the game, include your webcam and switch scenes once. Check <b>View → Stats</b> during the test.</li>
+                    <li>If rendering lag grows, cap the game’s frame rate first. If encoding lag grows, try 30 fps or a lighter preset and repeat the same sequence. A local recording cannot diagnose network drops. Use a private test broadcast for that.</li>
+                </ol>
+                <details><summary>How the estimate works</summary>
+                <p>We compare the graphics card and CPU with the game’s workload on an internal scale. On games with lighter CPU demand we use 70% of the game score for the CPU comparison. The lower margin determines the result, with a 20-point allowance for our A and S encoder tiers. A margin below zero suggests 720p30. A margin of zero or more is a starting point for 1080p60. Helldivers 2 uses our high-demand game estimate of 80 for graphics and CPU. This does not measure FPS, internet speed, temperature or memory pressure.</p></details>
+                <p><a href="/settings-generator/">Choose encoder settings</a> · <a href="/bitrate-calculator/">Check upload bitrate</a> · <a href="/guides/dropped-frames/">Diagnose dropped frames</a></p>
+            </section>
         </main>
 
         <footer class="footer">
@@ -175,7 +190,7 @@
 
         async function init() {
             try {
-                const response = await fetch('db.json');
+                const response = await fetch('db.json?v=hardware2');
                 DB = await response.json();
                 populateDropdowns();
                 function selectHardware() {
@@ -187,8 +202,22 @@
                     if (DB.games.some(g => g.id === id)) document.getElementById('game-select').value = id;
                     if (DB.gpus.some(g => g.id === gpu)) document.getElementById('gpu-select').value = gpu;
                 }
+                const gameField = document.getElementById('game-select');
+                const gpuField = document.getElementById('gpu-select');
+                const summary = document.getElementById('quick-pick');
+                function updatePair() {
+                    const game = DB.games.find(g=>g.id===gameField.value);
+                    const gpu = DB.gpus.find(g=>g.id===gpuField.value);
+                    document.getElementById('result-area').style.display='none';
+                    summary.hidden = !game || !gpu;
+                    if (summary.hidden) return;
+                    const target = gpu.score + (['S','A'].includes(gpu.tier)?20:0) >= game.score ? '1080p60' : '720p30';
+                    summary.textContent = game.name+' on '+gpu.name+' · GPU estimate '+target+' with '+gpu.encoder+'. Choose your CPU below to check the combined load.';
+                }
+                for (const field of [gameField,gpuField,document.getElementById('cpu-select')]) field.addEventListener('change',updatePair);
                 selectHardware();
-                window.addEventListener('hashchange', selectHardware);
+                updatePair();
+                window.addEventListener('hashchange', ()=>{selectHardware();updatePair()});
             } catch (e) {
                 console.error("Failed to load database", e);
                 // Fallback or alert user
@@ -274,14 +303,14 @@
             if (totalHeadroom >= 20) {
                 // Perfect
                 resultArea.classList.add('success');
-                resultTitle.textContent = "✅ YES! Perfect Stream.";
-                resultDesc.textContent = `Your ${gpu.name} is powerful enough to stream ${game.name} at max quality.`;
+                resultTitle.textContent = "Good headroom for a test stream";
+                resultDesc.textContent = `Your ${gpu.name} has room to try ${game.name} at 1080p60. Verify with the test below.`;
                 meter.style.width = '100%';
                 meter.style.background = 'var(--success)';
             } else if (totalHeadroom >= 0) {
                 // Good
                 resultArea.classList.add('warning');
-                resultTitle.textContent = "⚠️ YES, but optimize settings.";
+                resultTitle.textContent = "Try a lighter preset first";
                 resultDesc.textContent = `You can stream ${game.name}, but you might need to lower in-game settings slightly.`;
                 meter.style.width = '70%';
                 meter.style.background = 'var(--warning)';
@@ -289,7 +318,7 @@
             } else {
                 // Bad
                 resultArea.classList.add('danger');
-                resultTitle.textContent = "❌ Struggling.";
+                resultTitle.textContent = "Start with a lower resolution";
                 resultDesc.textContent = `Your hardware might struggle. Try 720p or 30fps.`;
                 meter.style.width = '30%';
                 meter.style.background = 'var(--error)';

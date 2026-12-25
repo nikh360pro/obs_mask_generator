@@ -123,7 +123,8 @@
     <link rel="stylesheet" href="style.css?v=frames2">
     <link rel="stylesheet" href="assets/css/common.css">
     <link rel="stylesheet" href="/assets/css/studio.css">
-    <link rel="stylesheet" href="/assets/css/pack-link.css?v=checkout1">
+    <link rel="stylesheet" href="/assets/css/pack-link.css?v=offer3">
+    <meta name="google-adsense-account" content="ca-pub-4560264570048889">
 </head>
 
 <body data-studio="mask">
@@ -596,6 +597,7 @@
             <details><summary>Why does my mask look like a black rectangle?</summary><p>Apply the PNG as an Image Mask/Blend filter on the webcam. Choose Alpha Mask (Color Channel) and leave the color white. White reveals the camera and black hides it. If the wrong part shows, check Invert.</p></details>
             <details><summary>How do I add a matching border?</summary><p>Enable the border in the editor and download both files. Keep the mask as a camera filter. Add the transparent border PNG as an Image source above the camera and align their edges. Group them in OBS to move them together.</p></details>
             <details><summary>What size should I download?</summary><p>Match the aspect ratio of your cropped source. For a wide webcam, start with 1920 × 1080 and choose rounded corners. For a vertical layout, try 1080 × 1920.</p></details>
+            <details><summary>How do I keep a circle webcam round on a widescreen stream?</summary><p>For a 1920 × 1080 camera, crop 420 pixels from each side in OBS to get a 1080 × 1080 square. Apply a square circle mask to that source. Resize it using a corner handle. Your stream canvas can stay at 1920 × 1080. If the camera is soft after cropping, <a href="/guides/blurry-webcam/">check the original capture resolution</a>.</p></details>
             <details><summary>Does my webcam leave my device?</summary><p>The mask editor draws your preview in this browser. It does not upload the webcam feed or scene screenshot. The exported mask contains only the black and white shape, even when the camera is on.</p></details>
         </section>
         <footer class="studio-footer" id="directory">
@@ -615,8 +617,8 @@
     </div>
 
     <script src="script.js?v=checkout1" defer></script>
-    <script src="/components.js?v=checkout1" defer></script>
-    <script src="/after-export.js?v=1" defer></script>
+    <script src="/components.js?v=consent3" defer></script>
+    <script src="/after-export.js?v=offer3" defer></script>
 
 
     <!-- ── STREAM PACK WIZARD MODAL ── -->

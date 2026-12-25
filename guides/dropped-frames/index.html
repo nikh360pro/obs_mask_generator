@@ -69,7 +69,8 @@
         }
     </style>
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <script src="/components.js" defer></script>
+    <script src="/components.js?v=consent3" defer></script>
+    <link rel="stylesheet" href="/assets/css/obs-check.css?v=1">
 </head>
 
 <body>
@@ -155,7 +156,10 @@
                     <a href="../../settings-generator/" class="related-link">Settings Generator</a>
                 </div>
             </div>
-        </article>
+        <section class="obs-check">
+                <h2>Compare a recording with a private stream</h2><p>Use the same scene and encoder for each 60-second test. In View → Stats, reset the counters before each run. If rendering and encoding are clean and only the live test shows network drops, compare a wired connection, then a lower bitrate, in separate runs. Keep the ingest server fixed during this comparison.</p><p>Write down the time and the ingest region if the issue only happens at peak hours. See <a href="https://obsproject.com/kb/stream-connection-troubleshooting">OBS connection troubleshooting</a> for the next checks.</p>
+            </section>
+            </article>
     </main>
     <footer class="footer">
         <p>Free OBS Tools | <a href="../../privacy-policy.html">Privacy</a></p>
