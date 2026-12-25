@@ -373,7 +373,7 @@
                 $('pause').textContent='Retry motion';$('mode').textContent='Still preview';
                 metric('frame_error',{},'still_fallback');
             };
-            still.src=file+'.motion.webp';$('mode').textContent='Compact frame preview';
+            still.src=file+'.motion.webp?v=7f2ad4f6';$('mode').textContent='Compact frame preview';
             $('pause').textContent='Pause';
         }
         video.onplaying = () => {
@@ -515,7 +515,7 @@
         if(!reelDialog.open)return;
         const backup=$('reelBackup');
         backup.onerror=()=>{backup.onerror=null;backup.src=reel.poster;metric('frame_error',{},'reel')};
-        backup.src='reels/'+design()+'.motion.webp';
+        backup.src='reels/'+design()+'.motion.webp?v=7f2ad4f6';
         backup.hidden=false;reel.hidden=true;
         $('reelNote').textContent='Compact preview · Close to return to the gallery.';
     };
@@ -835,7 +835,7 @@
                 $('assetDetail').textContent='Still preview · Retry motion when connected.';
                 metric('frame_error',{},'clip');
             };
-            poster.src=play?current.clip.replace(/\.mp4$/,'.motion.webp'):current.image;
+            poster.src=play?current.clip.replace(/\.mp4$/,'.motion.webp?v=7f2ad4f6'):current.image;
             $('playAsset').textContent=play?'Pause':'Play';
             $('assetDetail').textContent=current.detail;
         }
@@ -861,7 +861,7 @@
         if(!reduced.matches)player.play().catch(error=>{if(error.name!=='AbortError'&&!player.error)fallback()});
     }
     $('playAsset').onclick=()=>{
-        if(compactAsset){compactAsset(!poster.getAttribute('src')?.endsWith('.motion.webp'));return}
+        if(compactAsset){compactAsset(!poster.getAttribute('src')?.endsWith('.motion.webp?v=7f2ad4f6'));return}
         if(player.error)player.load();
         if(player.paused)player.play().catch(()=>{$('assetDetail').textContent='Could not play this clip. Try again.'});
         else {player.pause();$('playAsset').textContent='Play'}
@@ -971,19 +971,26 @@
     });
 
     const orbit = $('orbitLoop'), toggle = $('orbitPlay');
-    let orbitPaused = reduced.matches, inView = false;
+    let orbitPaused = reduced.matches, inView = false, orbitBackup = false;
     function syncOrbit() {
         const play = !orbitPaused && inView && !document.hidden;
         toggle.textContent = orbitPaused ? 'Play' : 'Pause';
         toggle.setAttribute('aria-label',toggle.textContent+' Orbit animation');
         orbit.parentElement.classList.toggle('moving',play && !reduced.matches);
+        if (orbitBackup) {
+            orbit.poster = play ? 'preview/orbit-circle.motion.webp?v=7f2ad4f6' : 'preview/orbit-circle.webp';
+            return;
+        }
         if (!play) { orbit.pause(); return; }
         if (!orbit.hasAttribute('src')) orbit.src = 'preview/orbit-circle.webm';
         orbit.play().catch(e=>{
             if(e.name==='AbortError')return;
-            orbitPaused=true;
+            if(orbit.error){
+                orbitBackup=true;
+                orbit.removeAttribute('src');
+                orbit.load();
+            }else orbitPaused=true;
             syncOrbit();
-            if(orbit.error)toggle.hidden=true;
         });
     }
     toggle.onclick=()=>{orbitPaused=!orbitPaused;syncOrbit()};
