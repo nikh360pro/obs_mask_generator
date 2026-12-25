@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Animated Webcam Frames &amp; 4K Stream Packs for OBS | Free Frames</title>
-<meta name="description" content="Try animated OBS webcam frames with your name, logo or camera. Download six free frames, get a complete 4K stream pack for $4.99 or choose any three for $9.99.">
+<meta name="description" content="Try animated OBS webcam frames with your name, logo or camera. Download six free frames, get a complete 4K stream pack for $2.99 or choose any three for $4.99.">
 <link rel="canonical" href="https://obsmaskgenerator.com/webcam-frames/">
 <link rel="icon" href="/favicon.svg">
 <meta name="theme-color" content="#101116">
@@ -16,17 +16,22 @@
 <script src="/components.js?v=consent3" defer></script>
 <script src="./signature.js?v=1" defer></script>
 <script src="./pack-export.js?v=1" defer></script>
-<script src="./frames.js?v=8" defer></script>
-</head>
+<script src="./frames.js?v=9" defer></script>
+<style>
+#packNav s,.top s,#purchase s{opacity:.78}
+#categoryList button:first-child{border-color:var(--accent);font-weight:700}
+#reelBackup[hidden],#reel[hidden]{display:none!important}
+#cta .deal{margin:0;text-align:center;font-size:14px;color:#e0d6ff}
+</style></head>
 <body>
 <header><a href="/" class="brand"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="#ae94ff"/><circle cx="16" cy="16" r="9" fill="#15131f"/><path fill="#fff" d="M16 7a9 9 0 0 0 0 18z"/></svg>OBS Mask Generator</a><nav><a href="/">Free masks</a><a href="#collection">All designs</a><a href="#setup">OBS setup</a></nav></header>
 <main>
-<div class="top"><div><h1>OBS stream packs &amp; webcam frames</h1><p>Try your name, logo or webcam for free. Get one matching set for $4.99 or choose any three for $9.99.</p></div>
+<div class="top"><div><h1>OBS stream packs &amp; webcam frames</h1><p>Try your name, logo or webcam for free. One complete pack <s>$4.99</s> <strong>$2.99</strong> · Pick any three for <strong>$4.99</strong>.</p></div>
 <a class="sample" href="#orbit"><svg width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Get 6 free frames</a></div>
 <div class="grid" id="studio">
 <section class="try" aria-label="Preview the selected stream pack">
 <div id="packNav">
-<div class="packHeading"><strong id="previewTitle"></strong><button id="brandShortcut">Add my name &amp; logo ↓</button><button id="mobileDemo" aria-haspopup="dialog">▶ Watch pack · 12 sec</button><a href="#purchase">$4.99 · Any 3 for $9.99 ↓</a></div>
+<div class="packHeading"><strong id="previewTitle"></strong><button id="brandShortcut">Add my name &amp; logo ↓</button><button id="mobileDemo" aria-haspopup="dialog">▶ Watch pack · 12 sec</button><a href="#purchase">$2.99 · Any 3 for $4.99 ↓</a></div>
 <div id="categoryList" aria-label="Explore this pack" role="group"></div>
 </div>
 <div id="assetViewer" hidden>
@@ -96,29 +101,29 @@
 <div id="proof">
 <button id="seePack" aria-haspopup="dialog"><span class="reelThumb"><img id="reelStill" width="128" height="72" alt=""><span aria-hidden="true">▶</span></span><span>See the transformation<small>Frame to full stream · 12 sec</small></span></button>
 <div class="readyLine">Animated frame, 4K screens, alerts &amp; transitions</div>
-<details id="included"><summary>Everything in this pack</summary><ul id="benefits"><li>Signature frame + scene branding via this page</li><li>12 more animated borders in six shapes</li><li>Matching PNG masks and still frames</li><li>4 animated 4K scenes and 3 backdrops</li><li>5 layouts, 8 alerts and 2 transitions</li><li>25 panels, 3 banners and 8 accents</li><li>4 chat frames, timer and offline editor</li></ul></details>
+<details id="included" open><summary>Everything in this pack</summary><ul id="benefits"><li>Signature frame + scene branding via this page</li><li>12 more animated borders in six shapes</li><li>Matching PNG masks and still frames</li><li>4 animated 4K scenes and 3 backdrops</li><li>5 layouts, 8 alerts and 2 transitions</li><li>25 panels, 3 banners and 8 accents</li><li>4 chat frames, timer and offline editor</li></ul></details>
 </div>
 <label id="keepProject" hidden><input type="checkbox" id="keepDesign"> Download a backup of my custom design at checkout</label>
 <div id="cta"></div>
 <dialog id="reelDialog" class="shopDialog" aria-labelledby="reelTitle">
 <form method="dialog"><h2 id="reelTitle">Preview</h2><button aria-label="Close preview">✕</button></form>
-<video id="reel" controls playsinline muted preload="none" aria-label="A plain camera view gains a matching animated frame, then switches to Starting Soon, Be Right Back and Stream Ending"></video>
+<img id="reelBackup" alt="Animated pack preview" hidden style="width:100%"><video id="reel" controls playsinline muted preload="none" aria-label="A plain camera view gains a matching animated frame, then switches to Starting Soon, Be Right Back and Stream Ending"></video>
 <p id="reelNote" role="status">Decor frame on a sample background, then three scenes. Preview resolution.</p>
 <button id="reelBack">View pack &amp; price</button></dialog>
 <template id="bundle">
 <div class="buyNote">One payment · Email delivery via Dodo Payments<br>One creator · Monetized streams welcome</div>
 <div class="supportLinks"><a href="#quickSetup">OBS scene setup</a><a href="/terms.html#refunds">Refund requests</a></div>
 <div id="prices">
-<div class="price"><strong id="trio"></strong><span>Save $4.98</span></div>
+<div class="price"><strong id="trio"></strong><span>Save $3.98</span></div>
 <button id="changeMix" type="button" aria-haspopup="dialog">Choose your 3 designs <span aria-hidden="true">↗</span></button>
 <div id="members"></div>
 </div>
-<button id="buyMix" type="button" data-offer="trio">Get these 3 packs · $9.99 USD</button>
+<button id="buyMix" type="button" data-offer="trio">Get these 3 packs · $4.99 USD</button>
 <small role="status" id="mixError"></small>
 </template>
 <dialog id="mixDialog" class="shopDialog" aria-labelledby="mixTitle">
 <form method="dialog"><h2 id="mixTitle">Choose any 3 packs</h2><button aria-label="Close pack picker">✕</button></form>
-<p>Mix styles for $9.99 USD. Each includes the full pack and editor.</p>
+<p>Mix styles for $4.99 USD. Each includes the full pack and editor.</p>
 <div id="mixChoices"></div>
 <div class="mixFoot"><span id="mixCount" aria-live="polite"></span><button id="clearMix">Clear</button></div>
 <button id="applyMix">Use these 3 packs</button>
@@ -133,7 +138,7 @@
 <button id="watchDemo" aria-haspopup="dialog"><span aria-hidden="true">▶</span> Watch the 15-second custom setup guide</button>
 </aside></div>
 <noscript><p>Enable JavaScript to switch frame styles. The free Orbit ZIP and installation steps work without JavaScript.</p></noscript>
-<section id="collection"><div class="collections-title"><h2>Choose a design</h2><small>Any 3 designs · $9.99 USD</small></div>
+<section id="collection"><div class="collections-title"><h2>Choose a design</h2><small>Any 3 designs · $4.99 USD</small></div>
 <div class="shelf">
 <div class="family"><h3>Cozy Cottage</h3><div class="choices"><button class="choice" data-design="rainy-cottage" aria-pressed="true"><img src="preview/rainy-cottage/room.webp" alt="" loading="lazy" width="320" height="180"><span>Rainy Cottage</span></button><button class="choice" data-design="bloom-room" aria-pressed="false"><img src="preview/bloom-room/room.webp" alt="" loading="lazy" width="320" height="180"><span>Bloom Room</span></button><button class="choice" data-design="moonlit-library" aria-pressed="false"><img src="preview/moonlit-library/room.webp" alt="" loading="lazy" width="320" height="180"><span>Moonlit Library</span></button></div></div>
 <div class="family"><h3>Retro Desktop</h3><div class="choices"><button class="choice" data-design="peach-desktop" aria-pressed="false"><img src="preview/peach-desktop/room.webp" alt="" loading="lazy" width="320" height="180"><span>Peach Desktop</span></button><button class="choice" data-design="neon-arcade" aria-pressed="false"><img src="preview/neon-arcade/room.webp" alt="" loading="lazy" width="320" height="180"><span>Neon Arcade</span></button><button class="choice" data-design="pocket-stereo" aria-pressed="false"><img src="preview/pocket-stereo/room.webp" alt="" loading="lazy" width="320" height="180"><span>Pocket Stereo</span></button></div></div>
@@ -166,7 +171,7 @@
 <details><summary>How do I get my personalized animation?</summary><p>Open the original paid ZIP under “I have a pack” on this page. Customize your name, logo and colors. Export a transparent animated HTML frame and a matching mask, or add the separate name and logo overlay above a scene. The HTML works offline in OBS. Save my design is an optional settings backup. Restore it here to continue editing.</p></details>
 <details><summary>Will it fit my mask?</summary><p>After downloading a mask, use the animation link on the generator. Signature can follow standard, unrotated hard-edged outlines up to a 3:1 aspect ratio. Soft edges, inverted masks, rotated masks and extreme proportions use a standard shape instead. Always use the matching mask exported with your Signature frame. Decor, Clean and Orbit use the six standard shapes.</p></details>
 <details><summary>What comes in a full pack?</summary><p>Each design includes 12 animated frames, six masks, 4K Starting Soon, BRB, Ending and Offline scenes, three backdrops, five layouts, two stingers, eight alert animations, panels and an offline editor with a countdown. The clips are silent. Chat and alert events require your own service.</p></details>
-<details><summary>How do I pay and get my files?</summary><p>Dodo Payments handles checkout for SaveTimeTools. Prices here are in USD. Checkout shows the final amount, including any local taxes or currency conversion. Pay once, then check your email for download links. Each design comes in one complete ZIP. Choose any three for $9.99, including different styles. Extract each pack and open Start here.html to browse the assets and edit the timer and artwork offline. Keep the original ZIP for custom Signature exports on this page. <a href="/contact.html">Get help with an order</a>.</p></details>
+<details><summary>How do I pay and get my files?</summary><p>Dodo Payments handles checkout for SaveTimeTools. Prices here are in USD. Checkout shows the final amount, including any local taxes or currency conversion. Pay once, then check your email for download links. Each design comes in one complete ZIP. Choose any three for $4.99, including different styles. Extract each pack and open Start here.html to browse the assets and edit the timer and artwork offline. Keep the original ZIP for custom Signature exports on this page. <a href="/contact.html">Get help with an order</a>.</p></details>
 <details><summary>What resolution do I need?</summary><p>Full scenes are 3840 × 2160. Frames fit their camera openings and can be scaled down. For lighter setups use the still PNG instead of the WebM.</p></details>
 <details><summary>Can I use them on monetized streams?</summary><p>Yes. Each license covers one creator’s channels, videos and clips. You can customize the artwork for your stream. Reselling or redistributing the files is excluded.</p></details>
 </div></section>

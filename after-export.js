@@ -93,7 +93,7 @@
         const action=link.lastElementChild;
         action.className='offer-price';
         action.removeAttribute('aria-hidden');
-        action.textContent='View pack · $4.99 →';
+        action.textContent='View pack · $2.99 →';
         const poster=link.querySelector('img');
         poster.src=base+'preview/'+design+'/room.webp';
         poster.hidden=false;
