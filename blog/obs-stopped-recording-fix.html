@@ -93,15 +93,9 @@
                     <li><strong>The Fix:</strong> Always record to an internal SSD (C: or D: drive). Once the recording is finished, move the file manually to your external drive for storage. Never record directly to USB.</li>
                 </ul>
 
-                <h2>The Real Problem: OBS Doesn't Tell You When It Fails</h2>
-                
-                <p>Fixing your disk space and encoder settings will solve 90% of your problems. However, here is the harsh reality: <strong>OBS will eventually crash again.</strong></p>
-                
-                <p>Windows updates break drivers. Games receive patches that suddenly hog 100% of your GPU. Hard drives fill up faster than you expect. The fundamental flaw in OBS Studio isn't that it crashes—it's that <em>it fails silently in the background</em>.</p>
-                
-                <p>When you are playing a fullscreen game, you cannot see the tiny red dot in the corner of the OBS window on your second monitor. If OBS stops recording, you won't know until you finish playing and check the folder.</p>
+                <h2>Find the last successful recording</h2>
+                <p>Compare the file’s duration with the time you stopped playing. If the recording is complete but the player stops early, try another player on a copy. If the file ends early too, check the OBS log for a write error or encoder failure at that time.</p>
 
-                
                 <h2>Less Common (But Real) Causes</h2>
                 <h3>4. Corrupted or Read-Only Output Folder</h3>
                 <p>If you set your recording output to a folder on a network drive, a flash drive, or a folder that Windows has marked read-only, OBS will silently stop recording the moment it tries to write a new file segment. Check your output folder: right-click the folder, go to Properties, and confirm it is not marked "Read-only." Also avoid recording to any folder inside "Program Files" — Windows blocks writes there by default.</p>
@@ -122,7 +116,7 @@
                         <tr><td style="padding:0.75rem; border-bottom:1px solid #1e1e2e;">Output path</td><td style="padding:0.75rem; border-bottom:1px solid #1e1e2e;">Record to internal SSD, never external USB or network drives</td></tr>
                         <tr><td style="padding:0.75rem; border-bottom:1px solid #1e1e2e;">Admin rights</td><td style="padding:0.75rem; border-bottom:1px solid #1e1e2e;">Run OBS as Administrator</td></tr>
                         <tr><td style="padding:0.75rem; border-bottom:1px solid #1e1e2e;">Power plan</td><td style="padding:0.75rem; border-bottom:1px solid #1e1e2e;">Set Windows Power Plan to "High Performance"</td></tr>
-                        <tr><td style="padding:0.75rem;">Monitoring</td><td style="padding:0.75rem;">Use a desktop alert tool to get notified if OBS stops mid-session</td></tr>
+                        <tr><td style="padding:0.75rem;">Monitoring</td><td style="padding:0.75rem;">Check that the OBS recording timer advances during your test</td></tr>
                     </tbody>
                 </table>
 
@@ -140,19 +134,13 @@
                     <p style="margin-top:0.75rem; color:#a0a0b0;">This is a known limitation of OBS. When the recording stops due to a system-level failure (like a full disk), OBS simply logs the event but does not interrupt your game to tell you. The OBS log file (Help > Log Files > View Current Log) will contain the exact reason for the stop.</p>
                 </details>
                 <details style="background:#1a1a25; border:1px solid #2a2a3a; border-radius:8px; padding:1rem; margin-bottom:0.75rem;">
-                    <summary style="font-weight:600; cursor:pointer; color:#fff;">How do I get a notification when OBS stops recording?</summary>
-                    <p style="margin-top:0.75rem; color:#a0a0b0;">OBS itself has limited notification capabilities when fullscreen. Third-party tools like Mynofi actively monitor the OBS process and fire a Windows Desktop notification directly over your game the moment recording stops, so you can restart it immediately instead of finding out hours later.</p>
+                    <summary style="font-weight:600; cursor:pointer; color:#fff;">How can I check whether OBS is still recording?</summary>
+                    <p style="margin-top:0.75rem; color:#a0a0b0;">Look for the recording timer in OBS and check that it advances. For a long take, confirm that the active file grows in the recording folder. Play a short sample first to verify the correct sources are being captured.</p>
                 </details>
-                <div class="cta-box" style="background: #111113; border: 1px solid #2f2f35; padding: 2rem; border-radius: 12px; margin-top: 2rem; text-align: center;">
-                    <h3 style="color: #00f593; margin-top: 0; font-size: 1.5rem;">The Permanent Solution: Mynofi Desktop Alerts</h3>
-                    <p style="color: #adadb8; margin-bottom: 1.5rem;">Stop relying on luck and a tiny red dot. Mynofi is a lightweight Windows app that watches OBS in the background. If your recording stops, crashes, or pauses unexpectedly, it fires a massive Windows Desktop Toast Notification straight over your fullscreen game.</p>
-                    <a href="/mynofi/" class="cta-button" style="background: #9146ff; color: #fff; padding: 15px 30px; border-radius: 8px; font-weight: bold; text-decoration: none; display: inline-block;">Get Mynofi for $4.99 (One-Time) →</a>
-                    <p style="font-size: 0.8rem; color: #848494; margin-top: 15px;">No subscription. No performance impact. Works with OBS, ShadowPlay, and Audacity.</p>
-                </div>
-
-                <h2>Summary</h2>
-                <p>Always double-check your disk space and run OBS as an administrator to prevent encoder overloads. But if you want total peace of mind—and to never lose a critical piece of footage again—you need a dedicated alert system. Set your settings correctly, grab a tool like Mynofi, and get back to creating without the anxiety.</p>
-        <div class="author-bio-box">
+                <h2>Check your recording before a long session</h2>
+                <p>Start a short recording with the same game, camera and microphone you plan to use. Stop it, open <strong>File → Show Recordings</strong> and play the newest file. Check the last few seconds for both sound and moving video.</p>
+                <p>Use the <a href="/recording-size-calculator/">recording size calculator</a> to estimate space for the full session. If the test stops early, note the time and compare it with the messages in <strong>Help → Log Files → View Current Log</strong>.</p>
+            <div class="author-bio-box">
             <img src="/nikhil_image.webp" alt="Nikhil Agarwal">
             <div class="author-info">
                 <strong>Nikhil Agarwal</strong>

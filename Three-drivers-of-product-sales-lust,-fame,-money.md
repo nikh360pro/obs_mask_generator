@@ -55,7 +55,7 @@ Want me to write the actual banner + sales-page copy using this angle? If so, pa
 
 message time: 2026-07-29 10:32:02
 
-This is the lending page: obsmaskgenerator.com/mynofi
+[Retired product link removed]
 
 Also provided you the banner image.
 

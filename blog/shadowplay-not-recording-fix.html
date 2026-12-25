@@ -7,7 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ShadowPlay Not Recording? 5 Quick Fixes (2026 Guide) | OBS Tools</title>
     <meta name="description"
-        content="Is NVIDIA ShadowPlay (GeForce Experience) failing to record your gameplay? We cover the audio routing fixes, desktop capture settings, and how to get proper notifications.">
+        content="Is NVIDIA ShadowPlay (GeForce Experience) failing to record your gameplay? We cover the audio routing fixes, desktop capture settings, and how to verify that a replay was saved.">
     <meta name="keywords"
         content="shadowplay not recording, nvidia shadowplay not recording, shadowplay not recording audio, shadowplay not saving clips, geforce experience recording stopped">
     <meta name="author" content="Nikhil Agarwal">
@@ -99,13 +99,8 @@
                     <li><strong>The Fix:</strong> Go to Settings > Recordings. Change the "Temporary Files" directory to a drive that has at least 20GB of free space.</li>
                 </ul>
 
-                <h2>Why ShadowPlay's Built-in Notifications Are Broken</h2>
-                
-                <p>Even if you apply all the fixes above, you are going to face a harsh reality: <strong>NVIDIA updates break ShadowPlay constantly.</strong></p>
-                
-                <p>One day it works perfectly, and the next day—after a silent driver update—Instant Replay turns itself off. Because NVIDIA's overlay notifications only pop up if the software is <em>working</em>, you get absolutely no warning when the software has crashed in the background.</p>
-                
-                <p>You play for three hours, hit <code>Alt + F10</code> to save an insane clutch, and realize the icon in the corner was missing the entire time. The clip is gone forever.</p>
+                <h2>Check Instant Replay after an update</h2>
+                <p>Open the NVIDIA overlay and check whether Instant Replay is on. Make a short test recording and verify the file before starting a longer session. Saving a replay only works for footage the replay buffer has captured.</p>
 
                 
                 <h2>Fix 5: Clean Reinstall of NVIDIA App / GeForce Experience</h2>
@@ -147,16 +142,10 @@
                     <summary style="font-weight:600; cursor:pointer; color:#fff;">Does ShadowPlay work without GeForce Experience?</summary>
                     <p style="margin-top:0.75rem; color:#a0a0b0;">No. ShadowPlay is part of the NVIDIA App (formerly GeForce Experience) and requires it to be running in the background. There is no standalone version. If you want to record without GeForce Experience, OBS Studio is the best free alternative.</p>
                 </details>
-                <div class="cta-box" style="background: #111113; border: 1px solid #2f2f35; padding: 2rem; border-radius: 12px; margin-top: 2rem; text-align: center;">
-                    <h3 style="color: #00f593; margin-top: 0; font-size: 1.5rem;">Stop Relying on the Overlay Icon</h3>
-                    <p style="color: #adadb8; margin-bottom: 1.5rem;">Never lose a clip again. Mynofi is a lightweight Windows utility that actively monitors ShadowPlay, OBS, and Audacity. If your ShadowPlay recording crashes, turns off, or fails to save a clip, Mynofi instantly fires a Windows Desktop Alert right over your game.</p>
-                    <a href="/mynofi/" class="cta-button" style="background: #9146ff; color: #fff; padding: 15px 30px; border-radius: 8px; font-weight: bold; text-decoration: none; display: inline-block;">Get Mynofi for $4.99 (One-Time) →</a>
-                    <p style="font-size: 0.8rem; color: #848494; margin-top: 15px;">Zero performance impact. One-time purchase. Total peace of mind.</p>
-                </div>
-
-                <h2>Summary</h2>
-                <p>To keep ShadowPlay running smoothly, ensure Desktop Capture is enabled and your audio tracks are merged. But as any veteran PC gamer knows, GeForce Experience is temperamental. To guarantee you never lose a clip to a silent crash, implement a background monitor like Mynofi and play with confidence.</p>
-        <div class="author-bio-box">
+                <h2>Verify a saved replay</h2>
+                <p>Make a short test clip in the game you plan to record. Save the replay, open your capture folder and sort by date modified. Play the newest file and check that the picture, game audio and microphone sound match what you expected.</p>
+                <p>If the file appears in a different game folder, check the configured save location before changing drivers. If no file appears, compare available space on the temporary and destination drives and retry with a shorter replay.</p>
+            <div class="author-bio-box">
             <img src="/nikhil_image.webp" alt="Nikhil Agarwal">
             <div class="author-info">
                 <strong>Nikhil Agarwal</strong>
