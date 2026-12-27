@@ -283,3 +283,41 @@ html:has(.shopDialog[open]) {overflow:hidden}
 .ownerActions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 #ownerStatus{color:var(--muted);font-size:14px;margin:10px 0 0;line-height:1.55}
 #openPack,#exportFiles button:first-child{background:#d1beff;color:#211936}
+
+#worldShelf{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:0 0 16px}
+#worldShelf button{position:relative;display:block;padding:0;overflow:hidden;line-height:1.2;min-width:0;background:#121420;border:1px solid #454656;border-radius:12px}
+#worldShelf img{display:block;width:100%;aspect-ratio:3.1;object-fit:cover;opacity:.73}
+#worldShelf span{display:block;padding:7px 2px;font-size:14px}
+#worldShelf button[aria-pressed=true],#worldShelf button:hover{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+#worldShelf button[aria-pressed=true] img,#worldShelf button:hover img{opacity:1}
+.worldHead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px}
+.worldHead strong{font-size:15px}.worldHead a{font-size:14px;color:#cfc2ff;text-decoration:underline}
+#worldPreview{padding:14px;min-width:0;background:#191a23;border:1px solid var(--stroke);border-radius:17px;align-self:start}
+#worldLooks,#worldModes,#worldTools,#worldEdit{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+#worldLooks{margin-bottom:13px}#worldLooks button{flex:1;justify-content:center}
+#worldPreview button{font-size:14px;padding:9px 12px;border-radius:9px;line-height:1.25}
+#worldPreview button[aria-pressed=true]{background:var(--accent);color:#11131a;border-color:transparent}
+#worldStage{position:relative;isolation:isolate;aspect-ratio:16/9;border-radius:11px;overflow:hidden;background:#090b11;display:grid;place-items:center;container-type:inline-size}
+#worldStage:fullscreen{width:100vw;height:100vh;border-radius:0}
+#worldStage :is(#worldFilm,#compactFilm){position:absolute;width:100%;height:100%;object-fit:contain}
+#worldStage[data-mode="4"] :is(#worldFilm,#compactFilm){width:auto;aspect-ratio:1;object-fit:cover}
+#worldStage[data-mode="5"] :is(#worldFilm,#compactFilm){width:auto;aspect-ratio:9/16;object-fit:cover}
+#worldWords{position:absolute;inset:0;display:grid;place-content:center;font-size:6cqw;font-weight:800;text-shadow:0 4px 12px #000,0 0 42px #000;text-align:center;line-height:1.1;overflow-wrap:anywhere;pointer-events:none}
+#worldStage[data-mode="5"] #worldWords{inset:0 35%;font-size:3.4cqw}
+#worldTime{font-variant-numeric:tabular-nums}
+#worldCamBox{position:absolute;aspect-ratio:16/9;height:76%;filter:drop-shadow(0 12px 16px #0008)}
+#worldStage[data-mode="3"] #worldCamBox{aspect-ratio:1}
+#worldCamBox canvas,#worldCamBox video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#worldCamBox video{transform:scaleX(-1);clip-path:inset(7% 4% round 3%)}
+#worldStage[data-mode="3"] #worldCamBox video{clip-path:circle(46%)}
+#worldTools{margin:9px 0 16px}#worldTools small,#worldPreview small{color:#c1bfd0;font-size:13px}
+#worldEdit{margin:14px 0 8px;align-items:flex-end}#worldEdit label{font-size:14px;flex:1;min-width:150px}
+#worldEdit input{display:block;margin-top:4px;padding:9px;width:100%;border-radius:8px;font:inherit;color:white;background:#101117;border:1px solid #3f4054}
+#worldGuide{font-size:14px;line-height:1.5;color:#ceccde;margin:12px 0}#worldGuide strong{color:white}
+#mixChoices{max-height:52vh;overflow:auto;padding:4px}
+#studio.isWorld>.try,#studio.isWorld #findOwner,#studio.isWorld #support,#studio.isWorld #proof,#studio.isWorld #keepProject,#studio.isWorld #watchDemo{display:none}
+body:has(#studio.isWorld) #quickSetup{display:none}
+@media(max-width:750px){#worldShelf{display:flex;overflow-x:auto;padding:3px;scroll-snap-type:x proximity}#worldShelf button{min-width:123px;scroll-snap-align:start}#worldShelf img{aspect-ratio:2}#worldPreview{padding:10px}#worldPreview button{font-size:12px;padding:9px 7px}#worldTools{margin:8px 0}#worldLooks button{white-space:nowrap}.worldHead strong,.worldHead a{font-size:13px}#worldModes button{flex:1 0 28%}#worldLooks{gap:4px}}
+#worldShelf img{height:auto}#worldPreview[hidden],#worldGuide[hidden],#worldCamBox[hidden],#worldFilm[hidden],#worldCam[hidden]{display:none!important}
+
+#compactFilm[hidden]{display:none!important}

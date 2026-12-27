@@ -2,6 +2,11 @@
     'use strict';
     // Public product IDs only. The live catalog is verified against Dodo before release.
     const products = {
+        "night-tide": "pdt_0Nuywssno6qI6T6U6Vd5p",
+        "breach": "pdt_0Nuywti14GP5mVdP93asj",
+        "sky-rush": "pdt_0NuywuMoO9OnYcfosWgjB",
+        "black-alloy": "pdt_0NuywuixpkycEMNaH0dSG",
+        "escape-velocity": "pdt_0NuywvArrkEBRktN5RxUF",
         "rainy-cottage": "pdt_0Nu7nKFkcR4BpLd9Uupi3",
         "bloom-room": "pdt_0Nu7nYbGjskWWH9Gi3CSb",
         "moonlit-library": "pdt_0Nu7ng95XdI3zepComLAr",
@@ -16,7 +21,7 @@
         "dark-minimal": "pdt_0Nu7pJvCuLehTgEMqhDxa"
     };
     const $ = id => document.getElementById(id);
-    const cards = [...document.querySelectorAll('.choice')];
+    const cards = [...document.querySelectorAll('.choice'), ...document.querySelectorAll('#worldShelf button')];
     const designs = cards.map(c => c.dataset.design);
     const families = ['Cozy Cottage', 'Retro Desktop', 'Dark Minimal'];
     const palette = ['#ffbf72','#ffbfa8','#e2b6ff','#ffabc6','#80faff','#ffdc71','#aeedff','#ff9969','#cfbaff'];
@@ -60,7 +65,7 @@
         let last = 'arrived', depth = 0, lastArea = 'preview';
         let visible = false, exited = false, visited = false;
         let start = performance.now(), idle = start + 30000, elapsed = 0, reported = 0;
-        const areas = '#packNav,#assetViewer,#frameViewer,#personal,#assetRail,#purchase,#collection,#orbit,#setup,#wideViewer';
+        const areas = '#worldShelf,#worldPreview,#packNav,#assetViewer,#frameViewer,#personal,#assetRail,#purchase,#collection,#orbit,#setup,#wideViewer';
         function area() {
             if ($('mixDialog').open) return 'picker';
             if ($('tour').open) return 'walkthrough';
@@ -81,7 +86,7 @@
             function gtag() { window.dataLayer.push(arguments); }
             gtag('event', event, {
                 send_to:'G-C84663S6K3', frame_shape:shape.value, frame_design:design(), frame_entry:entry,
-                frame_action:last, frame_section:area(), asset_category:section,
+                frame_action:last, frame_section:area(), asset_category:isWorld()?'Game':section,
                 frame_depth:depth+'%', frame_time:t<10?'0-9s':t<30?'10-29s':t<60?'30-59s':t<120?'60-119s':'120s+',
                 ...params
             });
@@ -167,7 +172,7 @@
             clearTimeout(impression);
             for (const link of $('cta').querySelectorAll('[data-offer]')) observer?.observe(link);
         }
-        const edits = {brandName:'name',brandColor:'color',energy:'motion',channelDemo:'timer_label',durationDemo:'duration'};
+        const edits = {worldInput:'game_title',brandName:'name',brandColor:'color',energy:'motion',channelDemo:'timer_label',durationDemo:'duration'};
         document.addEventListener('input',e=>{
             if (!Object.hasOwn(edits,e.target.id)) return;
             last = 'edit_'+edits[e.target.id];
@@ -285,7 +290,7 @@
     }
     function chooseSignature(){
         signature=true;
-        if(section==='Webcam'&&selected>=0)renderFrame();
+        if(section==='Webcam'&&selected>=0&&!isWorld())renderFrame();
         brandScene();
     }
     $('signature').onclick=chooseSignature;
@@ -444,7 +449,7 @@
         try{
             const key=await recognizePack(file);
             const index=designs.indexOf(key);
-            if(index<0){
+            if(index<0||index>=worldsStart){
                 ownerMessage.textContent='Unrecognized file. Use the original paid pack ZIP, not Orbit or a re-zipped folder. For help, contact order support.';
                 return;
             }
@@ -529,7 +534,7 @@
     const answers={
         free:['Orbit has six animated shapes, masks and PNGs. No checkout required.','See the free set','#orbit'],
         setup:['The optional OBS helper creates looping scenes. For frames, follow the three manual steps below it.','See setup steps','#quickSetup'],
-        style:['Compare cozy, retro and minimal styles with your own colors.','Compare nine designs','#collection'],
+        style:['Compare cozy, retro and minimal styles with your own colors.','Compare studio designs','#collection'],
         price:['Keep the free set, or choose a single design for $2.99 once. There’s no subscription.','Try Orbit free','#orbit'],
         preview:['Try a still preview or another browser. If it persists, tell us your browser and pack name.','Get preview help','/contact.html']
     };
@@ -557,7 +562,8 @@
         }
     }
     function bundle(group){
-        const trio=custom || [group*3,group*3+1,group*3+2];
+        const nextWorld=n=>worldsStart+(selected-worldsStart+n)%worldData.length;
+        const trio=custom || (isWorld()?[selected,nextWorld(1),nextWorld(2)]:[group*3,group*3+1,group*3+2]);
         const keys=trio.map(i=>designs[i]);
         const titles=trio.map(packName);
         $('cta').append($('bundle').content.cloneNode(true));
@@ -574,7 +580,7 @@
             b.append(cards[i].querySelector('img').cloneNode(),document.createTextNode(packName(i)));
             b.setAttribute('aria-label','Preview '+packName(i));
             b.setAttribute('aria-pressed',i===selected);
-            b.onclick=()=>{cards[i].click();catButtons[groups.indexOf(section)].focus({preventScroll:true})};
+            b.onclick=()=>{cards[i].click();(isWorld()?$('worldLooks').firstChild:catButtons[groups.indexOf(section)]).focus({preventScroll:true})};
             $('members').append(b);
         }
         const buy=$('buyMix');
@@ -588,7 +594,7 @@
             saveBeforeCheckout();
             metric('frame_bundle',{frame_offer:'trio'},'checkout_request');
             try{
-                const response=await fetch('/api/obs-trio',{method:'POST',headers:{'Content-Type':'application/json'},
+                const response=await fetch('/api/obs-trio',{method:'POST',headers:checkoutHeaders(),
                     body:JSON.stringify(keys),signal:AbortSignal.timeout?.(22000)});
                 if(!response.ok) throw Error();
                 const target=new URL((await response.json()).url);
@@ -606,7 +612,213 @@
             }
         };
     }
+function drawRim(c,id,u,hue,round=false){
+ const {sin,cos,PI}=Math,theme=id/3|0,v=id%3,A=PI*2,t=A*u;
+ const w=960,h=round?960:540,x=38,y=38,W=w-76,H=h-76;
+ c.save();c.scale(c.canvas.width/w,c.canvas.height/h);
+ const path=new Path2D();
+ if(round)path.arc(480,480,442,0,A);
+ else path.roundRect(x,y,W,H,[34,3,55,10,24][theme]);
+ const metal=c.createLinearGradient(0,0,110,h);
+ ['#edf8ff','#485160','#12151a','#3e434c','#11131a','#929aa8'].forEach((a,k)=>metal.addColorStop(k/5,a));
+ function rim(color,b,shadow=0){
+  c.strokeStyle=color;c.lineWidth=b;c.shadowColor=shadow?'#000d':'transparent';c.shadowOffsetY=shadow?6:0;c.shadowBlur=shadow;c.stroke(path)
+ }
+ rim(metal,19,21);rim('#0d0e17',14);rim(hue,3);
+ let length=round?2*PI*442:2*(W+H)-(8-2*PI)*[34,3,55,10,24][theme];
+ c.save();c.shadowColor=hue;c.shadowBlur=14;c.lineCap='round';
+ c.setLineDash([[125,length/2-125],[12,9,12,9,65,length/4-107],[2, length/64-2],[length*.14,length*.36],[27,8,4,length/10-39]][theme]);
+ c.lineDashOffset=(v===1?-1:1)*length*(theme===1?.25:theme===3?.5:1)*u;
+ c.lineWidth=theme===2?9:5;c.strokeStyle='#fff';c.stroke(path);c.restore();
+ const sparkle=(X,Y,n,angle=0)=>{
+  c.save();c.translate(X,Y);c.rotate(angle);c.fillStyle=hue;c.shadowColor=hue;c.shadowBlur=18;
+  for(let j=0;j<4;j++){c.rotate(PI/2);c.beginPath();c.moveTo(-n*.26,0);c.lineTo(0,-n);c.lineTo(n*.26,0);c.fill()}
+  c.fillStyle='white';c.beginPath();c.arc(0,0,n*.21,0,A);c.fill();c.restore()
+ };
+ if(round)c.translate(0,210);
+ for(const s of [-1,1]){
+  c.save();c.translate(480,270);if(s===-1)c.rotate(PI);
+  const Y=round?-442:-232;
+  if(theme===0)for(let j=0;j<3;j++){
+   let p=115*sin(t+j*2),l=round?-Math.sqrt(442**2-p*p):Y;
+   sparkle(p,l,11+8*cos(2*t+j),.4)
+  }
+  if(theme===1)for(let k=0;k<5;k++){
+   c.save();if(round)c.rotate((k-2)*.065);else c.translate((k-2)*29,0);
+   c.fillStyle=cos(t*3-k)>.25?'white':hue;c.shadowColor=hue;c.shadowBlur=14;
+   c.transform(1,0,-.44,1,0,Y);c.fillRect(-9,-12,17,24);c.restore()
+  }
+  if(theme===2)for(let k=-1;k<2;k++)sparkle(k*47,Y+3+4*cos(t*3+k),k?13:26,t*(v+1));
+  if(theme===3){
+   c.fillStyle=metal;c.beginPath();c.moveTo(-108,Y-9);c.lineTo(-72,Y+14);c.lineTo(72,Y+14);c.lineTo(108,Y-9);c.fill();
+   c.fillStyle=hue;c.shadowBlur=10;c.shadowColor=hue;let l=39+22*cos(t*2);c.fillRect(-l,Y,l*2,4)
+  }
+  if(theme===4){
+   c.save();c.translate(0,Y);c.rotate(.16*sin(t));c.beginPath();c.ellipse(0,0,74,12,0,0,A);c.lineWidth=2;c.strokeStyle=hue;c.stroke();
+   sparkle(74*cos(t*2),12*sin(t*2),13);c.restore()
+  }
+  c.restore()
+ }
+ c.restore()
+}
+    const worldData=[["night-tide","Night Tide","Neon waterfront",["Afterglow","Blue hour","Heatwave"],["ff699b","54ffdd","ff963e"]],["breach","Breach","Tactical arena",["Redline","Ice lock","Phase shift"],["ff5149","60f7ff","f580ff"]],["sky-rush","Sky Rush","Floating islands",["Starfall","Updraft","Sun burst"],["efaeff","69fff7","ffce58"]],["black-alloy","Black Alloy","Stealth metal",["Foundry","Mercury","Furnace"],["ffba60","90efff","ff5751"]],["escape-velocity","Escape Velocity","Orbital frontier",["Ion belt","Solar wind","Aurora"],["7acaff","ff8860","7fffd9"]]];
+    const worldsStart=cards.length-worldData.length;
+    const compactFilm=$('compactFilm');
+    let compact=false;
+    function settleFilm(){
+        const active=compact&&isWorld()&&!worldStopped&&!document.hidden&&mode!==2&&mode!==3;
+        compactFilm.hidden=!active;
+        film.hidden=active||mode===2||mode===3;
+        if(active){
+            const src='worlds/'+design()+'-'+variant+'.motion.webp';
+            if(compactFilm.getAttribute('src')!==src)compactFilm.src=src;
+        }else compactFilm.removeAttribute('src');
+    }
+    let variant=[0,1,2].includes(Number(query.get('look')))?Number(query.get('look')):0;
+    let mode=0,frameId,worldStopped=reduced.matches,worldTicket=0,epoch=0,held=0;
+    const film=$('worldFilm'),lens=$('worldCam'),stage=$('worldStage'),rim=$('worldRim');
+    const isWorld=()=>selected>=worldsStart;
+    const game=()=>worldData[selected-worldsStart];
+    const closeLens=()=>{
+        ++worldTicket;
+        lens.srcObject?.getTracks().forEach(t=>t.stop());lens.srcObject=null;lens.hidden=true;
+        $('worldCamera').textContent='Try my webcam';
+    };
+    function stopWorld(){
+        closeLens();film.pause();cancelAnimationFrame(frameId);compact=false;compactFilm.hidden=true;compactFilm.removeAttribute("src");
+    }
+    function paintWorld(){
+        cancelAnimationFrame(frameId);
+        if(!isWorld()||document.hidden)return;
+        const secs=worldStopped?held:(performance.now()-epoch)/1000;
+        if(mode===2||mode===3){
+            const ctx=rim.getContext('2d');
+            ctx.clearRect(0,0,rim.width,rim.height);
+            drawRim(ctx,(selected-worldsStart)*3+variant,secs/8%1,'#'+game()[4][variant],mode===3);
+        }
+        if(mode===1){
+            const left=300-Math.floor(secs)%301;
+            $('worldTime').textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');
+        }
+        if(!worldStopped&&(mode===1||mode===2||mode===3))frameId=requestAnimationFrame(paintWorld);
+    }
+    compactFilm.onerror=()=>{
+        if(!isWorld()||!compact||!compactFilm.hasAttribute('src'))return;
+        worldStopped=true;$('worldPlay').textContent='Retry';settleFilm();
+        $('worldNote').textContent='Still preview · Retry motion when connected.';
+        metric('frame_error',{},'game_clip');
+    };
+    film.onerror=()=>{
+        if(!isWorld()||!film.error)return;
+        compact=true;settleFilm()
+    };
+    function syncWorld(){
+        settleFilm();
+        const camMode=mode===2||mode===3;
+        $('worldPlay').textContent=worldStopped?'Play':'Pause';
+        if(worldStopped||document.hidden||camMode||compact)film.pause();
+        else film.play().catch(e=>{
+            if(e.name==='AbortError'||!isWorld()||film.error||compact||mode===2||mode===3)return;
+            $('worldNote').textContent='Still preview · Press Play to retry';
+            worldStopped=true;$('worldPlay').textContent='Play';
+        });
+        paintWorld();
+    }
+    function chooseMode(m){
+        mode=m;const camMode=m===2||m===3;
+        if(!camMode)closeLens();
+        stage.dataset.mode=m;film.hidden=camMode;
+        $('worldCamBox').hidden=!camMode;
+        rim.width=1280;rim.height=m===3?1280:720;
+        $('worldInput').disabled=camMode||m===4;
+        $('worldLabel').textContent=$('worldInput').disabled?'':$('worldInput').value;
+        $('worldTime').textContent='';
+        $('worldNote').textContent=['8-second loop','5-minute timer','16:9 · transparent','1:1 · transparent','1:1 · opaque','9:16 · vertical'][m];
+        [...$('worldModes').children].forEach((b,i)=>b.setAttribute('aria-pressed',m===i));
+        epoch=performance.now();held=0;syncWorld();
+    }
+    function chooseLook(n){
+        compact=false;variant=n;const src='worlds/'+design()+'-'+n;
+        document.documentElement.style.setProperty('--accent','#'+game()[4][n]);
+        [...$('worldLooks').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===n));
+        film.poster=src+'.webp';film.src=src+'.mp4';
+        chooseMode(mode);
+    }
+    $('worldInput').oninput=()=>{$('worldLabel').textContent=$('worldInput').value};
+    $('worldPlay').onclick=()=>{
+        if(!worldStopped)held=(performance.now()-epoch)/1000;
+        else epoch=performance.now()-held*1000;
+        worldStopped=!worldStopped;if(film.error&&compact&&!worldStopped){compact=false;film.load()}syncWorld()
+    };
+    $('worldFull').onclick=()=>stage.requestFullscreen?.().catch(()=>{$('worldNote').textContent='Fullscreen unavailable here.'});
+    if(!stage.requestFullscreen)$('worldFull').hidden=true;
+    [...$('worldModes').children].forEach((b,m)=>b.onclick=()=>{chooseMode(m);metric('pack_preview',{asset_category:'game',asset_index:m},'game_mode_'+m)});
+    $('worldCamera').onclick=async()=>{
+        if(lens.srcObject){closeLens();return}
+        if(mode!==3)chooseMode(2);
+        const req=++worldTicket;
+        try{
+            const stream=await navigator.mediaDevices.getUserMedia({video:true,audio:false});
+            if(req!==worldTicket||!isWorld()){stream.getTracks().forEach(t=>t.stop());return}
+            lens.srcObject=stream;lens.hidden=false;$('worldCamera').textContent='Stop camera';
+        }catch{if(req===worldTicket)$('worldNote').textContent='Camera unavailable. Allow access or close other camera apps.'}
+    };
+    window.addEventListener('pagehide',stopWorld);
+    document.addEventListener('visibilitychange',()=>{if(isWorld()){if(document.hidden)closeLens();syncWorld()}});
+    function showWorld(scroll){
+        ++generation;cancelAnimationFrame(frameLoop);video.pause();releaseCamera();++previewVersion;resetMedia();
+        const [key,title,genre,looks]=game();
+        const shelf=$('worldShelf');
+        const offset=cards[selected].getBoundingClientRect().left-shelf.getBoundingClientRect().left;
+        shelf.scrollLeft+=offset-(shelf.clientWidth-cards[selected].offsetWidth)/2;
+        $('group').textContent=genre+' · Game collection';
+        $('name').textContent=title;
+        $('desc').textContent='All three looks included. Use them as local HTML Browser Sources in OBS Studio.';
+        $('worldLooks').replaceChildren(...looks.map((name,i)=>{
+            const b=document.createElement('button');b.textContent=name;
+            b.onclick=()=>{chooseLook(i);updateAddress();metric('frame_preview',{asset_index:i},'look_'+i)};return b
+        }));
+        chooseLook(variant);
+        $('cta').replaceChildren();
+        const link=document.createElement('a');
+        link.textContent='Get '+title+' · $2.99 USD';link.dataset.offer='single';
+        link.href='https://checkout.dodopayments.com/buy/'+products[key]+'?quantity=1&singlePage=true';
+        link.onclick=e=>singleCheckout(e,link,key,title);
+        $('cta').append(link);bundle(3);
+        $('cta').querySelector('a[href="#quickSetup"]').href='#worldGuide';
+        $('status').textContent='SaveTimeTools · One ZIP per pack. Final taxes and currency at checkout.';
+        cards.forEach((c,i)=>c.setAttribute('aria-pressed',selected===i));
+        $('freeTry').setAttribute('aria-pressed','false');
+        store?.offers();if(scroll)$('worldShelf').scrollIntoView({block:'start'});
+    }
+    function checkoutHeaders(){
+        const headers={'Content-Type':'application/json'};
+        if(window.obsAnalyticsAllowed===true&&!navigator.globalPrivacyControl&&navigator.doNotTrack!=='1'){
+            headers['X-Pack-Entry']=entry;
+            const host=document.referrer?new URL(document.referrer).hostname:'';
+            headers['X-Pack-Channel']=!host?'unknown':host===location.hostname?'internal':/(^|\.)(google\.[a-z.]+|bing\.com|duckduckgo\.com|search\.yahoo\.com)$/.test(host)?'search':'external';
+            if(isWorld())headers['X-Pack-Look']=String(variant)
+        }
+        return headers;
+    }
+    async function singleCheckout(e,link,key,name){
+        saveBeforeCheckout();
+        metric('begin_checkout',{frame_offer:'single',currency:'USD',value:2.99,items:[{item_id:key,item_name:name,price:2.99,quantity:1}]},'checkout_single');
+        if(!window.obsAnalyticsAllowed||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+        e.preventDefault();if(link.ariaBusy==='true')return;
+        link.ariaBusy='true';const original=link.textContent;link.textContent='Opening checkout…';
+        let destination=link.href;
+        try{
+            const r=await fetch('/api/obs-trio',{method:'POST',headers:checkoutHeaders(),body:JSON.stringify([key]),signal:AbortSignal.timeout(12000)});
+            if(r.ok){const target=new URL((await r.json()).url);if(target.origin==='https://checkout.dodopayments.com')destination=target.href}
+        }catch{/* The verified fixed-price link remains usable. */}
+        link.textContent=original;link.ariaBusy='false';if(link.isConnected)location.assign(destination);
+    }
     function show(scroll){
+        stopWorld();
+        $('studio').classList.toggle('isWorld',isWorld());
+        $('worldPreview').hidden=$('worldGuide').hidden=!isWorld();
+        if(isWorld()){showWorld(scroll);return}
         const free = selected<0, group = Math.floor(selected/3);
         const family = families[group], name = free?'Orbit':cards[selected].textContent.trim();
         if(!settingsColor&&!free)$('brandColor').value=palette[selected];
@@ -627,11 +839,7 @@
             link.textContent='Get '+name+' · $2.99 USD';
             link.href='https://checkout.dodopayments.com/buy/'+products[design()]+'?quantity=1&singlePage=true';
             link.dataset.offer='single';
-            link.onclick=()=>{
-                saveBeforeCheckout();
-                metric('begin_checkout',{frame_offer:'single',currency:'USD',value:2.99,
-                    items:[{item_id:design(),item_name:name,price:2.99,quantity:1}]},'checkout_single');
-            };
+            link.onclick=e=>singleCheckout(e,link,design(),name);
             const deal=document.createElement('p');
             deal.className='deal';
             deal.innerHTML='Single pack <s>$4.99</s> <strong>$2.99</strong> · Save $2';
@@ -652,13 +860,20 @@
         if(!outline)url.searchParams.delete('mask');
         if(custom)url.searchParams.set('packs',custom.map(i=>designs[i]).join(','));
         url.searchParams.set('design',design());url.searchParams.set('shape',shape.value);url.hash='';
+        if(isWorld()){
+            url.searchParams.delete('shape');url.searchParams.delete('view');url.searchParams.delete('scene');
+            url.searchParams.set('look',variant);
+            if(location.protocol!=='file:')history.replaceState(null,'',url);
+            return;
+        }
+        url.searchParams.delete('look');
         if(section==='Scenes')url.searchParams.set('scene',['starting','brb','ending','offline'][item]);
         else url.searchParams.delete('scene');
         if(section==='Webcam')url.searchParams.delete('view');
         else url.searchParams.set('view',section.toLowerCase());
         if(location.protocol !== 'file:') history.replaceState(null,'',url);
     }
-    cards.forEach((card,i)=>card.onclick=()=>{selected=i;show(true);updateAddress();metric('frame_preview',{},'design')});
+    cards.forEach((card,i)=>card.onclick=()=>{selected=i;mode=0;variant=0;show(true);updateAddress();metric('frame_preview',{},'design')});
     // The gallery contains only small public samples. All paths come from the pack catalog.
     const groups = ['Full pack','Webcam','Scenes','Timer','Layouts','Alerts','Transitions','Backdrops','Chat','Panels','Banners','Accents','Masks','Editor'];
     const hints = {
@@ -920,7 +1135,7 @@
         else if(video.hidden)renderFrame();
         else {video.play().catch(()=>renderFrame());$('pause').textContent='Pause'}
     };
-    reduced.onchange=()=>{paused=reduced.matches;if(section==='Webcam')renderFrame();else if(paused){player.pause();$('playAsset').textContent='Play'}};
+    reduced.onchange=()=>{worldStopped=reduced.matches;if(isWorld()){syncWorld();return}paused=reduced.matches;if(section==='Webcam')renderFrame();else if(paused){player.pause();$('playAsset').textContent='Play'}};
     const cam = $('webcam'), live = $('live');
     let cameraRequest = 0, starting = false;
     function releaseCamera() {

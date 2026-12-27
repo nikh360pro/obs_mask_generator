@@ -2,7 +2,7 @@
 (() => {
     const tool=document.body.dataset.studio;
     const destinations={
-        mask:['rainy-cottage','webcam','See this mask in motion'],
+        mask:['obsidian-wave','webcam','See this mask in motion'],
         'overlay-generator':['liquid-chrome','webcam','Try a chrome frame with your name'],
         'countdown-timer':['peach-desktop','timer','Try a retro countdown'],
         'starting-screen':['rainy-cottage','scenes','Add your logo to Rainy Cottage'],
@@ -52,7 +52,7 @@
         const screen=tool==='starting-screen'?window.obsScreenSample:null;
         const scene=({starting:'starting-soon',brb:'be-right-back',ending:'stream-ending',offline:'offline'})[screen?.type]||'starting-soon';
         const pack=design.split('-').map(word=>word[0].toUpperCase()+word.slice(1)).join(' ');
-        const carry={design,logo:'',color:screen?.color|| (design==='liquid-chrome'?'#aeedff':'#ffbf72'),name:''};
+        const carry={design,logo:'',color:screen?.color|| (design==='obsidian-wave'?'#ff9969':design==='liquid-chrome'?'#aeedff':'#ffbf72'),name:''};
         let link=mask?document.querySelector('#frame-offer'):document.querySelector(zip?'#zipOffer':'.pack-preview-link');
         if(!link){
             link=document.createElement('a');
@@ -134,10 +134,10 @@
             await loadRenderer();
             if(disposed)return;
             const canvas=document.createElement('canvas'),atlas=new Image();
-            const id=design==='liquid-chrome'?6:0;
-            if(id){atlas.src=base+'sculpture-6.webp';await atlas.decode()}
+            const id=design==='obsidian-wave'?7:design==='liquid-chrome'?6:0;
+            if(id){atlas.src=base+'sculpture-'+id+'.webp';await atlas.decode()}
             if(disposed)return;
-            const cfg={name:'',strength:85,shape:q.get('shape')||'circle',color:id?'#aeedff':'#ffbf72'};
+            const cfg={name:'',strength:85,shape:q.get('shape')||'circle',color:carry.color};
             if(mask&&q.get('mask')==='saved')cfg.outline=JSON.parse(sessionStorage.getItem('obs-outline'));
             let f=createFrame(canvas,id,cfg,null,atlas);
             if(mask||tool==='overlay-generator'){

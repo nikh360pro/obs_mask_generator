@@ -120,7 +120,7 @@
     </script>
 
     <!-- Styles -->
-    <link rel="stylesheet" href="style.css?v=frames2">
+    <link rel="stylesheet" href="style.css?v=worlds27">
     <link rel="stylesheet" href="assets/css/common.css">
     <link rel="stylesheet" href="/assets/css/studio.css">
     <link rel="stylesheet" href="/assets/css/pack-link.css?v=offer3">
@@ -148,15 +148,20 @@
             <a href="#setup">OBS setup guide ↓</a>
         </header>
 
-        <a class="frames-shop" href="/webcam-frames/?from=homepage">
-            <span class="frames-art" aria-hidden="true">
-                <img src="/webcam-frames/preview/rainy-cottage/room.webp" alt="">
-                <img src="/webcam-frames/preview/peach-desktop/room.webp" alt="">
-                <img src="/webcam-frames/preview/liquid-chrome/room.webp" alt="">
-            </span>
-            <span><strong>Animate your webcam mask</strong><small>Try your name, logo and colors live · 6 free frames · <s>$4.99</s> $2.99 per pack · Any 3 for $4.99</small></span>
-            <b>Try my design →</b>
-        </a>
+        <section class="showcase" aria-label="Animated stream themes" aria-roledescription="carousel">
+  <a id="filmLink" href="/webcam-frames/?from=homepage&amp;design=night-tide" aria-label="Preview Night Tide">
+    <video id="featureFilm" muted playsinline loop preload="none" poster="/webcam-frames/worlds/night-tide-0.webp"></video>
+  </a>
+  <div class="filmBody">
+    <div class="filmMeta"><span>Animated OBS themes</span><div class="filmControls">
+      <button type="button" id="filmPrev" aria-label="Previous theme">‹</button>
+      <button type="button" id="filmPause" aria-label="Pause previews">Ⅱ</button>
+      <button type="button" id="filmNext" aria-label="Next theme">›</button></div></div>
+    <div class="filmTitle"><h2 id="filmName">Night Tide</h2><a id="filmOpen" href="/webcam-frames/?from=homepage&amp;design=night-tide">Explore themes <span>→</span></a></div>
+    <div id="filmStrip" aria-label="Choose a theme"></div>
+  </div>
+</section>
+<script src="/webcam-frames/showcase.js" defer></script>
 
         <!-- Quick Presets Bar -->
         <section class="presets-bar" aria-label="Free OBS webcam mask presets — circle, rounded corners, hexagon, and more">
@@ -618,7 +623,7 @@
 
     <script src="script.js?v=checkout1" defer></script>
     <script src="/components.js?v=consent3" defer></script>
-    <script src="/after-export.js?v=7f2ad4f6" defer></script>
+    <script src="/after-export.js?v=worlds27" defer></script>
 
 
     <!-- ── STREAM PACK WIZARD MODAL ── -->
