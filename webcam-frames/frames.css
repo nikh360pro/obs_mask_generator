@@ -321,3 +321,40 @@ body:has(#studio.isWorld) #quickSetup{display:none}
 #worldShelf img{height:auto}#worldPreview[hidden],#worldGuide[hidden],#worldCamBox[hidden],#worldFilm[hidden],#worldCam[hidden]{display:none!important}
 
 #compactFilm[hidden]{display:none!important}
+
+
+#motionLibrary,#collection,#worldPreview{scroll-margin:16px}
+#motionLibrary{margin:32px 0 24px}
+#motionLibrary h2,#motionLibrary h3{margin:0;letter-spacing:-.035em}
+#allLooks{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:15px}
+#allLooks h3{font-size:17px;margin-bottom:11px}
+#allLooks button{display:block;position:relative;width:100%;padding:0;overflow:hidden;background:#1c1c29;border:1px solid #393a47;border-radius:11px;text-align:left;margin-bottom:11px;font-size:14px;font-weight:600}
+#allLooks button>span:last-child{display:flex;align-items:center;justify-content:space-between;padding:7px 11px}
+#allLooks button>span:last-child:after{content:'▶';font-size:11px;color:#c8c5dd}
+#allLooks button:hover,#allLooks button[aria-pressed=true]{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.sampleCrop,.choice .sampleCrop{display:block;position:relative;overflow:hidden;width:100%;margin:0;aspect-ratio:16/9}
+.sampleCrop img,.sampleCrop video,.choice .sampleCrop img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
+.sampleCrop video[hidden]{display:none}
+#worldPreview #worldLooks button{padding:0 0 7px;display:block;overflow:hidden;min-width:0;font-size:14px;font-weight:600}
+#worldLooks img{display:block;width:100%;aspect-ratio:3;object-fit:cover;margin-bottom:6px}
+#worldShelf img{aspect-ratio:16/9}
+#worldShelf button{background:#1e1f2a}
+#worldStage:has([aria-busy="true"]):after{content:"";position:absolute;bottom:0;left:0;width:100%;height:3px;background:linear-gradient(90deg,transparent,var(--accent),transparent);background-size:50% 100%;background-repeat:no-repeat;animation:loadingClip 1s linear infinite}
+@keyframes loadingClip{from{background-position:-100%}to{background-position:200%}}
+.shopLinks{display:flex;flex-wrap:wrap;gap:8px 21px;margin:4px 0 16px}
+.shopLinks a{font-size:14px;text-decoration:underline;text-underline-offset:4px;color:#d6cbff}
+#worldGuide p{margin:8px 0}
+@media(max-width:950px){#allLooks{grid-template-columns:1fr;gap:10px}#allLooks section{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:8px}#allLooks h3{grid-column:1/-1}#allLooks button>span:last-child{padding:7px;font-size:13px}#worldShelf img{aspect-ratio:16/9}}
+@media(max-width:530px){#worldPreview #worldLooks button{font-size:12px}#worldLooks img{aspect-ratio:2}#allLooks button>span:last-child:after{display:none}#allLooks button>span:last-child{padding:6px 4px;text-align:center;display:block;font-size:12px}.shopLinks{gap:9px 15px}.shopLinks a{font-size:13px}.top .sample{margin:0}#worldShelf{gap:7px}#worldShelf button{min-width:111px}#worldShelf span{font-size:12px}}
+@media(prefers-reduced-motion:reduce){#worldStage:after{animation:none!important}}
+
+.shopLinks a:not(:nth-child(2)){display:inline}
+.sceneCell{display:block;aspect-ratio:16/9;background:#1a1d26 url(worlds/grid.webp) no-repeat;background-size:300% 500%}
+#worldLooks .sceneCell{width:100%;margin-bottom:5px}
+#worldPreview #worldLooks button{flex:1 1 0;position:relative}
+@media(min-width:950px){#worldLooks .sceneCell{width:100%;aspect-ratio:16/9;margin-bottom:0}#worldPreview #worldLooks button{padding:0;display:grid;grid-template-columns:41% 1fr;gap:4px;align-items:center}}
+#worldPreview{scroll-margin-top:8px}
+#worldGuide strong{color:var(--accent)}
+#worldShelf button:hover:not([aria-pressed=true]){border-color:#9998ab;box-shadow:none}
+#motionLibrary .collections-title{margin:0 0 14px}
+@media(max-width:560px){.shopLinks{gap:10px;justify-content:space-between}.shopLinks a{font-size:12px}#worldShelf span{font-size:11px}}

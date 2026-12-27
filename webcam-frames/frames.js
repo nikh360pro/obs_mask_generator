@@ -48,7 +48,7 @@
         ['starting-screen','countdown-timer','overlay-generator','obs-background-removal'].includes(referral)?referral:'other';
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     const video = $('motion'), opening = $('opening'), photo = $('photo'), shape = $('shape');
-    let selected = query.get('design') === 'orbit' ? -1 : Math.max(0,designs.indexOf(query.get('design')));
+    let selected = query.get('design') === 'orbit' ? -1 : (!query.size && !location.hash ? designs.indexOf('night-tide') : Math.max(0,designs.indexOf(query.get('design'))));
     let paused = reduced.matches, clean = false, blob = '', x = 0, y = 0, drag, generation = 0;
     if (Object.hasOwn(sizes,query.get('shape'))) shape.value = query.get('shape');
     const design = () => designs[selected] || 'orbit';
@@ -625,6 +625,10 @@ function drawRim(c,id,u,hue,round=false){
   c.strokeStyle=color;c.lineWidth=b;c.shadowColor=shadow?'#000d':'transparent';c.shadowOffsetY=shadow?6:0;c.shadowBlur=shadow;c.stroke(path)
  }
  rim(metal,19,21);rim('#0d0e17',14);rim(hue,3);
+ const wash=c.createLinearGradient(0,0,w,h);
+ const center=.5+.39*sin(t);
+ for(let [off,col] of [[0,'00'],[center-.09,'18'],[center,'ff'],[center+.09,'18'],[1,'00']])wash.addColorStop(off,hue+col);
+ c.save();c.shadowBlur=21;c.shadowColor=hue;c.strokeStyle=wash;c.lineWidth=11;c.stroke(path);c.restore();
  let length=round?2*PI*442:2*(W+H)-(8-2*PI)*[34,3,55,10,24][theme];
  c.save();c.shadowColor=hue;c.shadowBlur=14;c.lineCap='round';
  c.setLineDash([[125,length/2-125],[12,9,12,9,65,length/4-107],[2, length/64-2],[length*.14,length*.36],[27,8,4,length/10-39]][theme]);
@@ -639,6 +643,13 @@ function drawRim(c,id,u,hue,round=false){
  for(const s of [-1,1]){
   c.save();c.translate(480,270);if(s===-1)c.rotate(PI);
   const Y=round?-442:-232;
+  if(theme===0){
+   for(let k=-6;k<=6;k++){
+    c.save();if(round)c.rotate(k*.06);else c.translate(k*26,0);
+    c.globalAlpha=.48+.52*(.5+.5*sin(t*3-k));c.shadowColor=hue;c.shadowBlur=11;c.fillStyle=hue;
+    c.fillRect(-10,Y-7,20,14);c.fillStyle='#ffdfcc';c.fillRect(-9,Y-2,18,3);c.restore();
+   }
+  }
   if(theme===0)for(let j=0;j<3;j++){
    let p=115*sin(t+j*2),l=round?-Math.sqrt(442**2-p*p):Y;
    sparkle(p,l,11+8*cos(2*t+j),.4)
@@ -654,6 +665,8 @@ function drawRim(c,id,u,hue,round=false){
    c.fillStyle=hue;c.shadowBlur=10;c.shadowColor=hue;let l=39+22*cos(t*2);c.fillRect(-l,Y,l*2,4)
   }
   if(theme===4){
+   const orb=c.createRadialGradient(-5,Y-6,0,0,Y,16);orb.addColorStop(0,'#ffffff');orb.addColorStop(.4,hue);orb.addColorStop(1,'#130f2a');c.fillStyle=orb;
+   c.beginPath();c.arc(0,Y,16,0,A);c.fill();
    c.save();c.translate(0,Y);c.rotate(.16*sin(t));c.beginPath();c.ellipse(0,0,74,12,0,0,A);c.lineWidth=2;c.strokeStyle=hue;c.stroke();
    sparkle(74*cos(t*2),12*sin(t*2),13);c.restore()
   }
@@ -661,7 +674,7 @@ function drawRim(c,id,u,hue,round=false){
  }
  c.restore()
 }
-    const worldData=[["night-tide","Night Tide","Neon waterfront",["Afterglow","Blue hour","Heatwave"],["ff699b","54ffdd","ff963e"]],["breach","Breach","Tactical arena",["Redline","Ice lock","Phase shift"],["ff5149","60f7ff","f580ff"]],["sky-rush","Sky Rush","Floating islands",["Starfall","Updraft","Sun burst"],["efaeff","69fff7","ffce58"]],["black-alloy","Black Alloy","Stealth metal",["Foundry","Mercury","Furnace"],["ffba60","90efff","ff5751"]],["escape-velocity","Escape Velocity","Orbital frontier",["Ion belt","Solar wind","Aurora"],["7acaff","ff8860","7fffd9"]]];
+    const worldData=[["night-tide","Night Tide","Neon highway",["Afterglow","Blue hour","Heatwave"],["ff699b","54ffdd","ff963e"]],["breach","Breach","Tactical vault",["Redline","Ice lock","Phase shift"],["ff5149","60f7ff","f580ff"]],["sky-rush","Sky Rush","Island flight",["Starfall","Updraft","Sun burst"],["efaeff","69fff7","ffce58"]],["black-alloy","Black Alloy","Industrial reactor",["Foundry","Mercury","Furnace"],["ffba60","90efff","ff5751"]],["escape-velocity","Escape Velocity","Orbital flyby",["Ion belt","Solar wind","Aurora"],["7acaff","ff8860","7fffd9"]]];
     const worldsStart=cards.length-worldData.length;
     const compactFilm=$('compactFilm');
     let compact=false;
@@ -670,7 +683,7 @@ function drawRim(c,id,u,hue,round=false){
         compactFilm.hidden=!active;
         film.hidden=active||mode===2||mode===3;
         if(active){
-            const src='worlds/'+design()+'-'+variant+'.motion.webp';
+            const src='worlds/'+design()+'-'+variant+'.motion.webp?v=cinema28';
             if(compactFilm.getAttribute('src')!==src)compactFilm.src=src;
         }else compactFilm.removeAttribute('src');
     }
@@ -678,14 +691,74 @@ function drawRim(c,id,u,hue,round=false){
     let mode=0,frameId,worldStopped=reduced.matches,worldTicket=0,epoch=0,held=0;
     const film=$('worldFilm'),lens=$('worldCam'),stage=$('worldStage'),rim=$('worldRim');
     const isWorld=()=>selected>=worldsStart;
+    const gallery=$('allLooks');
+    const preview=document.createElement('video');
+    preview.muted=true;preview.loop=true;preview.playsInline=true;preview.setAttribute('aria-hidden','true');
+    let hoverTimer;
+    function stopHover(){
+        clearTimeout(hoverTimer);
+        if(preview.parentElement){loopPlayer.clear(preview);preview.remove()}
+    }
+    function hover(button,url){
+        const enter=()=>{
+            stopHover();
+            if(reduced.matches||navigator.connection?.saveData)return;
+            hoverTimer=setTimeout(async()=>{
+                const slot=button.querySelector('.sampleCrop');
+                slot.append(preview);preview.hidden=true;
+                try{await loopPlayer.play(preview,url);if(preview.parentElement===slot)preview.hidden=false}
+                catch{if(preview.parentElement===slot)stopHover()}
+            },175);
+        };
+        button.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')enter()});
+        button.addEventListener('pointerleave',stopHover);
+        button.addEventListener('focus',()=>{if(button.matches(':focus-visible'))enter()});
+        button.addEventListener('blur',stopHover);
+        button.addEventListener('click',stopHover);
+    }
+    worldData.forEach(([key,title,genre,looks],i)=>{
+        const col=document.createElement('section'),h=document.createElement('h3');
+        h.textContent=title;col.append(h);
+        looks.forEach((label,n)=>{
+            const b=document.createElement('button');
+            const path='worlds/'+key+'-'+n;
+            b.innerHTML='<span class="sampleCrop sceneCell"></span><span>'+label+'</span>';
+            b.firstChild.style.backgroundPosition=(n*50)+'% '+(i*25)+'%';
+            b.setAttribute('aria-label','Preview '+title+' · '+label);
+            b.dataset.pack=key;b.dataset.look=n;
+            b.onclick=()=>{
+                selected=worldsStart+i;mode=0;variant=n;show(false);updateAddress();
+                $('worldPreview').scrollIntoView({block:'start'});
+                $('worldLooks').children[n].focus({preventScroll:true});
+                metric('frame_preview',{asset_index:n},'gallery_'+n);
+            };
+            hover(b,loopPlayer.clip(path));col.append(b);
+        });
+        gallery.append(col);
+    });
+    cards.slice(0,worldsStart).forEach(b=>{
+        const img=b.querySelector('img'),slot=document.createElement('span');
+        slot.className='sampleCrop';img.replaceWith(slot);slot.append(img);
+        hover(b,'reels/'+b.dataset.design+'.mp4');
+    });
+    document.addEventListener('visibilitychange',()=>{if(document.hidden)stopHover()});
+
     const game=()=>worldData[selected-worldsStart];
+    const stories28=[
+        'Chase the sunset in a neon coupe, past palm trees and skyline lights.',
+        'A scanning beam travels across a turning blade in a tactical vault.',
+        'Drift through floating islands, waterfalls and clouds in a striped balloon.',
+        'Layered metal blades turn around a glowing industrial reactor.',
+        'A fighter squadron crosses the rings of a rotating gas giant.'
+    ];
+    let loopSource='',selection=0;
     const closeLens=()=>{
         ++worldTicket;
         lens.srcObject?.getTracks().forEach(t=>t.stop());lens.srcObject=null;lens.hidden=true;
         $('worldCamera').textContent='Try my webcam';
     };
     function stopWorld(){
-        closeLens();film.pause();cancelAnimationFrame(frameId);compact=false;compactFilm.hidden=true;compactFilm.removeAttribute("src");
+        ++selection;closeLens();loopPlayer.clear(film);cancelAnimationFrame(frameId);compact=false;compactFilm.hidden=true;compactFilm.removeAttribute("src");
     }
     function paintWorld(){
         cancelAnimationFrame(frameId);
@@ -716,9 +789,12 @@ function drawRim(c,id,u,hue,round=false){
         settleFilm();
         const camMode=mode===2||mode===3;
         $('worldPlay').textContent=worldStopped?'Play':'Pause';
-        if(worldStopped||document.hidden||camMode||compact)film.pause();
-        else film.play().catch(e=>{
-            if(e.name==='AbortError'||!isWorld()||film.error||compact||mode===2||mode===3)return;
+        const revision=++selection;
+        if(worldStopped||document.hidden||camMode||compact)loopPlayer.pause(film);
+        else loopPlayer.play(film,loopSource).catch(e=>{
+            if(revision!==selection)return;
+            if(e.name!=='NotAllowedError'){compact=true;settleFilm();return}
+            if(!isWorld()||compact||mode===2||mode===3)return;
             $('worldNote').textContent='Still preview · Press Play to retry';
             worldStopped=true;$('worldPlay').textContent='Play';
         });
@@ -741,14 +817,17 @@ function drawRim(c,id,u,hue,round=false){
         compact=false;variant=n;const src='worlds/'+design()+'-'+n;
         document.documentElement.style.setProperty('--accent','#'+game()[4][n]);
         [...$('worldLooks').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===n));
-        film.poster=src+'.webp';film.src=src+'.mp4';
+        film.poster=src+'.webp?v=cinema28';
+        loopSource=loopPlayer.clip(src);
+        if(film.dataset.look!==src){loopPlayer.clear(film);film.dataset.look=src}
+        for(const b of gallery.querySelectorAll('button'))b.setAttribute('aria-pressed',b.dataset.pack===design()&&Number(b.dataset.look)===n);
         chooseMode(mode);
     }
     $('worldInput').oninput=()=>{$('worldLabel').textContent=$('worldInput').value};
     $('worldPlay').onclick=()=>{
         if(!worldStopped)held=(performance.now()-epoch)/1000;
         else epoch=performance.now()-held*1000;
-        worldStopped=!worldStopped;if(film.error&&compact&&!worldStopped){compact=false;film.load()}syncWorld()
+        worldStopped=!worldStopped;if(compact&&!worldStopped){compact=false;loopPlayer.clear(film)}syncWorld()
     };
     $('worldFull').onclick=()=>stage.requestFullscreen?.().catch(()=>{$('worldNote').textContent='Fullscreen unavailable here.'});
     if(!stage.requestFullscreen)$('worldFull').hidden=true;
@@ -773,9 +852,13 @@ function drawRim(c,id,u,hue,round=false){
         shelf.scrollLeft+=offset-(shelf.clientWidth-cards[selected].offsetWidth)/2;
         $('group').textContent=genre+' · Game collection';
         $('name').textContent=title;
-        $('desc').textContent='All three looks included. Use them as local HTML Browser Sources in OBS Studio.';
+        $('desc').textContent=stories28[selected-worldsStart];
         $('worldLooks').replaceChildren(...looks.map((name,i)=>{
             const b=document.createElement('button');b.textContent=name;
+            const tile=document.createElement('span');
+            tile.className='sceneCell';
+            tile.style.backgroundPosition=(i*50)+'% '+((selected-worldsStart)*25)+'%';b.prepend(tile);
+            b.onpointerenter=e=>{if(e.pointerType==='mouse')loopPlayer.warm(loopPlayer.clip('worlds/'+key+'-'+i))};
             b.onclick=()=>{chooseLook(i);updateAddress();metric('frame_preview',{asset_index:i},'look_'+i)};return b
         }));
         chooseLook(variant);
@@ -819,6 +902,7 @@ function drawRim(c,id,u,hue,round=false){
         $('studio').classList.toggle('isWorld',isWorld());
         $('worldPreview').hidden=$('worldGuide').hidden=!isWorld();
         if(isWorld()){showWorld(scroll);return}
+        for(const b of gallery.querySelectorAll('button'))b.setAttribute('aria-pressed','false');
         const free = selected<0, group = Math.floor(selected/3);
         const family = families[group], name = free?'Orbit':cards[selected].textContent.trim();
         if(!settingsColor&&!free)$('brandColor').value=palette[selected];

@@ -12,11 +12,12 @@
 <meta property="og:description" content="Try the frame on your photo, then take the free Orbit set into OBS.">
 <meta property="og:image" content="https://obsmaskgenerator.com/webcam-frames/preview/rainy-cottage/scene.webp">
 <meta property="og:url" content="https://obsmaskgenerator.com/webcam-frames/">
-<link rel="stylesheet" href="./frames.css?v=worlds27">
+<link rel="stylesheet" href="./frames.css?v=cinema28">
 <script src="/components.js?v=consent3" defer></script>
 <script src="./signature.js?v=1" defer></script>
 <script src="./pack-export.js?v=1" defer></script>
-<script src="./frames.js?v=worlds27" defer></script>
+<script defer src="/webcam-frames/loop-player.js"></script>
+<script src="./frames.js?v=cinema28" defer></script>
 <style>
 #packNav s,.top s,#purchase s{opacity:.78}
 #categoryList button:first-child{border-color:var(--accent);font-weight:700}
@@ -24,17 +25,17 @@
 #cta .deal{margin:0;text-align:center;font-size:14px;color:#e0d6ff}
 </style></head>
 <body>
-<header><a href="/" class="brand"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="#ae94ff"/><circle cx="16" cy="16" r="9" fill="#15131f"/><path fill="#fff" d="M16 7a9 9 0 0 0 0 18z"/></svg>OBS Mask Generator</a><nav><a href="/">Free masks</a><a href="#collection">All designs</a><a href="#setup">OBS setup</a></nav></header>
+<header><a href="/" class="brand"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="#ae94ff"/><circle cx="16" cy="16" r="9" fill="#15131f"/><path fill="#fff" d="M16 7a9 9 0 0 0 0 18z"/></svg>OBS Mask Generator</a><nav><a href="/">Free masks</a><a href="#motionLibrary">All designs</a><a href="#setup">OBS setup</a></nav></header>
 <main>
 <div class="top"><div><h1>OBS stream packs &amp; webcam frames</h1><p>Preview the animations with your name or webcam. One pack <strong>$2.99</strong> · Pick any three for <strong>$4.99</strong>.</p></div>
-<a class="sample" href="#orbit"><svg width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Get 6 free frames</a></div>
-<div class="worldHead"><strong>Game themes · 3 looks each</strong><a href="#collection">9 studio packs ↓</a></div>
-<div id="worldShelf" role="group" aria-label="Game packs"><button type="button" data-design="night-tide"><img src="worlds/night-tide-tile.webp" width="240" height="136" alt=""><span>Night Tide</span></button><button type="button" data-design="breach"><img src="worlds/breach-tile.webp" width="240" height="136" alt=""><span>Breach</span></button><button type="button" data-design="sky-rush"><img src="worlds/sky-rush-tile.webp" width="240" height="136" alt=""><span>Sky Rush</span></button><button type="button" data-design="black-alloy"><img src="worlds/black-alloy-tile.webp" width="240" height="136" alt=""><span>Black Alloy</span></button><button type="button" data-design="escape-velocity"><img src="worlds/escape-velocity-tile.webp" width="240" height="136" alt=""><span>Escape Velocity</span></button></div>
+<a class="sample" href="orbit-obs-frames.zip" download data-free><svg width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Free ZIP · 6 Orbit frames</a></div>
+<nav class="shopLinks" aria-label="Browse packs"><a href="#motionLibrary">All 15 game looks ↓</a><a href="#collection">9 studio packs ↓</a><a href="#orbit">See the free set ↓</a></nav>
+<div id="worldShelf" role="group" aria-label="Game packs"><button type="button" data-design="night-tide"><img src="worlds/night-tide-tile.webp?v=cinema28" width="368" height="207" alt=""><span>Night Tide</span></button><button type="button" data-design="breach"><img src="worlds/breach-tile.webp?v=cinema28" width="368" height="207" alt=""><span>Breach</span></button><button type="button" data-design="sky-rush"><img src="worlds/sky-rush-tile.webp?v=cinema28" width="368" height="207" alt=""><span>Sky Rush</span></button><button type="button" data-design="black-alloy"><img src="worlds/black-alloy-tile.webp?v=cinema28" width="368" height="207" alt=""><span>Black Alloy</span></button><button type="button" data-design="escape-velocity"><img src="worlds/escape-velocity-tile.webp?v=cinema28" width="368" height="207" alt=""><span>Escape Velocity</span></button></div>
 <div class="grid" id="studio">
 <section id="worldPreview" aria-label="Game pack studio" hidden>
  <div id="worldLooks" role="group" aria-label="Choose an included look"></div>
  <div id="worldStage">
-  <video id="worldFilm" muted playsinline loop disablepictureinpicture controlslist="nodownload"></video>
+  <video id="worldFilm" preload="none" muted playsinline loop disablepictureinpicture controlslist="nodownload"></video>
   <img id="compactFilm" alt="Compact animation" hidden><div id="worldCamBox" hidden><video id="worldCam" autoplay playsinline muted hidden></video><canvas id="worldRim"></canvas></div>
   <div id="worldWords"><span id="worldLabel"></span><span id="worldTime"></span></div>
  </div>
@@ -114,7 +115,7 @@
 <div id="group" class="eyebrow">Cozy Cottage</div>
 <h2 id="name" aria-live="polite">Rainy Cottage</h2>
 <p id="desc">A sleeping cat, amber lamplight and rain on the window.</p>
-<div id="worldGuide" hidden><strong>3 looks · 18 browser sources</strong><p>Each look includes a scene with 4K artwork, a countdown, two transparent webcam borders, a map cover and a vertical scene.</p><p>Extract the ZIP. Open Start here.html to add titles and timers, then choose Browser → Local file in OBS. Optional Lua scene setup included.</p><small>Local HTML effects. No video files, alerts or game artwork. <a href="/contact.html">Setup help</a></small></div>
+<div id="worldGuide" hidden><strong>All 3 looks · One ZIP</strong><p>Three seamless 4K videos, matching stills and 18 OBS browser sources, including timers, vertical scenes, webcam borders and map covers.</p><p>For 4K, add the MP4 as a Media Source and enable Loop. To edit a 1080p browser scene, open Start here.html.</p><small>Silent loops · Optional scene installer · <a href="/contact.html">Setup help</a></small></div>
 <div id="proof">
 <button id="seePack" aria-haspopup="dialog"><span class="reelThumb"><img id="reelStill" width="128" height="72" alt=""><span aria-hidden="true">▶</span></span><span>See the transformation<small>Frame to full stream · 12 sec</small></span></button>
 <div class="readyLine">Animated frame, 4K screens, alerts &amp; transitions</div>
@@ -155,6 +156,7 @@
 <button id="watchDemo" aria-haspopup="dialog"><span aria-hidden="true">▶</span> Watch the 15-second custom setup guide</button>
 </aside></div>
 <noscript><p>Enable JavaScript to switch frame styles. The free Orbit ZIP and installation steps work without JavaScript.</p></noscript>
+<section id="motionLibrary"><div class="collections-title"><h2>Game collection</h2><small>Choose a look for a full preview</small></div><div id="allLooks"></div></section>
 <section id="collection"><div class="collections-title"><h2>Studio packs</h2><small>Any 3 designs · $4.99 USD</small></div>
 <div class="shelf">
 <div class="family"><h3>Cozy Cottage</h3><div class="choices"><button class="choice" data-design="rainy-cottage" aria-pressed="true"><img src="preview/rainy-cottage/room.webp" alt="" loading="lazy" width="320" height="180"><span>Rainy Cottage</span></button><button class="choice" data-design="bloom-room" aria-pressed="false"><img src="preview/bloom-room/room.webp" alt="" loading="lazy" width="320" height="180"><span>Bloom Room</span></button><button class="choice" data-design="moonlit-library" aria-pressed="false"><img src="preview/moonlit-library/room.webp" alt="" loading="lazy" width="320" height="180"><span>Moonlit Library</span></button></div></div>
@@ -189,7 +191,7 @@
 <details><summary>Will it fit my mask?</summary><p>Game packs use round and widescreen borders. For custom outlines, choose a studio pack. After downloading a mask, use the animation link on the generator. Signature can follow standard, unrotated hard-edged outlines up to a 3:1 aspect ratio. Soft edges, inverted masks, rotated masks and extreme proportions use a standard shape instead. Always use the matching mask exported with your Signature frame. Decor, Clean and Orbit use the six standard shapes.</p></details>
 <details><summary>What comes in a studio pack?</summary><p>Each design includes 12 animated frames, six masks, 4K Starting Soon, BRB, Ending and Offline scenes, three backdrops, five layouts, two stingers, eight alert animations, panels and an offline editor with a countdown. The clips are silent. Chat and alert events require your own service.</p></details>
 <details><summary>How do I pay and get my files?</summary><p>Dodo Payments handles checkout for SaveTimeTools. Prices here are in USD. Checkout shows the final amount, including any local taxes or currency conversion. Pay once, then check your email for download links. Each design comes in one complete ZIP. Choose any three for $4.99, including different styles. Extract each pack and open Start here.html to browse the assets and edit the timer and artwork offline. Keep the original ZIP for custom Signature exports on this page. <a href="/contact.html">Get help with an order</a>.</p></details>
-<details><summary>What resolution do I need?</summary><p>Game packs use 4K artwork in scalable HTML scenes. Studio packs include 3840 × 2160 scenes. Frames fit their camera openings and can be scaled down. For lighter setups use the still PNG instead of the WebM.</p></details>
+<details><summary>What resolution do I need?</summary><p>Game packs include 3840 × 2160 MP4 loops and 1080p browser scenes. Studio packs include 3840 × 2160 scenes. Frames fit their camera openings and can be scaled down. For lighter setups use the still PNG instead of the WebM.</p></details>
 <details><summary>Can I use them on monetized streams?</summary><p>Yes. Each license covers one creator’s channels, videos and clips. You can customize the artwork for your stream. Reselling or redistributing the files is excluded.</p></details>
 </div></section>
 <section id="feedback" class="feedbackBox" aria-labelledby="feedbackTitle">
