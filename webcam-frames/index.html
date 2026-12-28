@@ -3,34 +3,41 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Animated Webcam Frames &amp; 4K Stream Packs for OBS | Free Frames</title>
-<meta name="description" content="Try animated OBS webcam frames with your name, logo or camera. Download six free frames, get a complete 4K stream pack for $2.99 or choose any three for $4.99.">
+<title>Animated Webcam Frames &amp; Borders for OBS | Your Name &amp; Logo</title>
+<meta name="description" content="Preview animated webcam frames and borders for OBS with your own name, logo and camera. 14 matching 4K stream packs from $2.99, plus six free frames.">
+<meta name="robots" content="index, follow">
+<script>
+// Checkout returns here with order details in the URL. Keep only the result and clean the address first.
+(()=>{const u=new URL(location.href),s=u.searchParams.get('status'),id=u.searchParams.get('payment_id');
+if(!id&&!s)return;window.obsReturn={ok:s==='succeeded'&&/^pay_\w+$/.test(id||''),status:s};
+for(const k of ['payment_id','subscription_id','status','email','license_key'])u.searchParams.delete(k);history.replaceState(null,'',u)})();
+</script>
 <link rel="canonical" href="https://obsmaskgenerator.com/webcam-frames/">
 <link rel="icon" href="/favicon.svg">
 <meta name="theme-color" content="#101116">
 <meta property="og:title" content="Animated webcam frames for OBS">
-<meta property="og:description" content="Try the frame on your photo, then take the free Orbit set into OBS.">
+<meta property="og:description" content="Preview animated frames, borders and matching stream scenes with your own name and logo.">
 <meta property="og:image" content="https://obsmaskgenerator.com/webcam-frames/preview/rainy-cottage/scene.webp">
 <meta property="og:url" content="https://obsmaskgenerator.com/webcam-frames/">
-<link rel="stylesheet" href="./frames.css?v=cinema28">
+<link rel="stylesheet" href="./frames.css?v=shop30">
 <script src="/components.js?v=consent3" defer></script>
 <script src="./signature.js?v=1" defer></script>
 <script src="./pack-export.js?v=1" defer></script>
 <script defer src="/webcam-frames/loop-player.js"></script>
-<script src="./frames.js?v=cinema28" defer></script>
-<style>
-#packNav s,.top s,#purchase s{opacity:.78}
-#categoryList button:first-child{border-color:var(--accent);font-weight:700}
-#reelBackup[hidden],#reel[hidden]{display:none!important}
-#cta .deal{margin:0;text-align:center;font-size:14px;color:#e0d6ff}
-</style></head>
+<script src="./frames.js?v=shop30" defer></script>
+<link rel="stylesheet" href="./shop.css?v=shop30">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Animated webcam frames and stream packs for OBS","description":"Animated webcam frames, borders and matching 4K stream scenes for OBS Studio.","image":"https://obsmaskgenerator.com/webcam-frames/preview/rainy-cottage/scene.webp","brand":{"@type":"Brand","name":"OBS Mask Generator"},"offers":{"@type":"AggregateOffer","priceCurrency":"USD","lowPrice":"2.99","highPrice":"4.99","offerCount":"14","availability":"https://schema.org/InStock","url":"https://obsmaskgenerator.com/webcam-frames/"}}</script>
+</head>
 <body>
-<header><a href="/" class="brand"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="#ae94ff"/><circle cx="16" cy="16" r="9" fill="#15131f"/><path fill="#fff" d="M16 7a9 9 0 0 0 0 18z"/></svg>OBS Mask Generator</a><nav><a href="/">Free masks</a><a href="#motionLibrary">All designs</a><a href="#setup">OBS setup</a></nav></header>
+<header><a href="/" class="brand"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="#ae94ff"/><circle cx="16" cy="16" r="9" fill="#15131f"/><path fill="#fff" d="M16 7a9 9 0 0 0 0 18z"/></svg>OBS Mask Generator</a><nav aria-label="Store"><a href="/">Mask generator</a><a href="#compare">What’s included</a><a href="#setup">OBS setup</a></nav></header>
 <main>
-<div class="top"><div><h1>OBS stream packs &amp; webcam frames</h1><p>Preview the animations with your name or webcam. One pack <strong>$2.99</strong> · Pick any three for <strong>$4.99</strong>.</p></div>
-<a class="sample" href="orbit-obs-frames.zip" download data-free><svg width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Free ZIP · 6 Orbit frames</a></div>
-<nav class="shopLinks" aria-label="Browse packs"><a href="#motionLibrary">All 15 game looks ↓</a><a href="#collection">9 studio packs ↓</a><a href="#orbit">See the free set ↓</a></nav>
+<section id="thanks" role="status" hidden><strong id="thanksTitle"></strong><span id="thanksNote"></span><button type="button" id="thanksGo" hidden>Export my frame ↓</button></section>
+<div class="top"><div><h1>Animated webcam frames &amp; stream packs</h1><p>Pick a design and preview it with your own name, logo or camera. Any three packs for <strong>$4.99</strong>.</p></div>
+<a class="ghost" href="#orbit">Try 6 frames free</a></div>
+<section id="collection" aria-label="Choose a design">
 <div id="worldShelf" role="group" aria-label="Game packs"><button type="button" data-design="night-tide"><img src="worlds/night-tide-tile.webp?v=cinema28" width="368" height="207" alt=""><span>Night Tide</span></button><button type="button" data-design="breach"><img src="worlds/breach-tile.webp?v=cinema28" width="368" height="207" alt=""><span>Breach</span></button><button type="button" data-design="sky-rush"><img src="worlds/sky-rush-tile.webp?v=cinema28" width="368" height="207" alt=""><span>Sky Rush</span></button><button type="button" data-design="black-alloy"><img src="worlds/black-alloy-tile.webp?v=cinema28" width="368" height="207" alt=""><span>Black Alloy</span></button><button type="button" data-design="escape-velocity"><img src="worlds/escape-velocity-tile.webp?v=cinema28" width="368" height="207" alt=""><span>Escape Velocity</span></button></div>
+<div id="studioShelf" role="group" aria-label="Studio packs"><button class="choice" data-design="rainy-cottage" aria-pressed="true"><img src="preview/rainy-cottage/room.webp" alt="" loading="lazy" width="320" height="180"><span>Rainy Cottage</span></button><button class="choice" data-design="bloom-room" aria-pressed="false"><img src="preview/bloom-room/room.webp" alt="" loading="lazy" width="320" height="180"><span>Bloom Room</span></button><button class="choice" data-design="moonlit-library" aria-pressed="false"><img src="preview/moonlit-library/room.webp" alt="" loading="lazy" width="320" height="180"><span>Moonlit Library</span></button><button class="choice" data-design="peach-desktop" aria-pressed="false"><img src="preview/peach-desktop/room.webp" alt="" loading="lazy" width="320" height="180"><span>Peach Desktop</span></button><button class="choice" data-design="neon-arcade" aria-pressed="false"><img src="preview/neon-arcade/room.webp" alt="" loading="lazy" width="320" height="180"><span>Neon Arcade</span></button><button class="choice" data-design="pocket-stereo" aria-pressed="false"><img src="preview/pocket-stereo/room.webp" alt="" loading="lazy" width="320" height="180"><span>Pocket Stereo</span></button><button class="choice" data-design="liquid-chrome" aria-pressed="false"><img src="preview/liquid-chrome/room.webp" alt="" loading="lazy" width="320" height="180"><span>Liquid Chrome</span></button><button class="choice" data-design="obsidian-wave" aria-pressed="false"><img src="preview/obsidian-wave/room.webp" alt="" loading="lazy" width="320" height="180"><span>Obsidian Wave</span></button><button class="choice" data-design="prism-glass" aria-pressed="false"><img src="preview/prism-glass/room.webp" alt="" loading="lazy" width="320" height="180"><span>Prism Glass</span></button></div>
+</section>
 <div class="grid" id="studio">
 <section id="worldPreview" aria-label="Game pack studio" hidden>
  <div id="worldLooks" role="group" aria-label="Choose an included look"></div>
@@ -48,7 +55,7 @@
 </section>
 <section class="try" aria-label="Preview the selected stream pack">
 <div id="packNav">
-<div class="packHeading"><strong id="previewTitle"></strong><button id="brandShortcut">Add my name &amp; logo ↓</button><button id="mobileDemo" aria-haspopup="dialog">▶ Watch pack · 12 sec</button><a href="#purchase">$2.99 · Any 3 for $4.99 ↓</a></div>
+<div class="packHeading"><strong id="previewTitle"></strong><button id="brandShortcut">Add my name &amp; logo ↓</button><button id="mobileDemo" aria-haspopup="dialog">▶ Watch pack · 12 sec</button></div>
 <div id="categoryList" aria-label="Explore this pack" role="group"></div>
 </div>
 <div id="assetViewer" hidden>
@@ -101,7 +108,7 @@
 <button id="logoButton">Add logo</button><button id="clearLogo" hidden>Remove logo</button>
 <input hidden type="file" id="logoFile" accept="image/png,image/jpeg,image/webp">
 </div>
-<small id="brandMsg" role="status">Preview for free. Open your purchased ZIP below to export. Save my design keeps a settings backup.</small>
+<small id="brandMsg" role="status">Preview for free. Exports unlock after payment.</small>
 <details id="ownerPanel"><summary>I have a pack · Export my design</summary>
 <div class="ownerActions"><button id="openPack">Open pack ZIP</button><input type="file" id="ownerFile" accept=".zip" hidden>
 <button id="loadDraft">Restore saved design</button><input id="draftFile" type="file" accept=".json" hidden></div>
@@ -110,38 +117,30 @@
 </details>
 </section>
 <div id="assetRail"><h3 id="railTitle">Watch the included screens</h3><div id="assetList"></div></div>
+<div id="included"><h3>In this pack</h3><ul id="benefits"><li>Animated webcam frame with your name and logo</li><li>12 more animated borders in six shapes</li><li>Starting Soon, BRB, Ending and Offline in 4K</li><li>8 alerts, 2 transitions and 5 layouts</li><li>25 panels, 3 banners and 4 chat frames</li><li>Countdown timer and an offline editor</li></ul></div>
 </section>
 <aside id="purchase" aria-label="Design details">
 <div id="group" class="eyebrow">Cozy Cottage</div>
 <h2 id="name" aria-live="polite">Rainy Cottage</h2>
 <p id="desc">A sleeping cat, amber lamplight and rain on the window.</p>
-<div id="worldGuide" hidden><strong>All 3 looks · One ZIP</strong><p>Three seamless 4K videos, matching stills and 18 OBS browser sources, including timers, vertical scenes, webcam borders and map covers.</p><p>For 4K, add the MP4 as a Media Source and enable Loop. To edit a 1080p browser scene, open Start here.html.</p><small>Silent loops · Optional scene installer · <a href="/contact.html">Setup help</a></small></div>
-<div id="proof">
-<button id="seePack" aria-haspopup="dialog"><span class="reelThumb"><img id="reelStill" width="128" height="72" alt=""><span aria-hidden="true">▶</span></span><span>See the transformation<small>Frame to full stream · 12 sec</small></span></button>
-<div class="readyLine">Animated frame, 4K screens, alerts &amp; transitions</div>
-<details id="included" open><summary>Everything in this pack</summary><ul id="benefits"><li>Signature frame + scene branding via this page</li><li>12 more animated borders in six shapes</li><li>Matching PNG masks and still frames</li><li>4 animated 4K scenes and 3 backdrops</li><li>5 layouts, 8 alerts and 2 transitions</li><li>25 panels, 3 banners and 8 accents</li><li>4 chat frames, timer and offline editor</li></ul></details>
-</div>
-<label id="keepProject" hidden><input type="checkbox" id="keepDesign"> Download a backup of my custom design at checkout</label>
 <div id="cta"></div>
+<label id="keepProject" hidden><input type="checkbox" id="keepDesign"> Download a backup of my custom design at checkout</label>
 <dialog id="reelDialog" class="shopDialog" aria-labelledby="reelTitle">
 <form method="dialog"><h2 id="reelTitle">Preview</h2><button aria-label="Close preview">✕</button></form>
 <img id="reelBackup" alt="Animated pack preview" hidden style="width:100%"><video id="reel" controls playsinline muted preload="none" aria-label="A plain camera view gains a matching animated frame, then switches to Starting Soon, Be Right Back and Stream Ending"></video>
 <p id="reelNote" role="status">Decor frame on a sample background, then three scenes. Preview resolution.</p>
 <button id="reelBack">View pack &amp; price</button></dialog>
-<template id="bundle">
-<div class="buyNote">One payment · Email delivery via Dodo Payments<br>One creator · Monetized streams welcome</div>
-<div class="supportLinks"><a href="#quickSetup">OBS scene setup</a><a href="/terms.html#refunds">Refund requests</a></div>
-<div id="prices">
-<div class="price"><strong id="trio"></strong><span>Save $3.98</span></div>
-<button id="changeMix" type="button" aria-haspopup="dialog">Choose your 3 designs <span aria-hidden="true">↗</span></button>
-<div id="members"></div>
-</div>
-<button id="buyMix" type="button" data-offer="trio">Get these 3 packs · $4.99 USD</button>
+<template id="bundle"><div class="offer" id="trioOffer">
+<div class="offerHead"><strong id="trio"></strong><span class="save">Save $3.98</span><b>$4.99</b></div>
+<button id="buyMix" type="button" data-offer="trio">Get 3 packs · $4.99</button>
 <small role="status" id="mixError"></small>
+<div id="members"></div>
+<button id="changeMix" type="button" aria-haspopup="dialog">Change designs</button>
+</div>
 </template>
 <dialog id="mixDialog" class="shopDialog" aria-labelledby="mixTitle">
 <form method="dialog"><h2 id="mixTitle">Choose any 3 packs</h2><button aria-label="Close pack picker">✕</button></form>
-<p>Mix styles for $4.99 USD. Each includes the full pack and editor.</p>
+<p>Mix any styles for $4.99 USD. You get every file in all three packs.</p>
 <div id="mixChoices"></div>
 <div class="mixFoot"><span id="mixCount" aria-live="polite"></span><button id="clearMix">Clear</button></div>
 <button id="applyMix">Use these 3 packs</button>
@@ -151,18 +150,20 @@
 <video id="walkthrough" aria-label="Silent 15-second walkthrough with on-screen instructions" controls muted playsinline preload="none" poster="setup-poster.webp?v=2" src="setup-demo.mp4?v=2"></video>
 <ol><li>Choose <b>I have a pack</b> under the preview and open your purchased ZIP. The ZIP stays on your device.</li><li>Edit your Signature frame. Export Animated HTML and Matching mask PNG.</li><li>In OBS apply the PNG to your camera with Image Mask/Blend → Alpha Mask (Alpha Channel). Add a Browser Source above the camera, enable Local file and select the HTML. Use the dimensions shown when you export it.</li></ol>
 </dialog>
+<ul id="worldGuide" hidden><li>All 3 looks in one ZIP</li><li>Seamless 4K video loops and stills</li><li>Countdown timers and vertical scenes</li><li>Round and wide webcam borders</li></ul>
+<div id="proof">
+<button id="seePack" aria-haspopup="dialog"><span class="reelThumb"><img id="reelStill" width="128" height="72" alt=""><span aria-hidden="true">▶</span></span><span>See the transformation<small>Frame to full stream · 12 sec</small></span></button>
+</div>
+<ul id="trust"><li>One payment. No subscription</li><li>Download links by email after payment</li><li><a href="/terms.html#refunds">7-day refund</a></li><li>Monetized streams allowed</li></ul>
 <small id="status"></small>
 <p id="support"><a id="findOwner" href="#ownerPanel">Already bought this pack?</a> · <a href="/contact.html">Get help with an order or installation</a></p>
 <button id="watchDemo" aria-haspopup="dialog"><span aria-hidden="true">▶</span> Watch the 15-second custom setup guide</button>
 </aside></div>
 <noscript><p>Enable JavaScript to switch frame styles. The free Orbit ZIP and installation steps work without JavaScript.</p></noscript>
-<section id="motionLibrary"><div class="collections-title"><h2>Game collection</h2><small>Choose a look for a full preview</small></div><div id="allLooks"></div></section>
-<section id="collection"><div class="collections-title"><h2>Studio packs</h2><small>Any 3 designs · $4.99 USD</small></div>
-<div class="shelf">
-<div class="family"><h3>Cozy Cottage</h3><div class="choices"><button class="choice" data-design="rainy-cottage" aria-pressed="true"><img src="preview/rainy-cottage/room.webp" alt="" loading="lazy" width="320" height="180"><span>Rainy Cottage</span></button><button class="choice" data-design="bloom-room" aria-pressed="false"><img src="preview/bloom-room/room.webp" alt="" loading="lazy" width="320" height="180"><span>Bloom Room</span></button><button class="choice" data-design="moonlit-library" aria-pressed="false"><img src="preview/moonlit-library/room.webp" alt="" loading="lazy" width="320" height="180"><span>Moonlit Library</span></button></div></div>
-<div class="family"><h3>Retro Desktop</h3><div class="choices"><button class="choice" data-design="peach-desktop" aria-pressed="false"><img src="preview/peach-desktop/room.webp" alt="" loading="lazy" width="320" height="180"><span>Peach Desktop</span></button><button class="choice" data-design="neon-arcade" aria-pressed="false"><img src="preview/neon-arcade/room.webp" alt="" loading="lazy" width="320" height="180"><span>Neon Arcade</span></button><button class="choice" data-design="pocket-stereo" aria-pressed="false"><img src="preview/pocket-stereo/room.webp" alt="" loading="lazy" width="320" height="180"><span>Pocket Stereo</span></button></div></div>
-<div class="family"><h3>Dark Minimal</h3><div class="choices"><button class="choice" data-design="liquid-chrome" aria-pressed="false"><img src="preview/liquid-chrome/room.webp" alt="" loading="lazy" width="320" height="180"><span>Liquid Chrome</span></button><button class="choice" data-design="obsidian-wave" aria-pressed="false"><img src="preview/obsidian-wave/room.webp" alt="" loading="lazy" width="320" height="180"><span>Obsidian Wave</span></button><button class="choice" data-design="prism-glass" aria-pressed="false"><img src="preview/prism-glass/room.webp" alt="" loading="lazy" width="320" height="180"><span>Prism Glass</span></button></div></div>
-</div></section>
+<section id="compare"><h2>Two kinds of packs, same price</h2>
+<div class="compare"><div data-kind="studio"><h3>Studio packs</h3><p>A complete channel look. Best if you want a webcam frame with your name.</p><ul><li>Animated frames in six shapes, or your own mask outline</li><li>Four 4K scenes and three backdrops</li><li>8 alerts, 2 stingers, 5 layouts</li><li>Panels, banners, chat frames and timer</li></ul></div>
+<div data-kind="world"><h3>Game packs</h3><p>Cinematic 3D loops. Best for Starting Soon, BRB and countdown screens.</p><ul><li>Three color looks in every pack</li><li>4K video loops with matching stills</li><li>Countdown, vertical and map cover sources</li><li>Round and wide webcam borders</li></ul></div></div>
+<p class="note">Artwork is silent. Alerts and chat connect through your own alert service.</p></section>
 <section class="free" id="orbit">
 <div class="orbitDemo">
 <div class="orbitSample"><video id="orbitLoop" muted loop playsinline preload="none" poster="preview/orbit-circle.webp" aria-label="Orbit animated circle frame over a sample scene"></video></div>
@@ -187,7 +188,7 @@
 <li>In the camera’s <b>Filters</b>, add <b>Image Mask/Blend</b>. Choose <b>Alpha Mask (Alpha Channel)</b> and load the matching mask PNG.</li>
 <li>Add the WebM as a <b>Media Source</b> above the camera. Enable <b>Loop</b>. Center the camera in the opening, then group and scale both sources.</li></ol></div>
 <div><h2>Before you download</h2>
-<details><summary>How do I get my personalized animation?</summary><p>Game packs include their own offline editor in Start here.html. For studio packs, follow these steps. Open the original paid ZIP under “I have a pack” on this page. Customize your name, logo and colors. Export a transparent animated HTML frame and a matching mask, or add the separate name and logo overlay above a scene. The HTML works offline in OBS. Save my design is an optional settings backup. Restore it here to continue editing.</p></details>
+<details><summary>How do I get my personalized animation?</summary><p>Game packs include their own offline editor in Start here.html. For studio packs, return to this page after payment in the same browser and your exports are unlocked. On another device, open the original paid ZIP under “I have a pack”. Customize your name, logo and colors. Export a transparent animated HTML frame and a matching mask, or add the separate name and logo overlay above a scene. The HTML works offline in OBS. Save my design is an optional settings backup. Restore it here to continue editing.</p></details>
 <details><summary>Will it fit my mask?</summary><p>Game packs use round and widescreen borders. For custom outlines, choose a studio pack. After downloading a mask, use the animation link on the generator. Signature can follow standard, unrotated hard-edged outlines up to a 3:1 aspect ratio. Soft edges, inverted masks, rotated masks and extreme proportions use a standard shape instead. Always use the matching mask exported with your Signature frame. Decor, Clean and Orbit use the six standard shapes.</p></details>
 <details><summary>What comes in a studio pack?</summary><p>Each design includes 12 animated frames, six masks, 4K Starting Soon, BRB, Ending and Offline scenes, three backdrops, five layouts, two stingers, eight alert animations, panels and an offline editor with a countdown. The clips are silent. Chat and alert events require your own service.</p></details>
 <details><summary>How do I pay and get my files?</summary><p>Dodo Payments handles checkout for SaveTimeTools. Prices here are in USD. Checkout shows the final amount, including any local taxes or currency conversion. Pay once, then check your email for download links. Each design comes in one complete ZIP. Choose any three for $4.99, including different styles. Extract each pack and open Start here.html to browse the assets and edit the timer and artwork offline. Keep the original ZIP for custom Signature exports on this page. <a href="/contact.html">Get help with an order</a>.</p></details>
@@ -195,10 +196,11 @@
 <details><summary>Can I use them on monetized streams?</summary><p>Yes. Each license covers one creator’s channels, videos and clips. You can customize the artwork for your stream. Reselling or redistributing the files is excluded.</p></details>
 </div></section>
 <section id="feedback" class="feedbackBox" aria-labelledby="feedbackTitle">
-<h2 id="feedbackTitle">Still deciding?</h2>
-<p id="feedbackNote" role="status">What’s holding you back? Choose one for a quick tip.</p>
+<h2 id="feedbackTitle">Not sure yet?</h2>
+<p id="feedbackNote" role="status">Tell us what’s missing and get a quick answer.</p>
 <div id="reasons"><button data-reason="free">Only need free files</button><button data-reason="setup">Setup looks hard</button><button data-reason="style">Different style</button><button data-reason="price">Price</button><button data-reason="preview">Preview issue</button></div>
 <a id="nextTip" hidden></a></section>
 </main>
+<div id="mobileBuy" hidden><span><strong id="mobileName"></strong><small>$2.99 · Any 3 for $4.99</small></span><a href="#purchase">Get this pack</a></div>
 <footer><a href="/">OBS Mask Generator</a><a href="/contact.html">Support</a><a href="/privacy-policy.html">Privacy</a><a href="/terms.html">Terms</a></footer>
 </body></html>

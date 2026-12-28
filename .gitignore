@@ -19,3 +19,10 @@ node_modules/
 # Private local merchant configuration and traffic exports
 /dodo_payment_api*
 /Pages_and_screens_*.csv
+
+# Private notes, reports and tool settings. Keep them out of the public site.
+/_private/
+/.openclaude/
+/.starting-studio/
+/OBS_HANDOFF.md
+/Claude outputs/

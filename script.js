@@ -650,9 +650,14 @@ function saveFrameOutline() {
         return true;
     } catch { return false; }
 }
-document.querySelector('.frames-shop')?.addEventListener('click',event=>{
-    const link=event.currentTarget;
-    link.href='/webcam-frames/?from=homepage'+(saveFrameOutline()?'&mask=saved':'');
+// Carry the current shape into the animated frame preview.
+document.getElementById('animated-preset')?.addEventListener('click',event=>{
+    if(saveFrameOutline())event.currentTarget.href='/webcam-frames/?from=homepage&design=obsidian-wave&view=webcam&mask=saved';
+});
+document.getElementById('ready-masks')?.addEventListener('click',event=>{
+    const file=event.target.closest('[data-ready]');
+    if(!file||!window.obsAnalyticsAllowed)return;
+    (function(){window.dataLayer.push(arguments)})('event','tool_export',{send_to:'G-C84663S6K3',tool_name:'mask',export_format:'ready_'+file.dataset.ready.replace(/^obs-|-mask$/g,'')});
 });
 
 function previewWebcamFrames() {

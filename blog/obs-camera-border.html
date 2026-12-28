@@ -54,17 +54,16 @@
 
                 <h2>Method 1: Image Mask (Recommended)</h2>
                 <ol>
-                    <li>Create or download a mask image (black = visible, white = hidden)</li>
+                    <li>Create or download a mask image (white = visible, black = hidden)</li>
                     <li>In OBS, right-click your webcam source</li>
                     <li>Go to <strong>Filters → + → Image Mask/Blend</strong></li>
                     <li>Select your mask image</li>
-                    <li>Type: <strong>Alpha Mask (Alpha Channel)</strong></li>
+                    <li>Type: <strong>Alpha Mask (Color Channel)</strong></li>
                 </ol>
 
                 <div class="info-box">
                     <h4>💡 Mask Image Rules</h4>
-                    <p><strong>Black</strong> areas stay visible, <strong>white</strong> areas become transparent. Use
-                        PNG format with transparency for best results.</p>
+                    <p><strong>White</strong> areas stay visible, <strong>black</strong> areas are hidden. If your PNG has a transparent background instead, choose Alpha Mask (Alpha Channel).</p>
                 </div>
 
                 <h2>Method 2: Overlay Frame</h2>

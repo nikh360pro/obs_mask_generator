@@ -65,7 +65,7 @@
         let last = 'arrived', depth = 0, lastArea = 'preview';
         let visible = false, exited = false, visited = false;
         let start = performance.now(), idle = start + 30000, elapsed = 0, reported = 0;
-        const areas = '#worldShelf,#worldPreview,#packNav,#assetViewer,#frameViewer,#personal,#assetRail,#purchase,#collection,#orbit,#setup,#wideViewer';
+        const areas = '#collection,#worldPreview,#packNav,#assetViewer,#frameViewer,#personal,#assetRail,#purchase,#compare,#orbit,#setup,#wideViewer';
         function area() {
             if ($('mixDialog').open) return 'picker';
             if ($('tour').open) return 'walkthrough';
@@ -233,7 +233,8 @@
             }
         } catch { /* Storage can be blocked. The editor still works. */ }
     }
-    const defaultMessage=$('brandMsg').textContent;
+    const previewMessage=$('brandMsg').textContent;
+    let defaultMessage=previewMessage;
     let lastSaved='';
     function syncSave(){
         const s=draft();
@@ -438,7 +439,9 @@
     function ownerControls(){
         const opened=openedPacks.has(design());
         $('exportFiles').hidden=!opened;
-        ownerMessage.textContent=opened ? packName(selected)+' ready. Export the Signature style below.' :
+        defaultMessage=opened?'Your name, logo and colors go into the exported files.':previewMessage;
+        $('brandMsg').textContent=defaultMessage;
+        ownerMessage.textContent=opened ? packName(selected)+' unlocked. Export your frame and matching mask below.' :
             'Choose the original full pack ZIP from your receipt. It stays on this device.';
     }
     $('openPack').onclick=()=>$('ownerFile').click();
@@ -461,6 +464,15 @@
             ownerMessage.textContent='Could not read the pack. Try the original ZIP in desktop Chrome or Edge.';
         }
     };
+    async function restoreDesign(raw){
+        const s=readProject(raw);
+        if(s.logo){const check=new Image();check.src=s.logo;await check.decode()}
+        $('brandName').value=s.name;$('brandColor').value=s.color;settingsColor=true;
+        $('channelDemo').value=s.timerName;
+        if([1,5,10,15].includes(s.minutes))$('durationDemo').value=s.minutes;
+        shape.value=s.shape;outline=s.outline;$('energy').value=s.strength;
+        if(s.logo){badgeLogo.src=s.logo;await badgeLogo.decode()}else badgeLogo.removeAttribute('src');
+    }
     $('loadDraft').onclick=()=>$('draftFile').click();
     $('draftFile').onchange=async e=>{
         const file=e.target.files[0];
@@ -468,13 +480,7 @@
         if(!file)return;
         try{
             if(file.size>500000)throw Error();
-            const s=readProject(await file.text());
-            if(s.logo){const check=new Image();check.src=s.logo;await check.decode()}
-            $('brandName').value=s.name;$('brandColor').value=s.color;settingsColor=true;
-            $('channelDemo').value=s.timerName;
-            if([1,5,10,15].includes(s.minutes))$('durationDemo').value=s.minutes;
-            shape.value=s.shape;outline=s.outline;$('energy').value=s.strength;
-            if(s.logo){badgeLogo.src=s.logo;await badgeLogo.decode()}else badgeLogo.removeAttribute('src');
+            await restoreDesign(await file.text());
             signature=true;openGroup('Webcam');updateBrand();updateAddress();
             ownerMessage.textContent='Design restored. Choose your original pack ZIP if you haven’t opened it yet.';
         }catch{ownerMessage.textContent='Choose a valid settings file saved from this preview.'}
@@ -533,9 +539,9 @@
     $('getHelper').onclick=()=>metric('frame_help',{},'obs_helper');
     const answers={
         free:['Orbit has six animated shapes, masks and PNGs. No checkout required.','See the free set','#orbit'],
-        setup:['The optional OBS helper creates looping scenes. For frames, follow the three manual steps below it.','See setup steps','#quickSetup'],
-        style:['Compare cozy, retro and minimal styles with your own colors.','Compare studio designs','#collection'],
-        price:['Keep the free set, or choose a single design for $2.99 once. There’s no subscription.','Try Orbit free','#orbit'],
+        setup:['It takes three steps in OBS. The optional helper can build the scenes for you.','See setup steps','#quickSetup'],
+        style:['There are 14 designs: 3D game scenes, cozy rooms, retro desktops and dark minimal.','See all designs','#collection'],
+        price:['One design is $2.99 once, with a 7-day refund. The free set stays free.','Try Orbit free','#orbit'],
         preview:['Try a still preview or another browser. If it persists, tell us your browser and pack name.','Get preview help','/contact.html']
     };
     $('reasons').onclick=e=>{
@@ -567,7 +573,7 @@
         const keys=trio.map(i=>designs[i]);
         const titles=trio.map(packName);
         $('cta').append($('bundle').content.cloneNode(true));
-        $('trio').textContent=custom?'Your three packs':'Mix any 3 packs';
+        $('trio').textContent=custom?'Your 3 packs':'Any 3 packs';
         $('changeMix').onclick=()=>{
             picks=custom?[...custom]:[selected];
             updatePicker();
@@ -600,6 +606,7 @@
                 const target=new URL((await response.json()).url);
                 if(target.origin!=='https://checkout.dodopayments.com')throw Error();
                 if(!buy.isConnected)return;
+                rememberCheckout(keys);
                 metric('begin_checkout',{frame_offer:'trio',currency:'USD',value:4.99,
                     items:keys.map((key,i)=>({item_id:key,item_name:titles[i],price:i===2?1.67:1.66,discount:i===2?1.32:1.33,quantity:1}))},'checkout_trio');
                 location.assign(target.href);
@@ -608,9 +615,51 @@
                 metric('frame_error',{frame_offer:'trio'},'checkout_unavailable');
             }finally{
                 buy.disabled=false;
-                buy.textContent='Get these 3 packs · $4.99 USD';
+                buy.textContent='Get 3 packs · $4.99';
             }
         };
+    }
+    // After payment Dodo sends the buyer back here. Studio exports then open without finding the ZIP.
+    const shopURL='https://obsmaskgenerator.com/webcam-frames/';
+    const stored=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}};
+    const save=(key,value)=>{try{localStorage.setItem(key,JSON.stringify(value))}catch{/* Private mode: the ZIP still unlocks exports. */}};
+    function rememberCheckout(keys){save('obs-checkout',{keys,time:Date.now(),design:draft()})}
+    function singleOffer(key,title){
+        const box=document.createElement('div'),head=document.createElement('div'),link=document.createElement('a');
+        box.className='offer';box.id='singleOffer';head.className='offerHead';
+        head.innerHTML='<strong></strong><b>$2.99</b>';
+        head.firstChild.textContent=outline&&!isWorld()?'Your mask, animated':'Only '+title;
+        link.textContent='Get '+title+' · $2.99';link.dataset.offer='single';
+        const url=new URL('https://checkout.dodopayments.com/buy/'+products[key]);
+        url.searchParams.set('quantity','1');url.searchParams.set('singlePage','true');
+        url.searchParams.set('redirect_url',shopURL+'?design='+key);
+        link.href=url.href;
+        link.onclick=e=>singleCheckout(e,link,key,title);
+        box.append(head,link);return box;
+    }
+    function openExports(){
+        if(personal.hidden)openGroup('Webcam');
+        $('ownerPanel').open=true;
+        $('personal').scrollIntoView({block:'center',behavior:reduced.matches?'instant':'smooth'});
+        $('exportFiles').querySelector('button').focus({preventScroll:true});
+    }
+    function ownedOffer(title){
+        const box=document.createElement('div'),head=document.createElement('div'),go=document.createElement('button');
+        box.className='offer';box.id='ownedOffer';head.className='offerHead';
+        head.innerHTML='<strong></strong>';head.firstChild.textContent='You own '+title;
+        go.type='button';go.textContent='Export my frame';go.onclick=openExports;
+        box.append(head,go);return box;
+    }
+    function buyBox(key,title,group){
+        $('cta').replaceChildren();
+        bundle(group);
+        const owned=!isWorld()&&openedPacks.has(key);
+        const single=owned?ownedOffer(title):singleOffer(key,title);
+        // Someone who just exported a mask wants that one frame. Everyone else sees the better value first.
+        if(owned||entry.endsWith('_export'))$('cta').prepend(single);else $('cta').append(single);
+        $('cta').firstElementChild.classList.add('main');
+        $('status').textContent='Sold by SaveTimeTools through Dodo Payments. Prices in USD. Checkout shows tax and local currency.';
+        $('mobileName').textContent=title;
     }
 function drawRim(c,id,u,hue,round=false){
  const {sin,cos,PI}=Math,theme=id/3|0,v=id%3,A=PI*2,t=A*u;
@@ -691,7 +740,6 @@ function drawRim(c,id,u,hue,round=false){
     let mode=0,frameId,worldStopped=reduced.matches,worldTicket=0,epoch=0,held=0;
     const film=$('worldFilm'),lens=$('worldCam'),stage=$('worldStage'),rim=$('worldRim');
     const isWorld=()=>selected>=worldsStart;
-    const gallery=$('allLooks');
     const preview=document.createElement('video');
     preview.muted=true;preview.loop=true;preview.playsInline=true;preview.setAttribute('aria-hidden','true');
     let hoverTimer;
@@ -716,30 +764,10 @@ function drawRim(c,id,u,hue,round=false){
         button.addEventListener('blur',stopHover);
         button.addEventListener('click',stopHover);
     }
-    worldData.forEach(([key,title,genre,looks],i)=>{
-        const col=document.createElement('section'),h=document.createElement('h3');
-        h.textContent=title;col.append(h);
-        looks.forEach((label,n)=>{
-            const b=document.createElement('button');
-            const path='worlds/'+key+'-'+n;
-            b.innerHTML='<span class="sampleCrop sceneCell"></span><span>'+label+'</span>';
-            b.firstChild.style.backgroundPosition=(n*50)+'% '+(i*25)+'%';
-            b.setAttribute('aria-label','Preview '+title+' · '+label);
-            b.dataset.pack=key;b.dataset.look=n;
-            b.onclick=()=>{
-                selected=worldsStart+i;mode=0;variant=n;show(false);updateAddress();
-                $('worldPreview').scrollIntoView({block:'start'});
-                $('worldLooks').children[n].focus({preventScroll:true});
-                metric('frame_preview',{asset_index:n},'gallery_'+n);
-            };
-            hover(b,loopPlayer.clip(path));col.append(b);
-        });
-        gallery.append(col);
-    });
-    cards.slice(0,worldsStart).forEach(b=>{
+    cards.forEach((b,i)=>{
         const img=b.querySelector('img'),slot=document.createElement('span');
         slot.className='sampleCrop';img.replaceWith(slot);slot.append(img);
-        hover(b,'reels/'+b.dataset.design+'.mp4');
+        hover(b,i<worldsStart?'reels/'+b.dataset.design+'.mp4':loopPlayer.clip('worlds/'+b.dataset.design+'-0',true));
     });
     document.addEventListener('visibilitychange',()=>{if(document.hidden)stopHover()});
 
@@ -820,7 +848,6 @@ function drawRim(c,id,u,hue,round=false){
         film.poster=src+'.webp?v=cinema28';
         loopSource=loopPlayer.clip(src);
         if(film.dataset.look!==src){loopPlayer.clear(film);film.dataset.look=src}
-        for(const b of gallery.querySelectorAll('button'))b.setAttribute('aria-pressed',b.dataset.pack===design()&&Number(b.dataset.look)===n);
         chooseMode(mode);
     }
     $('worldInput').oninput=()=>{$('worldLabel').textContent=$('worldInput').value};
@@ -847,9 +874,6 @@ function drawRim(c,id,u,hue,round=false){
     function showWorld(scroll){
         ++generation;cancelAnimationFrame(frameLoop);video.pause();releaseCamera();++previewVersion;resetMedia();
         const [key,title,genre,looks]=game();
-        const shelf=$('worldShelf');
-        const offset=cards[selected].getBoundingClientRect().left-shelf.getBoundingClientRect().left;
-        shelf.scrollLeft+=offset-(shelf.clientWidth-cards[selected].offsetWidth)/2;
         $('group').textContent=genre+' · Game collection';
         $('name').textContent=title;
         $('desc').textContent=stories28[selected-worldsStart];
@@ -862,17 +886,10 @@ function drawRim(c,id,u,hue,round=false){
             b.onclick=()=>{chooseLook(i);updateAddress();metric('frame_preview',{asset_index:i},'look_'+i)};return b
         }));
         chooseLook(variant);
-        $('cta').replaceChildren();
-        const link=document.createElement('a');
-        link.textContent='Get '+title+' · $2.99 USD';link.dataset.offer='single';
-        link.href='https://checkout.dodopayments.com/buy/'+products[key]+'?quantity=1&singlePage=true';
-        link.onclick=e=>singleCheckout(e,link,key,title);
-        $('cta').append(link);bundle(3);
-        $('cta').querySelector('a[href="#quickSetup"]').href='#worldGuide';
-        $('status').textContent='SaveTimeTools · One ZIP per pack. Final taxes and currency at checkout.';
+        buyBox(key,title,3);
         cards.forEach((c,i)=>c.setAttribute('aria-pressed',selected===i));
         $('freeTry').setAttribute('aria-pressed','false');
-        store?.offers();if(scroll)$('worldShelf').scrollIntoView({block:'start'});
+        store?.offers();if(scroll)$('studio').scrollIntoView({behavior:reduced.matches?'instant':'smooth',block:'nearest'});
     }
     function checkoutHeaders(){
         const headers={'Content-Type':'application/json'};
@@ -887,7 +904,8 @@ function drawRim(c,id,u,hue,round=false){
     async function singleCheckout(e,link,key,name){
         saveBeforeCheckout();
         metric('begin_checkout',{frame_offer:'single',currency:'USD',value:2.99,items:[{item_id:key,item_name:name,price:2.99,quantity:1}]},'checkout_single');
-        if(!window.obsAnalyticsAllowed||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+        rememberCheckout([key]);
+        if(!isWorld()||!window.obsAnalyticsAllowed||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
         e.preventDefault();if(link.ariaBusy==='true')return;
         link.ariaBusy='true';const original=link.textContent;link.textContent='Opening checkout…';
         let destination=link.href;
@@ -901,8 +919,12 @@ function drawRim(c,id,u,hue,round=false){
         stopWorld();
         $('studio').classList.toggle('isWorld',isWorld());
         $('worldPreview').hidden=$('worldGuide').hidden=!isWorld();
+        $('included').hidden=isWorld()||selected<0;
+        document.querySelectorAll('#compare [data-kind]').forEach(el=>el.classList.toggle('current',selected>=0&&(el.dataset.kind==='world')===isWorld()));
+        const shelf=$('collection'),card=cards[selected];
+        if(card&&shelf.scrollWidth>shelf.clientWidth)
+            shelf.scrollLeft+=card.getBoundingClientRect().left-shelf.getBoundingClientRect().left-(shelf.clientWidth-card.offsetWidth)/2;
         if(isWorld()){showWorld(scroll);return}
-        for(const b of gallery.querySelectorAll('button'))b.setAttribute('aria-pressed','false');
         const free = selected<0, group = Math.floor(selected/3);
         const family = families[group], name = free?'Orbit':cards[selected].textContent.trim();
         if(!settingsColor&&!free)$('brandColor').value=palette[selected];
@@ -911,25 +933,15 @@ function drawRim(c,id,u,hue,round=false){
         document.documentElement.style.setProperty('--accent',palette[selected]||'#c8baff');
         $('name').textContent = name;
         $('desc').textContent = free ? 'A soft band of lilac and aqua light moves around your camera.' : stories[selected];
-        $('benefits').hidden = $('support').hidden = free;
-        $('cta').replaceChildren();
+        $('trust').hidden = $('support').hidden = free;
         if(free){
+            $('cta').replaceChildren();
             const a=document.createElement('a');
             a.href='./orbit-obs-frames.zip';a.download='';a.textContent='Download Orbit for free';
             a.onclick=()=>metric('orbit_download');$('cta').append(a);
             $('status').textContent='Six shapes · WebM, PNG and matching masks · 1.75 MB ZIP';
         }else{
-            const link=document.createElement('a');
-            link.textContent='Get '+name+' · $2.99 USD';
-            link.href='https://checkout.dodopayments.com/buy/'+products[design()]+'?quantity=1&singlePage=true';
-            link.dataset.offer='single';
-            link.onclick=e=>singleCheckout(e,link,design(),name);
-            const deal=document.createElement('p');
-            deal.className='deal';
-            deal.innerHTML='Single pack <s>$4.99</s> <strong>$2.99</strong> · Save $2';
-            $('cta').append(link,deal);
-            bundle(group);
-            $('status').textContent='SaveTimeTools · One ZIP per design. Final taxes and local currency appear at checkout.';
+            buyBox(design(),name,group);
         }
         $('watchDemo').hidden=$('proof').hidden=free;
         if(!free)$('reelStill').src='preview/'+design()+'/scene.webp';
@@ -937,7 +949,7 @@ function drawRim(c,id,u,hue,round=false){
         $('freeTry').setAttribute('aria-pressed',free);
         openGroup(section,item);
         store?.offers();
-        if(scroll) $('studio').scrollIntoView({behavior:reduced.matches?'instant':'smooth',block:'start'});
+        if(scroll) $('studio').scrollIntoView({behavior:reduced.matches?'instant':'smooth',block:'nearest'});
     }
     function updateAddress(){
         const url=new URL(location.href);
@@ -991,6 +1003,16 @@ function drawRim(c,id,u,hue,round=false){
         $('categoryList').append(b);
         return b;
     });
+    const moreGroups=document.createElement('button');
+    let allGroups=false;
+    moreGroups.id='moreGroups';
+    moreGroups.onclick=()=>{allGroups=!allGroups;syncGroups()};
+    $('categoryList').append(moreGroups);
+    function syncGroups(){
+        const shown=allGroups||groups.indexOf(section)>6;
+        catButtons.forEach((b,i)=>b.hidden=i>6&&!shown);
+        moreGroups.textContent=shown?'Fewer':'+7 more';moreGroups.setAttribute('aria-expanded',shown);
+    }
     function listFor(group){
         const dir='gallery/'+design()+'/';
         if(group==='Full pack')return [{label:packName(selected)+' · 12 second tour',image:'preview/'+design()+'/scene.webp',clip:'reels/'+design()+'.mp4',detail:'Webcam → Starting Soon → Be Right Back → Stream Ending. Select a category above to see every included asset.'}];
@@ -1079,9 +1101,9 @@ function drawRim(c,id,u,hue,round=false){
         personal.hidden=free||!['Webcam','Scenes','Timer'].includes(section);
         brandScene();
         $('packNav').hidden=$('assetRail').hidden=free;
-        $('previewTitle').textContent=free?'Orbit':cards[selected].textContent.trim()+' · Full pack';
+        $('previewTitle').textContent=free?'Orbit':cards[selected].textContent.trim();
         $('frameViewer').hidden=!isFrame; viewer.hidden=isFrame;
-        catButtons.forEach((b,i)=>b.setAttribute('aria-pressed',groups[i]===section));
+        catButtons.forEach((b,i)=>b.setAttribute('aria-pressed',groups[i]===section));syncGroups();
         if(!isFrame){
             ++generation;cancelAnimationFrame(frameLoop);video.pause();releaseCamera();
         }else renderFrame();
@@ -1355,5 +1377,32 @@ function drawRim(c,id,u,hue,round=false){
     }
     window.addEventListener('obs-analytics-ready',startReport);
     startReport();
+    for(const key of stored('obs-owned',[]))if(designs.indexOf(key)>=0&&designs.indexOf(key)<worldsStart)openedPacks.add(key);
+    const back=window.obsReturn;
+    if(back){
+        const order=stored('obs-checkout',null);
+        const keys=back.ok&&order&&Date.now()-order.time<86400000&&Array.isArray(order.keys)?order.keys.filter(k=>designs.includes(k)):[];
+        const studio=keys.filter(k=>designs.indexOf(k)<worldsStart);
+        $('thanks').hidden=false;
+        if(back.ok){
+            $('thanksTitle').textContent='Payment received. Thank you!';
+            $('thanksNote').textContent='Your download links are on the way to your email.'+(studio.length?' Your personalized frame is ready to export now.':'');
+            $('thanksGo').hidden=!studio.length;$('thanksGo').onclick=openExports;
+            studio.forEach(k=>openedPacks.add(k));
+            if(studio.length){
+                save('obs-owned',[...openedPacks]);
+                selected=designs.indexOf(studio[0]);section='Webcam';signature=true;
+            }
+            try{localStorage.removeItem('obs-checkout')}catch{}
+        }else{
+            $('thanksTitle').textContent='Payment not completed.';
+            $('thanksNote').textContent='Your design is still here. Check your email for a receipt before trying again.';
+        }
+        if(order?.design)restoreDesign(JSON.stringify(order.design)).then(()=>{updateBrand();if(section==='Webcam'&&!isWorld())renderFrame()}).catch(()=>{});
+        if(studio.length)$('ownerPanel').open=true;
+    }
     show(false);
+    if('IntersectionObserver' in window){
+        new IntersectionObserver(([e])=>{$('mobileBuy').hidden=selected<0||e.isIntersecting||e.boundingClientRect.top<0}).observe($('purchase'));
+    }
 })();

@@ -29,6 +29,7 @@
         $('bg-style').value='scene';
         $('scene-name').textContent=item.name;
         for (const card of gallery.children) {
+            if(!card.dataset.template)continue;
             const active=card.dataset.template===item.id;
             card.classList.toggle('active',active);
             card.setAttribute('aria-pressed',active);
@@ -240,6 +241,14 @@ player(document.querySelector('canvas'),${config},${draw}).then(p=>p.play());
         canEncode=ok;
         $('download-mp4').disabled=!ok || !!exporting;
         if(!ok)$('loop-info').textContent='This browser can’t encode MP4. Try desktop Chrome or Edge, or save HTML or PNG here.';
+    });
+    // Example cards below the tool load that screen into the editor.
+    document.querySelectorAll('[data-example]').forEach(card=>card.onclick=()=>{
+        const [id,type]=card.dataset.example.split(':');
+        $('screen-type').value=type;
+        custom.clear();
+        applyTemplate(scenes.find(item=>item.id===id)||scenes[0]);
+        document.querySelector('.template-gallery').scrollIntoView({block:'start'});
     });
     applyTemplate(scenes[0]);
 })();

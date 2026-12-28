@@ -19,7 +19,21 @@
         document.head.append(script);
         window.dispatchEvent(new Event('obs-analytics-ready'));
     }
-    // Basic consent mode. No analytics requests until the visitor opts in.
+    // Visitors in opt-in regions choose first, and nothing loads until they allow it.
+    // Elsewhere analytics starts by itself and can be switched off on the privacy page.
+    const optIn='AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE IS LI NO GB CH BR'.split(' ');
+    async function mustAsk(){
+        try{
+            let place=sessionStorage.getItem('obs-region');
+            if(!place){
+                const reply=await fetch('/cdn-cgi/trace',{signal:AbortSignal.timeout?.(3000)});
+                place=reply.ok&&(await reply.text()).match(/^loc=([A-Z]{2})$/m)?.[1];
+                if(!place)return true;
+                sessionStorage.setItem('obs-region',place);
+            }
+            return optIn.includes(place);
+        }catch{return true}
+    }
     let choice='';
     try { choice=localStorage.getItem(analyticsKey)||''; } catch {}
     const settings=document.getElementById('analytics-choice');
@@ -31,18 +45,18 @@
         const ui=host.attachShadow({mode:'open'});
         ui.innerHTML=`<style>
             :host{display:block;text-align:left;position:relative;z-index:1000}
-            section{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);box-sizing:border-box;
-                width:max-content;max-width:calc(100vw - 24px);padding:12px 16px;border-radius:14px;
-                color:#efeefa;background:#1d1d2a;border:1px solid #514962;box-shadow:0 6px 30px #0004;
-                font:14px/1.45 system-ui;display:flex;align-items:center;gap:12px}
-            p{margin:0}a{color:#d4c3ff}div{display:flex;gap:8px}button{white-space:nowrap;
-                font:600 13px system-ui;border:1px solid #71668a;border-radius:8px;padding:10px 13px;
-                color:#f9f7ff;background:#302d44;cursor:pointer}
-            button:hover,button:focus-visible{background:#50466f}
-            @media(max-width:700px){section{display:grid;gap:8px;width:430px;font-size:13px}button{flex:1}}
-            @media(max-height:420px){section{position:static;transform:none;width:auto;max-width:none}}
-            </style><section><p>Allow analytics cookies to help improve the tools? <a href="/privacy-policy.html#analytics">Privacy</a></p>
-            <div><button value="no">Decline</button><button value="yes">Allow analytics</button></div></section>`;
+            section{position:fixed;bottom:12px;left:12px;box-sizing:border-box;width:330px;max-width:calc(100vw - 24px);
+                padding:12px 14px;border-radius:12px;color:#efeefa;background:#1d1d2a;border:1px solid #45425a;
+                box-shadow:0 6px 24px #0006;font:13px/1.45 system-ui;display:grid;gap:9px}
+            p{margin:0}a{color:#d4c3ff}div{display:flex;gap:8px}button{flex:1;white-space:nowrap;
+                font:600 13px system-ui;border:1px solid #5f5877;border-radius:8px;padding:8px 10px;
+                color:#f9f7ff;background:#2a2838;cursor:pointer}
+            button:hover,button:focus-visible{background:#443b5c}
+            @media(max-width:700px){section{left:8px;bottom:8px;width:calc(100vw - 16px);padding:9px 11px;
+                display:flex;align-items:center;gap:10px;font-size:12px}button{padding:8px 9px;font-size:12px}}
+            @media(max-height:420px){section{position:static;width:auto;max-width:none}}
+            </style><section><p>Allow analytics cookies to improve the tools? <a href="/privacy-policy.html#analytics">Privacy</a></p>
+            <div><button value="no">Decline</button><button value="yes">Allow</button></div></section>`;
         document.body.append(host);
         const resize=new ResizeObserver(entries=>{host.style.height=(entries[0].contentRect.height+55)+'px'});
         resize.observe(ui.querySelector('section'));
@@ -77,7 +91,10 @@
     }
     if(!local&&!limited){
         if(choice==='yes')startAnalytics();
-        else if(choice!=='no')showChoice();
+        else if(choice!=='no')mustAsk().then(ask=>{
+            if(document.getElementById('analytics-options')||window.obsAnalyticsAllowed)return;
+            if(ask)showChoice();else startAnalytics();
+        });
     }
 
     // Only predefined tool and format labels. Never send user text or media.

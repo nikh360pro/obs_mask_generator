@@ -77,6 +77,14 @@
   "mainEntity": [
     {
       "@type": "Question",
+      "name": "Where can I download free OBS image masks?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Right here. Pick a ready-made circle, rounded corner, square, hexagon, squircle or vertical mask, or make your own shape in the editor. Every mask is a free PNG with no sign-up or watermark."
+      }
+    },
+    {
+      "@type": "Question",
       "name": "How do I make a circle webcam in OBS?",
       "acceptedAnswer": {
         "@type": "Answer",
@@ -122,8 +130,8 @@
     <!-- Styles -->
     <link rel="stylesheet" href="style.css?v=worlds27">
     <link rel="stylesheet" href="assets/css/common.css">
-    <link rel="stylesheet" href="/assets/css/studio.css">
-    <link rel="stylesheet" href="/assets/css/pack-link.css?v=offer3">
+    <link rel="stylesheet" href="/assets/css/studio.css?v=guide31">
+    <link rel="stylesheet" href="/assets/css/pack-link.css?v=shop30">
     <meta name="google-adsense-account" content="ca-pub-4560264570048889">
 </head>
 
@@ -143,26 +151,10 @@
             <a class="studio-more" href="#directory">All tools ↓</a>
         </nav>
         <header class="studio-heading">
-            <div><h1>OBS Webcam Mask Generator</h1>
-            <p>Make a circle, rounded rectangle or custom webcam mask. Download a free PNG for OBS.</p></div>
+            <div><h1>OBS Circle Mask PNG Generator - Free Download</h1>
+            <p>Make a circle, rounded corner, hexagon or custom webcam mask. Free PNG for OBS Studio and Streamlabs, no plugin or sign-up.</p></div>
             <a href="#setup">OBS setup guide ↓</a>
         </header>
-
-        <section class="showcase" aria-label="Animated stream themes" aria-roledescription="carousel">
-  <a id="filmLink" href="/webcam-frames/?from=homepage&amp;design=night-tide" aria-label="Preview Night Tide">
-    <video id="featureFilm" muted playsinline loop preload="none" poster="/webcam-frames/worlds/night-tide-0.webp?v=cinema28"></video>
-  </a>
-  <div class="filmBody">
-    <div class="filmMeta"><span>Animated OBS themes</span><div class="filmControls">
-      <button type="button" id="filmPrev" aria-label="Previous theme">‹</button>
-      <button type="button" id="filmPause" aria-label="Pause previews">Ⅱ</button>
-      <button type="button" id="filmNext" aria-label="Next theme">›</button></div></div>
-    <div class="filmTitle"><h2 id="filmName">Night Tide</h2><a id="filmOpen" href="/webcam-frames/?from=homepage&amp;design=night-tide">Explore themes <span>→</span></a></div>
-    <div id="filmStrip" aria-label="Choose a theme"></div>
-  </div>
-</section>
-<script defer src="/webcam-frames/loop-player.js"></script>
-<script src="/webcam-frames/showcase.js?v=cinema28" defer></script>
 
         <!-- Quick Presets Bar -->
         <section class="presets-bar" aria-label="Free OBS webcam mask presets — circle, rounded corners, hexagon, and more">
@@ -192,6 +184,10 @@
                     <span class="preset-icon preset-triangle"></span>
                     <span>Triangle</span>
                 </button>
+                <a class="preset-link" id="animated-preset" href="/webcam-frames/?from=homepage&amp;design=obsidian-wave&amp;view=webcam">
+                    <span class="preset-icon" aria-hidden="true"></span>
+                    <span>Animated</span>
+                </a>
             </div>
         </section>
 
@@ -580,7 +576,36 @@
                 </div>
             </section>
         </main>
-        <nav class="studio-next" aria-label="Related tools"><strong>Continue your setup</strong><a href="/webcam-frames/">Try animated frames →</a><a href="/overlay-generator/">Make a free overlay →</a><a href="/starting-screen/">Create a Starting Soon screen →</a></nav>
+        <nav class="studio-next" aria-label="Related tools"><strong>Continue your setup</strong><a href="/webcam-frames/?from=homepage&amp;design=obsidian-wave&amp;view=webcam">Try animated frames →</a><a href="/overlay-generator/">Make a free overlay →</a><a href="/starting-screen/">Create a Starting Soon screen →</a></nav>
+
+        <section class="ready-masks" id="ready-masks">
+            <h2>Free OBS image mask download: ready-made PNGs</h2>
+            <p>No editing needed. Download a shape and add it to your camera with <strong>Image Mask/Blend → Alpha Mask (Color Channel)</strong>.</p>
+            <div class="ready-grid">
+                <a href="/masks/obs-circle-mask.png" download data-ready="obs-circle-mask"><img src="/masks/obs-circle-mask.png" width="1080" height="1080" loading="lazy" alt="OBS circle mask PNG"><strong>Circle</strong><span>1080 × 1080 PNG ↓</span></a>
+                <a href="/masks/obs-rounded-corner-mask.png" download data-ready="obs-rounded-corner-mask"><img src="/masks/obs-rounded-corner-mask.png" width="1920" height="1080" loading="lazy" alt="OBS rounded corner webcam mask PNG"><strong>Rounded corners</strong><span>1920 × 1080 PNG ↓</span></a>
+                <a href="/masks/obs-rounded-square-mask.png" download data-ready="obs-rounded-square-mask"><img src="/masks/obs-rounded-square-mask.png" width="1080" height="1080" loading="lazy" alt="OBS rounded square webcam mask PNG"><strong>Rounded square</strong><span>1080 × 1080 PNG ↓</span></a>
+                <a href="/masks/obs-hexagon-mask.png" download data-ready="obs-hexagon-mask"><img src="/masks/obs-hexagon-mask.png" width="1246" height="1080" loading="lazy" alt="OBS hexagon webcam mask PNG"><strong>Hexagon</strong><span>1246 × 1080 PNG ↓</span></a>
+                <a href="/masks/obs-squircle-mask.png" download data-ready="obs-squircle-mask"><img src="/masks/obs-squircle-mask.png" width="1080" height="1080" loading="lazy" alt="OBS squircle webcam mask PNG"><strong>Squircle</strong><span>1080 × 1080 PNG ↓</span></a>
+                <a href="/masks/obs-vertical-mask.png" download data-ready="obs-vertical-mask"><img src="/masks/obs-vertical-mask.png" width="1080" height="1920" loading="lazy" alt="OBS vertical 9:16 webcam mask PNG"><strong>Vertical</strong><span>1080 × 1920 PNG ↓</span></a>
+            </div>
+        </section>
+
+        <section class="showcase" aria-label="Animated stream themes" aria-roledescription="carousel">
+  <a id="filmLink" href="/webcam-frames/?from=homepage&amp;design=night-tide" aria-label="Preview Night Tide">
+    <video id="featureFilm" muted playsinline loop preload="none" poster="/webcam-frames/worlds/night-tide-0.webp?v=cinema28"></video>
+  </a>
+  <div class="filmBody">
+    <div class="filmMeta"><span>Animated OBS themes</span><div class="filmControls">
+      <button type="button" id="filmPrev" aria-label="Previous theme">‹</button>
+      <button type="button" id="filmPause" aria-label="Pause previews">Ⅱ</button>
+      <button type="button" id="filmNext" aria-label="Next theme">›</button></div></div>
+    <div class="filmTitle"><h2 id="filmName">Night Tide</h2><a id="filmOpen" href="/webcam-frames/?from=homepage&amp;design=night-tide">Explore themes <span>→</span></a></div>
+    <div id="filmStrip" aria-label="Choose a theme"></div>
+  </div>
+</section>
+<script defer src="/webcam-frames/loop-player.js"></script>
+<script src="/webcam-frames/showcase.js?v=cinema28" defer></script>
 
         <section class="studio-guide" id="setup">
             <div>
@@ -597,8 +622,71 @@
                 <source src="how-to-use.webm" type="video/webm">
             </video>
         </section>
+        <article class="studio-article" id="guide">
+            <h2>The complete guide to OBS webcam masks</h2>
+            <p>A webcam mask changes the shape of your camera from a plain rectangle to a circle, rounded rectangle, hexagon or any shape you like. OBS Studio can do this by itself. All you need is a mask PNG and one filter.</p>
+            <div class="article-grid">
+                <section>
+                    <h3>What is an OBS image mask?</h3>
+                    <p>An image mask is a black and white picture that tells OBS which parts of your webcam to show. <strong>White shows the camera, black hides it</strong>, and gray makes it partly see-through. You add it to your webcam with the built-in Image Mask/Blend filter, so you don't need a green screen to change the shape.</p>
+                    <ul>
+                        <li>It hides the empty room around you and leaves more space for gameplay.</li>
+                        <li>It gives your facecam a shape that matches your overlay.</li>
+                        <li>It is a still image, so it adds very little work for your PC.</li>
+                    </ul>
+                </section>
+                <section>
+                    <h3>How to make your webcam a circle in OBS</h3>
+                    <ol>
+                        <li>Click <strong>Circle</strong> above and press <strong>Download mask PNG</strong>, or take the ready-made <a href="#ready-masks">circle mask PNG</a>.</li>
+                        <li>In OBS, hold Alt (Option on Mac) and drag the sides of your webcam until it is square.</li>
+                        <li>Right-click the webcam, open <strong>Filters</strong> and add <strong>Image Mask/Blend</strong>.</li>
+                        <li>Set Type to <strong>Alpha Mask (Color Channel)</strong> and browse to your PNG.</li>
+                    </ol>
+                    <p>Your webcam is now a circle. Resize it from a corner so it stays round.</p>
+                </section>
+                <section>
+                    <h3>How to add rounded corners to an OBS webcam</h3>
+                    <p>Choose <strong>Classic</strong> for a 16:9 rounded rectangle, then move the Corner Radius slider. Small values soften the edges. Higher values give a pill shape. You can also set each corner by itself, which is useful when the camera sits in a corner of your screen. Download the PNG and add it with the same filter.</p>
+                </section>
+                <section>
+                    <h3>Circle webcam overlay or circle mask: which one do you need?</h3>
+                    <p>People often search for a circle webcam overlay when they need a mask. An <strong>overlay</strong> is a frame that sits on top of your camera, so the square corners of the video can still show behind it. A <strong>mask</strong> cuts the video itself into a circle.</p>
+                    <p>For a circle with a colored ring, use both. Turn on the border in the editor, download the mask and the border PNG, and place the border above your camera. If you want the frame to move, try an <a href="/webcam-frames/?from=homepage&amp;design=obsidian-wave&amp;view=webcam">animated webcam frame</a>.</p>
+                </section>
+            </div>
+            <h3>OBS webcam shapes: circle, hexagon, rounded rectangle and more</h3>
+            <div class="shape-table"><table>
+                <thead><tr><th scope="col">Shape</th><th scope="col">Best for</th><th scope="col">Start with</th></tr></thead>
+                <tbody>
+                    <tr><th scope="row">Circle</th><td>Just Chatting, tutorials and small facecams. Keeps attention on your face.</td><td>1080 × 1080</td></tr>
+                    <tr><th scope="row">Rounded rectangle</th><td>Most gaming layouts. Shows the full camera with softer corners.</td><td>1920 × 1080</td></tr>
+                    <tr><th scope="row">Rounded square or squircle</th><td>Clean, modern overlays. Shows more than a circle.</td><td>1080 × 1080</td></tr>
+                    <tr><th scope="row">Hexagon</th><td>FPS, sci-fi and tech themes with angled overlays.</td><td>1246 × 1080</td></tr>
+                    <tr><th scope="row">Vertical 9:16</th><td>TikTok, Shorts and Reels layouts.</td><td>1080 × 1920</td></tr>
+                </tbody>
+            </table></div>
+            <div class="article-grid">
+                <section>
+                    <h3>Do you need an OBS mask plugin?</h3>
+                    <p>Not for a shaped webcam. Image Mask/Blend is included with OBS Studio on Windows, Mac and Linux, so there is nothing extra to install or update. A plugin only makes sense for moving or live-edited masks. For a circle, rounded corners or a hexagon, a free image mask download does the job.</p>
+                </section>
+                <section>
+                    <h3>Using a webcam mask in Streamlabs Desktop</h3>
+                    <p>The steps are almost the same. Right-click your webcam source, open <strong>Filters</strong>, add <strong>Image Mask/Blend</strong> and choose your PNG. Pick the Color Channel type for masks from this page, because they are black and white and not transparent.</p>
+                </section>
+            </div>
+            <h3>Fix common OBS mask problems</h3>
+            <dl>
+                <dt>The circle looks like an oval</dt><dd>The mask and camera have different proportions. Crop the camera to a square before you add a circle mask.</dd>
+                <dt>Nothing changes after adding the mask</dt><dd>The filter type is probably set to Alpha Channel. Change it to Alpha Mask (Color Channel).</dd>
+                <dt>The middle is hidden and the corners show</dt><dd>The mask is reversed. Turn on Invert in the editor and download it again.</dd>
+                <dt>The edges look rough</dt><dd>Download a mask at the same size as your cropped camera or larger, or add a little Feathering for a soft edge.</dd>
+            </dl>
+        </article>
         <section class="studio-help">
             <h2>Webcam mask questions</h2>
+            <details><summary>Where can I download free OBS image masks?</summary><p>Right here. Pick a ready-made circle, rounded corner, square, hexagon, squircle or vertical mask, or make your own shape in the editor. Every mask is a free PNG with no sign-up or watermark.</p></details>
             <details><summary>How do I make a circle webcam in OBS?</summary><p>Choose Circle to generate a square mask. Crop your camera to a square in OBS first by holding Alt on Windows or Option on Mac while dragging the side handles. Then apply the mask to avoid stretching the circle into an oval.</p></details>
             <details><summary>Why does my mask look like a black rectangle?</summary><p>Apply the PNG as an Image Mask/Blend filter on the webcam. Choose Alpha Mask (Color Channel) and leave the color white. White reveals the camera and black hides it. If the wrong part shows, check Invert.</p></details>
             <details><summary>How do I add a matching border?</summary><p>Enable the border in the editor and download both files. Keep the mask as a camera filter. Add the transparent border PNG as an Image source above the camera and align their edges. Group them in OBS to move them together.</p></details>
@@ -622,9 +710,9 @@
         </footer>
     </div>
 
-    <script src="script.js?v=checkout1" defer></script>
-    <script src="/components.js?v=consent3" defer></script>
-    <script src="/after-export.js?v=worlds27" defer></script>
+    <script src="script.js?v=shop30" defer></script>
+    <script src="/components.js?v=shop30" defer></script>
+    <script src="/after-export.js?v=shop30" defer></script>
 
 
     <!-- ── STREAM PACK WIZARD MODAL ── -->

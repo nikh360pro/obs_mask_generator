@@ -21,6 +21,9 @@
         });
     }
     const runs=new WeakMap();
+    // The visitor can switch the look of the frame around the mask they just made.
+    const looks=[['obsidian-wave','Dark metal','#ff9969'],['liquid-chrome','Chrome','#aeedff'],['rainy-cottage','Cozy','#ffbf72']];
+    let look='',typed='';
     function record(event){
         if(window.obsAnalyticsAllowed===false||location.hostname!=='obsmaskgenerator.com'||navigator.globalPrivacyControl||navigator.doNotTrack==='1')return;
         function gtag(){window.dataLayer?.push(arguments)}
@@ -41,6 +44,7 @@
         const zip=format==='zip';
         const base='/webcam-frames/';
         let [design,view,title]=destinations[tool];
+        if(tool==='mask'&&!zip&&look)design=look;
         if(tool==='starting-screen'){
             const packs=['rainy-cottage','bloom-room','moonlit-library','pocket-stereo','peach-desktop',
                 'neon-arcade','liquid-chrome','obsidian-wave','prism-glass'];
@@ -52,7 +56,7 @@
         const screen=tool==='starting-screen'?window.obsScreenSample:null;
         const scene=({starting:'starting-soon',brb:'be-right-back',ending:'stream-ending',offline:'offline'})[screen?.type]||'starting-soon';
         const pack=design.split('-').map(word=>word[0].toUpperCase()+word.slice(1)).join(' ');
-        const carry={design,logo:'',color:screen?.color|| (design==='obsidian-wave'?'#ff9969':design==='liquid-chrome'?'#aeedff':'#ffbf72'),name:''};
+        const carry={design,logo:'',color:screen?.color|| (design==='obsidian-wave'?'#ff9969':design==='liquid-chrome'?'#aeedff':'#ffbf72'),name:mask?typed:''};
         let link=mask?document.querySelector('#frame-offer'):document.querySelector(zip?'#zipOffer':'.pack-preview-link');
         if(!link){
             link=document.createElement('a');
@@ -88,12 +92,12 @@
         };
         link.classList.add('motion-offer');
         if(!mask)link.querySelector('strong').textContent=zip?'Animate your webcam':screen?'Complete your stream':title;
-        else link.querySelector('strong').textContent=q.has('mask')?'See your mask in motion':'Try a matching animated frame';
-        link.querySelector('small').textContent=pack+' · Frames, 4K screens & alerts';
+        else link.querySelector('strong').textContent=q.has('mask')?'Your mask, animated with your name':'An animated frame for your webcam';
+        link.querySelector('small').textContent=mask?'Live preview. Includes matching Starting Soon, BRB and alerts.':pack+' · Frames, 4K screens & alerts';
         const action=link.lastElementChild;
         action.className='offer-price';
         action.removeAttribute('aria-hidden');
-        action.textContent='View pack · $2.99 →';
+        action.textContent=mask?'Get this frame · $2.99 →':'View pack · $2.99 →';
         const poster=link.querySelector('img');
         poster.src=base+'preview/'+design+'/room.webp';
         poster.hidden=false;
@@ -137,7 +141,7 @@
             const id=design==='obsidian-wave'?7:design==='liquid-chrome'?6:0;
             if(id){atlas.src=base+'sculpture-'+id+'.webp';await atlas.decode()}
             if(disposed)return;
-            const cfg={name:'',strength:85,shape:q.get('shape')||'circle',color:carry.color};
+            const cfg={name:carry.name,strength:85,shape:q.get('shape')||'circle',color:carry.color};
             if(mask&&q.get('mask')==='saved')cfg.outline=JSON.parse(sessionStorage.getItem('obs-outline'));
             let f=createFrame(canvas,id,cfg,null,atlas);
             if(mask||tool==='overlay-generator'){
@@ -145,14 +149,28 @@
                 field.className='offer-name';
                 field.append('Try your name');
                 const input=document.createElement('input');
-                input.type='text';input.placeholder='Channel name';input.autocomplete='off';input.maxLength=24;
+                input.type='text';input.placeholder='Channel name';input.autocomplete='off';input.maxLength=24;input.value=carry.name;
                 input.oninput=()=>{
-                    carry.name=cfg.name=input.value.trim();
+                    carry.name=cfg.name=input.value.trim();if(mask)typed=carry.name;
                     f=createFrame(canvas,id,cfg,null,atlas);
                     canvas.width=Math.round(f.W*scale);canvas.height=Math.round(f.H*scale);
                     paint=f.paint;paint(.22);
                 };
-                field.append(input);link.after(field);
+                field.append(input);
+                if(mask){
+                    const picker=document.createElement('span');
+                    picker.className='offer-looks';picker.setAttribute('role','group');picker.setAttribute('aria-label','Frame style');
+                    for(const [key,label,color] of looks){
+                        const b=document.createElement('button');
+                        b.type='button';b.textContent=label;b.style.setProperty('--dot',color);
+                        b.setAttribute('aria-pressed',key===design);
+                        b.onclick=()=>{look=key;preview(format).catch(()=>{})};
+                        picker.append(b);
+                    }
+                    const row=document.createElement('div');
+                    row.className='offer-row';row.append(picker,field);field=row;
+                }
+                link.after(field);
             }
             const scale=420/Math.max(f.W,f.H);
             canvas.width=Math.round(f.W*scale);canvas.height=Math.round(f.H*scale);

@@ -574,3 +574,28 @@ input[type="color"] {
     .gallery-bar .section-title { font-size:14px }
     .color-presets { flex-wrap:wrap }
 }
+
+/* Paid designs in the template row */
+.premium-card { position:relative; border-color:#5d4b8c }
+.premium-badge { position:absolute; top:7px; right:7px; padding:2px 7px; border-radius:6px; background:#cfbfff; color:#201635; font:700 11px/1.5 system-ui }
+.premium-dialog { margin:auto; width:min(720px,94vw); padding:18px; border:1px solid #494559; border-radius:18px; background:#171822; color:#f6f4fd; font:15px/1.5 system-ui }
+.premium-dialog::backdrop { background:#070810dd }
+.premium-dialog form { display:flex; justify-content:space-between; align-items:center }
+.premium-dialog h2 { font-size:22px; letter-spacing:-.03em }
+.premium-dialog button { padding:10px 15px; border:1px solid #434355; border-radius:10px; background:#242634; color:inherit; font:600 14px system-ui; cursor:pointer }
+.premium-stage { position:relative; margin:13px 0; aspect-ratio:16/9; overflow:hidden; border-radius:12px; background:#0b0c12; container-type:inline-size }
+.premium-stage video { display:block; width:100%; height:100%; object-fit:cover }
+.premium-stage span { position:absolute; inset:0; display:grid; place-items:center; padding:0 8%; text-align:center; font-size:7cqw; font-weight:800; line-height:1.1; color:#fff; text-shadow:0 3px 14px #000c; pointer-events:none }
+.premium-dialog p { color:#c9c7d8 }
+.premium-actions { display:flex; flex-wrap:wrap; gap:10px; margin:14px 0 10px }
+.premium-actions a { flex:1 1 240px; padding:12px 16px; border-radius:10px; background:#cfbfff; color:#1d1430; font-weight:700; text-align:center; text-decoration:none }
+.premium-dialog small { color:#afb2c6; font-size:13px }
+.screen-examples { margin:32px 0; color:var(--quiet) }
+.screen-examples h2 { font-size:22px; letter-spacing:-.025em; color:var(--ink); margin-bottom:6px }
+.example-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin-top:16px }
+.example-grid button { padding:0 0 10px; overflow:hidden; border:1px solid var(--line); border-radius:13px; background:#191a24; color:var(--ink); text-align:left; font:600 15px system-ui; cursor:pointer }
+.example-grid button:hover { border-color:var(--link) }
+.example-grid img { display:block; width:100%; height:auto; margin-bottom:10px }
+.example-grid span { display:block; padding:0 13px }
+.example-grid small { display:block; padding:2px 13px 0; color:var(--quiet); font-weight:400; font-size:13px }
+@media (max-width:620px) { .example-grid { grid-template-columns:1fr } }
