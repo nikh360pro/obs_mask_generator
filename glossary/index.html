@@ -52,7 +52,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../blog/blog-style.css">
+    <link rel="stylesheet" href="../blog/blog-style.css?v=links1">
     <link rel="stylesheet" href="../assets/css/common.css">
     <style>
         .glossary-grid {
@@ -98,61 +98,99 @@
 
             <div class="article-content">
                 <p class="intro">
-                    Streaming tech is full of confusing acronyms. Here is the definitive guide to what they all mean.
+                    OBS and streaming sites use a lot of short technical words. Here is what they mean in plain English, and what to do about each one.
                 </p>
 
                 <div class="glossary-grid">
                     <div class="term-card">
-                        <h3>AV1</h3>
-                        <p><strong>AOMedia Video 1</strong>. A modern, open-source video codec that is ~40% more
-                            efficient than H.264. It provides much higher quality at the same bitrate but requires newer
-                            hardware (RTX 40-series / RX 7000-series) to encode.</p>
+                        <h3>Alpha channel</h3>
+                        <p>The part of an image or video that stores transparency. PNG and WebM files can have one. MP4 (H.264) cannot, so a see-through overlay saved as MP4 gets a black background.</p>
                     </div>
-
+                    <div class="term-card">
+                        <h3>AV1</h3>
+                        <p>A newer video codec that keeps more detail than H.264 at the same bitrate. You need a recent graphics card to encode it, such as NVIDIA RTX 40, AMD RX 7000 or Intel Arc. YouTube accepts AV1 for live streams.</p>
+                    </div>
                     <div class="term-card">
                         <h3>Bitrate</h3>
-                        <p>The "speed" of your video data, measured in Kbps. Think of it like water in a pipe: higher
-                            bitrate = larger pipe = better quality. Twitch caps this at 6,000 Kbps.</p>
+                        <p>How much video data you send each second, measured in Kbps. More bitrate means more detail but needs faster upload. The usual limit for a standard Twitch stream is 6,000 Kbps. Use the <a href="/bitrate-calculator/">bitrate calculator</a> for a starting point.</p>
                     </div>
-
                     <div class="term-card">
-                        <h3>CBR (Constant Bitrate)</h3>
-                        <p>An encoding mode where the data rate stays flat. It's mandatory for live streaming
-                            (Twitch/YouTube) because it prevents network instability.</p>
+                        <h3>Browser source</h3>
+                        <p>A web page shown inside OBS. It is used for alerts, chat boxes and <a href="/countdown-timer/">countdown timers</a>.</p>
                     </div>
-
                     <div class="term-card">
-                        <h3>CQP (Constant Quantization Parameter)</h3>
-                        <p>A rate control mode based on *quality* rather than bitrate. It tells the encoder: "maintain
-                            this level of quality, use as much data as needed." Best for <strong>local
-                                recording</strong>.</p>
+                        <h3>Canvas</h3>
+                        <p>The area you arrange your scene on in OBS, usually 1920 × 1080. The output resolution can be smaller than the canvas.</p>
                     </div>
-
                     <div class="term-card">
-                        <h3>Keyframe Interval</h3>
-                        <p>How often a complete picture is sent. Streaming platforms require this to be <strong>2
-                                seconds</strong>. If set to "auto" or "0", your stream may fail or buffer endlessly.</p>
+                        <h3>CBR (constant bitrate)</h3>
+                        <p>The data rate stays steady. Twitch, YouTube and Kick ask for CBR for live streams because it is easier to deliver.</p>
                     </div>
-
+                    <div class="term-card">
+                        <h3>Chroma key</h3>
+                        <p>A filter that removes one color, usually green, so another source can show behind you.</p>
+                    </div>
+                    <div class="term-card">
+                        <h3>CQP and CRF</h3>
+                        <p>Recording modes that hold a steady quality and let the file size change. Lower numbers mean better quality and bigger files. Good for recordings, not for live streams.</p>
+                    </div>
+                    <div class="term-card">
+                        <h3>Dropped frames</h3>
+                        <p>Frames that never reached the platform because of your connection. Lower the bitrate or use a network cable. See <a href="/guides/dropped-frames/">how to fix dropped frames</a>.</p>
+                    </div>
+                    <div class="term-card">
+                        <h3>Encoder</h3>
+                        <p>The part of your PC that compresses the video. Hardware encoders run on the graphics card. x264 runs on the CPU.</p>
+                    </div>
+                    <div class="term-card">
+                        <h3>Encoding lag</h3>
+                        <p>Frames skipped because the encoder could not keep up. Use a lighter preset, a lower resolution or 30 fps.</p>
+                    </div>
+                    <div class="term-card">
+                        <h3>FPS</h3>
+                        <p>Frames per second. 60 looks smooth in fast games. 30 is fine for chatting and slow games, and gives each frame more data.</p>
+                    </div>
+                    <div class="term-card">
+                        <h3>H.264</h3>
+                        <p>The video codec that works almost everywhere. It is the safe choice for Twitch and Kick.</p>
+                    </div>
+                    <div class="term-card">
+                        <h3>HEVC (H.265)</h3>
+                        <p>A codec between H.264 and AV1 in age. It saves space in recordings, but some players and editors cannot open it.</p>
+                    </div>
+                    <div class="term-card">
+                        <h3>Image mask</h3>
+                        <p>A black and white picture that changes the shape of a source in OBS. <a href="/">Make a webcam mask here</a>.</p>
+                    </div>
+                    <div class="term-card">
+                        <h3>Keyframe interval</h3>
+                        <p>How often a complete picture is sent. Set it to 2 seconds for live streams.</p>
+                    </div>
                     <div class="term-card">
                         <h3>NVENC</h3>
-                        <p>NVIDIA's dedicated physical chip on their GPUs for video encoding. It allows you to stream
-                            with high quality without using your CPU or slowing down your game.</p>
+                        <p>The video encoding chip on NVIDIA graphics cards. It leaves your CPU free for the game.</p>
                     </div>
-
                     <div class="term-card">
-                        <h3>VBR (Variable Bitrate)</h3>
-                        <p>An encoding mode where bitrate fluctuates based on scene complexity. Great for saving space
-                            on local recordings, but <strong>bad for streaming</strong>.</p>
+                        <h3>Rendering lag</h3>
+                        <p>Frames OBS missed because the graphics card was too busy with the game. Cap the frame rate of the game to fix it.</p>
                     </div>
-
+                    <div class="term-card">
+                        <h3>Scene and source</h3>
+                        <p>A source is one item, such as a webcam or a game. A scene is a group of sources that you show together.</p>
+                    </div>
+                    <div class="term-card">
+                        <h3>Transcoding</h3>
+                        <p>When the platform makes smaller copies of your stream, such as 720p and 480p. Without it, every viewer needs enough speed for your full bitrate.</p>
+                    </div>
+                    <div class="term-card">
+                        <h3>VBR (variable bitrate)</h3>
+                        <p>The data rate goes up in busy scenes and down in quiet ones. It is useful for recordings and usually avoided for live streams.</p>
+                    </div>
                     <div class="term-card">
                         <h3>x264</h3>
-                        <p>A software-based encoder that uses your CPU. It can offer slightly better quality per bit
-                            than older GPUs, but uses a lot of processing power.</p>
+                        <p>An encoder that runs on your CPU. It can look very good, but it takes power away from the game.</p>
                     </div>
                 </div>
-
                 <div class="cta-box">
                     <h3>Put Knowledge into Action</h3>
                     <p>Now that you know the terms, find your perfect settings.</p>

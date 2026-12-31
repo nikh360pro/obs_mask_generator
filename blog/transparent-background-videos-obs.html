@@ -24,7 +24,7 @@
         "description": "Check a WebM for real transparency and fix a black box, a baked-in checkerboard or a green fringe in OBS.",
         "mainEntityOfPage": "https://obsmaskgenerator.com/blog/transparent-background-videos-obs.html",
         "datePublished": "2026-02-14",
-        "dateModified": "2026-12-25",
+        "dateModified": "2026-12-31",
         "author": {
             "@type": "Person",
             "name": "Nikhil Agarwal",
@@ -53,7 +53,7 @@
             <header class="article-header">
                 <div class="breadcrumb"><a href="/">Home</a> › <a href="/blog/">Blog</a> › Background removal</div>
                 <h1>Transparent video in OBS with WebM or a live webcam</h1>
-                <p class="article-meta">Original guide by <a href="/author/nikhil-agarwal.html">Nikhil Agarwal</a> · Updated <time datetime="2026-12-25">December 25, 2026</time></p>
+                <p class="article-meta">Original guide by <a href="/author/nikhil-agarwal.html">Nikhil Agarwal</a> · Updated <time datetime="2026-12-31">December 31, 2026</time></p>
             </header>
             <div class="article-content">
                 <p class="intro">A frame that looks black in a video player can work perfectly in OBS. The quickest check is to give the empty part of the frame two different colors to show through. You can do this offline in a test scene.</p>
@@ -68,13 +68,20 @@
                 <p>A checkerboard visible on both colors is probably baked into the image. A black key will also erase black lines in your art. Go back to the source with the background layer turned off and export with alpha enabled, then repeat the color test.</p>
                 <h2>If the picture is a live webcam</h2>
                 <p>The <a href="/remove-video-background/">webcam cutout</a> shows a checkerboard on the page. Select Green, use <a href="https://obsproject.com/kb/window-capture-sources">Window Capture</a> and crop to the preview. Apply <a href="https://obsproject.com/kb/chroma-key-filter">Chroma Key</a> to that capture. This gives OBS a live layer. To save a reusable transparent animation, start with an editor that explicitly supports an alpha export.</p>
+    <h2>Which video files can be transparent?</h2>
+                <div style="overflow-x:auto"><table style="width:100%;min-width:480px;overflow-wrap:normal;border-collapse:collapse;text-align:left;margin:1rem 0"><thead><tr><th style="padding:.6rem .8rem .6rem 0;border-bottom:1px solid var(--border-color)">File</th><th style="padding:.6rem .8rem .6rem 0;border-bottom:1px solid var(--border-color)">Transparent?</th><th style="padding:.6rem .8rem .6rem 0;border-bottom:1px solid var(--border-color)">Use it for</th></tr></thead><tbody><tr><td style="padding:.6rem .8rem .6rem 0;border-bottom:1px solid var(--border-color)">WebM (VP8 or VP9)</td><td style="padding:.6rem .8rem .6rem 0;border-bottom:1px solid var(--border-color)">Yes, if exported with alpha</td><td style="padding:.6rem .8rem .6rem 0;border-bottom:1px solid var(--border-color)">Animated overlays, frames and alerts in OBS</td></tr><tr><td style="padding:.6rem .8rem .6rem 0;border-bottom:1px solid var(--border-color)">MOV (ProRes 4444)</td><td style="padding:.6rem .8rem .6rem 0;border-bottom:1px solid var(--border-color)">Yes</td><td style="padding:.6rem .8rem .6rem 0;border-bottom:1px solid var(--border-color)">Moving a clip between video editors. Files are large.</td></tr><tr><td style="padding:.6rem .8rem .6rem 0;border-bottom:1px solid var(--border-color)">MP4 (H.264)</td><td style="padding:.6rem .8rem .6rem 0;border-bottom:1px solid var(--border-color)">No</td><td style="padding:.6rem .8rem .6rem 0;border-bottom:1px solid var(--border-color)">Full-screen scenes with no see-through parts</td></tr><tr><td style="padding:.6rem .8rem .6rem 0;border-bottom:1px solid var(--border-color)">GIF</td><td style="padding:.6rem .8rem .6rem 0;border-bottom:1px solid var(--border-color)">Only fully on or off</td><td style="padding:.6rem .8rem .6rem 0;border-bottom:1px solid var(--border-color)">Small, simple animations. Soft edges look jagged.</td></tr><tr><td style="padding:.6rem .8rem .6rem 0;border-bottom:1px solid var(--border-color)">PNG</td><td style="padding:.6rem .8rem .6rem 0;border-bottom:1px solid var(--border-color)">Yes</td><td style="padding:.6rem .8rem .6rem 0;border-bottom:1px solid var(--border-color)">Still frames and logos</td></tr></tbody></table></div>
+                <p>If you export an overlay as MP4, the empty area turns black. No setting in OBS can bring it back. Export again as WebM with alpha.</p>
+                <h2>Check a WebM with FFmpeg</h2>
+                <p>If you have FFmpeg, run this command on the file:</p>
+                <pre style="overflow-x:auto;padding:1rem;background:var(--bg-tertiary);border-radius:.5rem"><code>ffprobe -v error -show_entries stream=codec_name:stream_tags=alpha_mode overlay.webm</code></pre>
+                <p>A result with <strong>alpha_mode=1</strong> means the video has a transparency layer. If that line is missing, the problem is in the export and not in OBS. If the tag is there and OBS still shows a black box, open the Media Source, turn off hardware decoding and test again.</p>
             </div>
         </article>
         <aside class="related-tools">
             <h2>Related tools and guides</h2>
             <ul>
                 <li><a href="/virtual-background-no-green-screen/">Compare live backgrounds</a></li>
-                <li><a href="/blog/ai-video-background-remover-tutorial.html">AI video background remover tutorial for a first OBS scene</a></li>
+                <li><a href="/blog/free-video-background-removal-tools.html">Free video background removal tools compared</a></li>
                 <li><a href="/blog/remove-video-background-twitch.html">Remove a webcam background for Twitch in OBS</a></li>
             </ul>
         </aside>

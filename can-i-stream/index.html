@@ -95,6 +95,8 @@
     #quick-pick, .field-guide {background:var(--bg-tertiary,#1d1e27);padding:18px;border-radius:12px}
         .calculator-container p, .field-guide {line-height:1.65;margin:16px auto}
         .field-guide {max-width:740px; padding:24px; margin:0 auto 42px}
+        .field-guide h2 {margin-top:24px}
+        .field-guide h2:first-child {margin-top:0}
         .field-guide li {margin:10px 0 10px 22px}
         .field-guide a {color:#bdaaff}
     </style>
@@ -172,6 +174,15 @@
                     <li>Make a 60-second local recording using your stream encoder. Use a busy part of the game, include your webcam and switch scenes once. Check <b>View → Stats</b> during the test.</li>
                     <li>If rendering lag grows, cap the game’s frame rate first. If encoding lag grows, try 30 fps or a lighter preset and repeat the same sequence. A local recording cannot diagnose network drops. Use a private test broadcast for that.</li>
                 </ol>
+                <h2>What each part of your PC does</h2>
+                <ul>
+                    <li><strong>Graphics card:</strong> runs the game and, on most modern cards, also encodes the video on a separate chip. This is why hardware encoding costs only a few frames.</li>
+                    <li><strong>CPU:</strong> runs the game logic, OBS and your browser sources. It matters most in games with many players or units.</li>
+                    <li><strong>Memory:</strong> 16 GB is a comfortable starting point for a game, OBS and a browser together.</li>
+                    <li><strong>Upload speed:</strong> decides your bitrate. A 6,000 Kbps stream needs about 8 Mbps of steady upload, because audio and small drops need room too.</li>
+                </ul>
+                <h2>If the answer is no</h2>
+                <p>You can still stream. Try 720p at 60 fps for fast games, or 1080p at 30 fps for slow ones. Cap the game's frame rate so the graphics card keeps some power free for OBS. Turn off animated browser sources you don't need, and run OBS as administrator on Windows if the preview stutters while the game is in front.</p>
                 <details><summary>How the estimate works</summary>
                 <p>We compare the graphics card and CPU with the game’s workload on an internal scale. On games with lighter CPU demand we use 70% of the game score for the CPU comparison. The lower margin determines the result, with a 20-point allowance for our A and S encoder tiers. A margin below zero suggests 720p30. A margin of zero or more is a starting point for 1080p60. Helldivers 2 uses our high-demand game estimate of 80 for graphics and CPU. This does not measure FPS, internet speed, temperature or memory pressure.</p></details>
                 <p><a href="/settings-generator/">Choose encoder settings</a> · <a href="/bitrate-calculator/">Check upload bitrate</a> · <a href="/guides/dropped-frames/">Diagnose dropped frames</a></p>

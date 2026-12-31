@@ -7,14 +7,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Twitch Bitrate for 1080p 60fps (2026 Guide) | OBS Tools</title>
     <meta name="description"
-        content="Best Twitch streaming bitrate for 1080p 60fps in 2026. Recommended settings: 6000 Kbps with NVENC. Complete guide for affiliates and partners.">
+        content="Use 6,000 Kbps CBR for Twitch at 1080p 60fps. See the OBS settings, the upload speed you need, and when 936p or 720p looks better.">
     <meta name="keywords"
         content="twitch bitrate 1080p 60fps, best twitch bitrate, twitch streaming settings 2026, obs twitch settings">
     <link rel="canonical" href="https://obsmaskgenerator.com/bitrate-calculator/twitch/1080p60/">
     <script
-        type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What bitrate for Twitch 1080p 60fps?","acceptedAnswer":{"@type":"Answer","text":"Use 6000 Kbps (CBR). This is Twitch's maximum bitrate for non-partners and provides excellent quality."}},{"@type":"Question","name":"Can I use higher than 6000 on Twitch?","acceptedAnswer":{"@type":"Answer","text":"Partners can request up to 8500 Kbps. Affiliates are capped at 6000 Kbps."}},{"@type":"Question","name":"H.264 or AV1 for Twitch?","acceptedAnswer":{"@type":"Answer","text":"Use H.264. Twitch's AV1 support is still in beta and not widely available."}}]}</script>
+        type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What upload speed do I need for Twitch at 1080p60?", "acceptedAnswer": {"@type": "Answer", "text": "About 8 Mbps of steady upload. That covers 6,000 Kbps of video, the audio, and about 30% extra for small drops."}}, {"@type": "Question", "name": "How much data does one hour use?", "acceptedAnswer": {"@type": "Answer", "text": "About 2.8 GB of upload per hour at 6,000 Kbps with audio."}}, {"@type": "Question", "name": "Should I choose 1080p60 or 720p60?", "acceptedAnswer": {"@type": "Answer", "text": "Choose 720p60 or 936p60 for fast shooters. Choose 1080p60 for slower games, or games with small text."}}]}</script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../../../blog/blog-style.css">
+    <link rel="stylesheet" href="../../../blog/blog-style.css?v=links1">
     <link rel="stylesheet" href="../../../assets/css/common.css">
     <style>
         .quick-answer {
@@ -81,90 +81,53 @@
                 <div class="breadcrumb"><a href="../../../">Home</a> › <a href="/bitrate-calculator/">Bitrate Calculator</a> ›
                     Twitch 1080p60</div>
                 <h1>Twitch Bitrate for 1080p 60fps</h1>
-                <p class="article-meta">Updated January 2026</p>
+                <p class="article-meta">Updated December 2026</p>
             </div>
             <div class="article-content">
                 <div class="quick-answer">
-                    <h3>🎯 Quick Answer</h3>
-                    <p><strong>Twitch 1080p 60fps:</strong> Use <strong>6000 Kbps</strong> (CBR), <strong>NVENC
-                            H.264</strong>, <strong>P5/P6 preset</strong>, <strong>2-second keyframe</strong>. This is
-                        Twitch's maximum for affiliates and provides excellent quality.</p>
+                    <h3>Quick answer</h3>
+                    <p>Use <strong>6,000 Kbps</strong> with <strong>CBR</strong>, <strong>H.264</strong> and a <strong>2 second</strong> keyframe interval. You need about 8 Mbps of steady upload.</p>
                 </div>
-
-                <h2>Recommended Twitch Settings (1080p 60fps)</h2>
+                <h2>OBS settings to use</h2>
                 <table class="settings-table">
-                    <tr>
-                        <th>Setting</th>
-                        <th>Value</th>
-                    </tr>
-                    <tr>
-                        <td>Resolution</td>
-                        <td>1920x1080</td>
-                    </tr>
-                    <tr>
-                        <td>Frame Rate</td>
-                        <td>60 fps</td>
-                    </tr>
-                    <tr>
-                        <td>Encoder</td>
-                        <td>NVENC H.264 (or x264)</td>
-                    </tr>
-                    <tr>
-                        <td>Rate Control</td>
-                        <td>CBR (Constant Bitrate)</td>
-                    </tr>
-                    <tr>
-                        <td>Bitrate</td>
-                        <td><strong>6000 Kbps</strong></td>
-                    </tr>
-                    <tr>
-                        <td>Keyframe Interval</td>
-                        <td>2 seconds</td>
-                    </tr>
-                    <tr>
-                        <td>Preset (NVENC)</td>
-                        <td>P5 or P6</td>
-                    </tr>
-                    <tr>
-                        <td>Profile</td>
-                        <td>High</td>
-                    </tr>
+                    <tr><th>Setting</th><th>Value</th></tr>
+                    <tr><td>Output resolution</td><td>1920 × 1080</td></tr>
+                    <tr><td>Frame rate</td><td>60 fps</td></tr>
+                    <tr><td>Encoder</td><td>Hardware H.264 (NVENC, AMD or Intel), or x264 on a strong CPU</td></tr>
+                    <tr><td>Rate control</td><td>CBR</td></tr>
+                    <tr><td>Bitrate</td><td><strong>6,000 Kbps</strong></td></tr>
+                    <tr><td>Keyframe interval</td><td>2 seconds</td></tr>
+                    <tr><td>Preset</td><td>P5 on NVENC. Try P4 if the game slows down.</td></tr>
+                    <tr><td>Audio</td><td>160 Kbps, 48 kHz</td></tr>
                 </table>
-
+                <h2>Is 6,000 Kbps enough for 1080p60?</h2>
+                <p>It depends on the game. The same 6,000 Kbps has to cover every pixel, so a bigger picture gets less data for each one. This table shows how thin it is spread:</p>
+                <div style="overflow-x:auto"><table class="settings-table" style="min-width:460px">
+                    <tr><th>Output</th><th>Data per pixel at 6,000 Kbps</th><th>How it looks</th></tr>
+                    <tr><td>1080p60</td><td>0.048 bits</td><td>Fine for slow games. Fast games can turn blocky.</td></tr>
+                    <tr><td>936p60 (1664 × 936)</td><td>0.064 bits</td><td>A good middle choice for shooters.</td></tr>
+                    <tr><td>720p60</td><td>0.109 bits</td><td>Cleanest in fast motion, but softer text.</td></tr>
+                    <tr><td>1080p30</td><td>0.096 bits</td><td>Sharp for chatting and card games.</td></tr>
+                </table></div>
+                <p>If your stream looks blocky when you turn quickly, lower the resolution first. Going over the limit can cause buffering, and viewers without quality options must download your full bitrate.</p>
+                <h2>What about Enhanced Broadcasting?</h2>
+                <p>Enhanced Broadcasting lets OBS send several quality levels at once, so more viewers can pick one that suits their connection. Twitch chooses the bitrates for you. If your graphics card and channel support it, the switch is in OBS under Settings → Stream.</p>
                 <div class="cta-box">
-                    <h3>📊 Calculate Your Bitrate</h3>
-                    <p>Enter your resolution and FPS for custom recommendations.</p><a href="../../../bitrate-calculator/"
-                        class="cta-button">Open Calculator →</a>
+                    <h3>Check your own upload speed</h3><a href="/bitrate-calculator/" class="cta-button">Open the bitrate calculator →</a>
                 </div>
-
-                <h2>Why 6000 Kbps?</h2>
-                <p><strong>6000 Kbps is Twitch's maximum bitrate</strong> for affiliates and most partners. Going higher
-                    risks buffering for viewers without transcoding access. This bitrate provides a BPP (Bits Per Pixel)
-                    of ~0.08, which is considered "good" for fast-motion content.</p>
-
-                <p>At 6000 Kbps, 1080p 60fps looks excellent for most games. Fast-paced shooters may show some
-                    compression in chaotic scenes, but it's generally imperceptible.</p>
-
-                <h2>Twitch Partner Benefits</h2>
-                <p>Twitch Partners can request <strong>up to 8500 Kbps</strong> by contacting Twitch support. This
-                    provides even better quality but requires guaranteed transcoding to avoid viewer buffering.</p>
-
-                <h2>FAQ</h2>
-                <h3>What bitrate for Twitch 1080p 60fps?</h3>
-                <p>6000 Kbps (CBR) is the standard and maximum for affiliates. Partners can go up to 8500 Kbps.</p>
-
-                <h3>Can I use higher than 6000 on Twitch?</h3>
-                <p>Only partners with transcoding guarantee. Affiliates streaming above 6000 Kbps risk viewer buffering.
-                </p>
-
-                <h3>H.264 or AV1 for Twitch?</h3>
-                <p>Use H.264. Twitch's AV1 support is in beta and not widely available yet.</p>
-
-                <h2>Related Guides</h2>
+                <h2>Questions</h2>
+                <h3>What upload speed do I need for Twitch at 1080p60?</h3>
+                <p>About 8 Mbps of steady upload. That covers 6,000 Kbps of video, the audio, and about 30% extra for small drops.</p>
+                <h3>How much data does one hour use?</h3>
+                <p>About 2.8 GB of upload per hour at 6,000 Kbps with audio.</p>
+                <h3>Should I choose 1080p60 or 720p60?</h3>
+                <p>Choose 720p60 or 936p60 for fast shooters. Choose 1080p60 for slower games, or games with small text.</p>
+                <h2>Related guides</h2>
                 <div class="related-links">
                     <a href="/bitrate-calculator/" class="related-link">Bitrate calculator</a>
-                    <a href="../../../bitrate-calculator/youtube/1080p60/" class="related-link">YouTube 1080p 60fps</a>
-                    <a href="../../../settings-generator/rtx-4060/" class="related-link">RTX 4060 Settings</a>
+                    <a href="/bitrate-calculator/youtube/1080p60/" class="related-link">YouTube 1080p60</a>
+                    <a href="/bitrate-calculator/kick/1080p60/" class="related-link">Kick 1080p60</a>
+                    <a href="/guides/dropped-frames/" class="related-link">Fix dropped frames</a>
                 </div>
             </div>
         </article>

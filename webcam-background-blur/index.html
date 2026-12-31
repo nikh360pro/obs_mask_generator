@@ -60,6 +60,7 @@ video{display:none}
 .info-section{max-width:780px;margin:40px auto;padding:0 20px 60px}
 .info-section h2{font-size:1.3rem;color:#e2e8f0;border-bottom:1px solid rgba(99,102,241,.2);padding-bottom:10px}
 .info-section p,.info-section li{color:#94a3b8;line-height:1.75}
+.info-section h2{margin-top:34px}.info-section h2:first-child{margin-top:0}.info-section ul{padding-left:22px}.info-section ul li{margin:8px 0}
 .steps{list-style:none;padding:0;counter-reset:steps}
 .steps li{counter-increment:steps;padding:12px 0 12px 48px;position:relative;border-bottom:1px solid rgba(255,255,255,.05)}
 .steps li::before{content:counter(steps);position:absolute;left:0;top:12px;width:30px;height:30px;background:rgba(99,102,241,.2);border:1px solid rgba(99,102,241,.4);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;color:#a5b4fc;font-size:.85em}
@@ -133,6 +134,14 @@ video{display:none}
     <h2>How do I send this preview to a meeting?</h2>
     <p>Open the tool in a separate window. In OBS add <strong>Window Capture</strong>, select that window and crop to the preview. Choose <strong>Start Virtual Camera</strong> and select <strong>OBS Virtual Camera</strong> in the meeting app. Keep your microphone selected separately.</p>
     <p>Switch off any second blur effect in the meeting app. If you only need blur for one call, the app’s own background controls may be simpler. For a solid replacement use <a href="/virtual-background-no-green-screen/">Virtual Background</a>.</p>
+    <h2>How much blur should you use?</h2>
+    <p>Start in the middle of the slider. Light blur keeps the room recognizable and looks like a camera lens. Strong blur hides more, but it also makes any mistake around your hair easier to see. Blur is not a privacy tool: move letters, screens and family photos out of the frame before you start.</p>
+    <h2>Blur in the browser, in OBS or in your meeting app?</h2>
+    <ul>
+        <li><strong>One quick call:</strong> use the blur button in Zoom, Meet or Teams.</li>
+        <li><strong>A stream or recording:</strong> use this preview in OBS, so the blur is part of your scene.</li>
+        <li><strong>The best quality:</strong> use a camera with a wide lens opening and sit far from the wall. Real blur beats any filter.</li>
+    </ul>
     <h2>Recommended Webcams for Video Calls &amp; Streaming</h2>
     <p style="font-size:0.8rem; color:#98a9c1;"><em>As an Amazon Associate we earn from qualifying purchases &mdash; at no extra cost to you.</em></p>
     <p>Background blur looks even better on a sharp camera. If your built-in webcam looks soft, these are the upgrades worth making:</p>

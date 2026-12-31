@@ -24,7 +24,7 @@
         "description": "Build a facecam that stays clear of game controls and set up a fallback for scenes with fast movement.",
         "mainEntityOfPage": "https://obsmaskgenerator.com/blog/remove-video-background-twitch.html",
         "datePublished": "2026-02-14",
-        "dateModified": "2026-12-25",
+        "dateModified": "2026-12-31",
         "author": {
             "@type": "Person",
             "name": "Nikhil Agarwal",
@@ -53,7 +53,7 @@
             <header class="article-header">
                 <div class="breadcrumb"><a href="/">Home</a> › <a href="/blog/">Blog</a> › Background removal</div>
                 <h1>Remove a webcam background for Twitch in OBS</h1>
-                <p class="article-meta">Original guide by <a href="/author/nikhil-agarwal.html">Nikhil Agarwal</a> · Updated <time datetime="2026-12-25">December 25, 2026</time></p>
+                <p class="article-meta">Original guide by <a href="/author/nikhil-agarwal.html">Nikhil Agarwal</a> · Updated <time datetime="2026-12-31">December 31, 2026</time></p>
             </header>
             <div class="article-content">
                 <p class="intro">A cutout can look good in Just Chatting and cover a health bar the moment a game starts. Set it up over a normal gameplay screenshot or an offline game before going live.</p>
@@ -68,6 +68,16 @@
                 <h2>Plan for motion</h2>
                 <p>Try a quick turn and lift your controller. If it disappears, the camera model may be treating it as background. For controller demonstrations, set up a second scene using a regular camera and a <a href="/#editor">fixed webcam mask</a>. Test switching while offline because some devices only allow one app to own the camera.</p>
                 <p>Lock the finished sources. Make a local recording with game sound and speech before starting the stream. Verify that no browser controls or room details appear during a scene change.</p>
+                    <h2>Camera sizes that fit a 1080p stream</h2>
+                <p>These positions keep a 32 pixel gap from the edge on a 1920 × 1080 canvas. To enter them, right-click the source and choose Transform → Edit Transform.</p>
+                <div style="overflow-x:auto"><table style="width:100%;min-width:480px;overflow-wrap:normal;border-collapse:collapse;text-align:left;margin:1rem 0"><thead><tr><th style="padding:.6rem .8rem .6rem 0;border-bottom:1px solid var(--border-color)">Camera size</th><th style="padding:.6rem .8rem .6rem 0;border-bottom:1px solid var(--border-color)">Bottom right (X, Y)</th><th style="padding:.6rem .8rem .6rem 0;border-bottom:1px solid var(--border-color)">Bottom left (X, Y)</th><th style="padding:.6rem .8rem .6rem 0;border-bottom:1px solid var(--border-color)">Good for</th></tr></thead><tbody><tr><td style="padding:.6rem .8rem .6rem 0;border-bottom:1px solid var(--border-color)">320 × 180</td><td style="padding:.6rem .8rem .6rem 0;border-bottom:1px solid var(--border-color)">1568, 868</td><td style="padding:.6rem .8rem .6rem 0;border-bottom:1px solid var(--border-color)">32, 868</td><td style="padding:.6rem .8rem .6rem 0;border-bottom:1px solid var(--border-color)">Strategy games with a busy screen</td></tr><tr><td style="padding:.6rem .8rem .6rem 0;border-bottom:1px solid var(--border-color)">384 × 216</td><td style="padding:.6rem .8rem .6rem 0;border-bottom:1px solid var(--border-color)">1504, 832</td><td style="padding:.6rem .8rem .6rem 0;border-bottom:1px solid var(--border-color)">32, 832</td><td style="padding:.6rem .8rem .6rem 0;border-bottom:1px solid var(--border-color)">Most games</td></tr><tr><td style="padding:.6rem .8rem .6rem 0;border-bottom:1px solid var(--border-color)">480 × 270</td><td style="padding:.6rem .8rem .6rem 0;border-bottom:1px solid var(--border-color)">1408, 778</td><td style="padding:.6rem .8rem .6rem 0;border-bottom:1px solid var(--border-color)">32, 778</td><td style="padding:.6rem .8rem .6rem 0;border-bottom:1px solid var(--border-color)">Slow games and reactions</td></tr></tbody></table></div>
+                <h2>What to do if the cutout looks bad</h2>
+                <ul>
+                    <li><strong>Hair or headphones disappear:</strong> add a light in front of you, then lower the edge smoothing.</li>
+                    <li><strong>Green line around you:</strong> raise Key Color Spill Reduction in the Chroma Key filter a little at a time.</li>
+                    <li><strong>The camera lags behind your voice:</strong> the browser and capture steps add delay. Record a clap, then add the same delay to your microphone in Advanced Audio Properties.</li>
+                    <li><strong>The game slows down:</strong> the cutout uses your graphics card. Lower the game settings, or use a fixed mask in place of the cutout.</li>
+                </ul>
                 <aside class="clip-editor" aria-label="Optional video editor">
                     <p><strong>Working with a recorded clip?</strong> <a href="https://veed.cello.so/YA9RGW2EwNW" rel="sponsored nofollow noopener" target="_blank">Explore VEED’s video editor</a>. Check the export terms before uploading footage.</p>
                     <small>Affiliate link. We may earn a commission at no extra cost to you.</small>
@@ -78,8 +88,8 @@
             <h2>Related tools and guides</h2>
             <ul>
                 <li><a href="/virtual-background-no-green-screen/">Compare live backgrounds</a></li>
-                <li><a href="/blog/best-settings-video-background-removal.html">Background removal settings for cleaner webcam edges</a></li>
-                <li><a href="/blog/remove-video-background-youtube.html">How to remove a video background for a YouTube tutorial</a></li>
+                <li><a href="/blog/transparent-background-videos-obs.html">Transparent video in OBS with WebM or a live webcam</a></li>
+                <li><a href="/blog/free-video-background-removal-tools.html">Free video background removal tools compared</a></li>
             </ul>
         </aside>
     </main>

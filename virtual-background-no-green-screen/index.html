@@ -60,6 +60,7 @@ video{display:none}
 .info-section{max-width:780px;margin:40px auto;padding:0 20px 60px}
 .info-section h2{font-size:1.3rem;color:#e2e8f0;border-bottom:1px solid rgba(99,102,241,.2);padding-bottom:10px}
 .info-section p,.info-section li{color:#94a3b8;line-height:1.75}
+.info-section h2{margin-top:34px}.info-section h2:first-child{margin-top:0}.info-section ul{padding-left:22px}.info-section ul li{margin:8px 0}
 .steps{list-style:none;padding:0;counter-reset:steps}
 .steps li{counter-increment:steps;padding:12px 0 12px 48px;position:relative;border-bottom:1px solid rgba(255,255,255,.05)}
 .steps li::before{content:counter(steps);position:absolute;left:0;top:12px;width:30px;height:30px;background:rgba(99,102,241,.2);border:1px solid rgba(99,102,241,.4);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;color:#a5b4fc;font-size:.85em}
@@ -150,6 +151,16 @@ video{display:none}
     <h2>When should I use Chroma Green?</h2>
     <p>Choose <strong>Chroma Green</strong> to put a game or slide behind you in OBS. Capture this browser window with <strong>Window Capture</strong>, crop to the preview, then add <strong>Filters → Chroma Key</strong> and select green. If clothing disappears, try another key color in the <a href="/obs-background-removal/">OBS background tool</a>.</p>
     <p>For black, purple or blur, skip the filter. For meetings, use <strong>Start Virtual Camera</strong> in OBS and choose OBS Virtual Camera in the call.</p>
+    <h2>Which background should you pick?</h2>
+    <ul>
+        <li><strong>Blur</strong> looks the most natural and hides small edge mistakes. Good for calls and Just Chatting.</li>
+        <li><strong>Chroma Green</strong> is for OBS. OBS removes the green, so your game or slides show behind you.</li>
+        <li><strong>Black</strong> suits a dark scene or a simple portrait. It can swallow dark hair and black headphones.</li>
+        <li><strong>Purple</strong> gives dark hair and dark clothes a clearer outline than black.</li>
+    </ul>
+    <h2>How to get a cleaner edge</h2>
+    <p>The tool looks for a person in each camera frame. It does best when you stand out from the room. Put a lamp in front of you and not behind you, sit a step away from the wall, and avoid a shirt that matches the wall color. A tall chair back is often kept as part of your body, so lower it if you can.</p>
+    <p>The first start takes longer because your browser has to download the person detection model. If the picture is slow, close other tabs that use the camera or graphics card. A real green screen still gives the sharpest hair and finger edges.</p>
     <h2>Related Free Tools</h2>
     <div class="related-tools">
         <a href="/obs-background-removal/">Remove Background (Transparent)</a>

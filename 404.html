@@ -67,6 +67,7 @@
         <div class="tools">
             <a class="tool" href="/"><strong>Circle Mask Generator</strong><span>Round webcam masks for OBS</span></a>
             <a class="tool" href="/bitrate-calculator/"><strong>Bitrate Calculator</strong><span>Best bitrate for Twitch, YouTube, Kick</span></a>
+            <a class="tool" id="can-i-stream" href="/can-i-stream/"><strong>Can I Stream? Calculator</strong><span>Check your game and graphics card</span></a>
             <a class="tool" href="/settings-generator/"><strong>OBS Settings Generator</strong><span>Optimal encoder settings</span></a>
             <a class="tool" href="/aspect-ratio-calculator/"><strong>Aspect Ratio Calculator</strong><span>Resolution &amp; ratio helper</span></a>
             <a class="tool" href="/overlay-generator/"><strong>Overlay Generator</strong><span>Free stream overlays</span></a>
@@ -77,6 +78,13 @@
 
         <a class="home-link" href="/">&larr; Back to Home</a>
     </div>
+    <script>
+        const old = location.pathname.match(/^\/can-i-stream\/([a-z0-9-]+)\/([a-z0-9-]+)\/?$/);
+        if (old) {
+            const names = {'counter-strike-2': 'cs2', 'grand-theft-auto-v': 'gta-v'};
+            document.getElementById('can-i-stream').href = '/can-i-stream/#' + (names[old[1]] || old[1]) + '/' + old[2];
+        }
+    </script>
 </body>
 
 </html>
